@@ -39,7 +39,7 @@
             @endif
 
             @if($role === 'Admin' || $role === 'Staff' || $role === 'Technician')
-                <a href="{{ route('control') }}" class="nav-item text-decoration-none {{ request()->routeIs('control') ? 'active' : '' }}"
+                <a href="{{ route('controlPanel') }}" class="nav-item text-decoration-none {{ request()->routeIs('controlPanel') ? 'active' : '' }}"
                     data-target="controlPanel">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-sliders"
                         viewBox="0 0 16 16">
@@ -153,7 +153,7 @@
         @endif
 
         @if($role === 'Admin' || $role === 'Staff' || $role === 'Technician')
-            <a href="{{ route('control') }}" class="bottom-nav-item {{ request()->routeIs('control') ? 'active' : '' }}"
+            <a href="{{ route('controlPanel') }}" class="bottom-nav-item {{ request()->routeIs('controlPanel') ? 'active' : '' }}"
                 data-target="controlPanel">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-sliders"
                     viewBox="0 0 16 16">
