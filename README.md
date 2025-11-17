@@ -1,59 +1,25 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+#Smart Campus Energy System
+A web-based energy monitoring and management system built with Laravel for educational institutions to track real-time and historical energy consumption across campus facilities.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+#Overview
+The Smart Campus Energy System helps campus administrators monitor and analyze energy usage patterns across all buildings and appliances. The system collects data from various electrical devices and presents it through an intuitive dashboard with visual analytics.
 
-## About Laravel
+#DashboardController
+The DashboardController is the core backend API that powers the energy monitoring dashboard. It handles two main functions:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Energy Distribution Data: Retrieves current energy consumption across all active appliances grouped by category such as air conditioning, lighting, computers, and fans. It calculates total kilowatt-hour usage per category by multiplying the power rating of each appliance by the number of units installed. The controller also identifies the top three energy consumers for quick status monitoring.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Consumption Analysis: Provides hourly energy consumption data for any selected date with automatic statistical analysis. The system tracks usage patterns from 6 AM to 10 PM and identifies peak usage times, lowest consumption periods, and calculates variance metrics. This helps administrators understand daily energy patterns and optimize usage schedules.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+#Key Features
+Real-time monitoring of energy consumption by appliance category. Historical data tracking with hourly granularity. Automatic identification of peak and low usage periods. Statistical analysis including variance calculations and efficiency metrics. RESTful JSON API for easy frontend integration. Support for multiple appliance types and categories.
 
-## Learning Laravel
+#Campus Configuration
+The system currently monitors 28 rooms across 4 floors with 58 air conditioning units, 112 wall fans, 336 fluorescent lights, 70 desktop computers, and 30 televisions. Total campus capacity is 80.66 kilowatt-hours.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Technology Stack
+Built with Laravel framework using MySQL database for data storage. The backend provides RESTful JSON API endpoints consumed by a Vue.js frontend for data visualization through interactive charts and graphs. Authentication handled through Laravel's built-in security features.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Use Cases
+Educational institutions looking to reduce energy costs. Campus facilities management departments. Building energy audits and compliance reporting. Research projects on energy consumption patterns. Sustainability initiatives tracking carbon footprint reduction.
