@@ -1,0 +1,147 @@
+// ===== UTILS =====
+const Utils = {
+  CHART_COLORS: {
+    forest: '#176627',
+    leaf: '#3fa24b',
+    emeraldForest: '#42a84f',
+    forestBreeze: '#68c770',
+    softFern: '#92db94',
+    celadon: '#9ce09e',
+    tealForest: '#1e8c6f',
+    jadeMoss: '#3bcf95',
+    forestLake: '#1a7a68',
+    aquaSpring: '#1fbd86ff'
+  }
+};
+
+// ===== CHART CONFIG =====
+function getResponsiveFont(size) {
+  const w = window.innerWidth;
+  return w >= 1200 ? size * 0.85 : w >= 768 ? size * 0.9 : w >= 480 ? size * 0.8 : size * 0.7;
+}
+
+let pieChartInstance = null;
+
+// ===== FETCH DATA FROM API =====
+async function fetchEnergyData() {
+  try {
+    const response = await fetch('/api/energy-data');
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Error fetching energy data:', error);
+    return null;
+  }
+}
+
+// ===== CREATE CHART =====
+async function initPieChart() {
+  const energyData = await fetchEnergyData();
+
+  if (!energyData) {
+    console.error('Failed to load energy data');
+    return;
+  }
+
+  const labels = Object.keys(energyData.chartData);
+  const values = Object.values(energyData.chartData);
+  const colors = Object.values(Utils.CHART_COLORS).slice(0, labels.length);
+
+  const data = {
+    labels: labels,
+    datasets: [{
+      label: 'Daily Energy Consumption (kWh)',
+      data: values,
+      backgroundColor: colors,
+      borderColor: '#fff',
+      borderWidth: 2,
+      cutout: '70%',
+      hoverOffset: 7
+    }]
+  };
+
+  const config = {
+    type: 'doughnut',
+    data,
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      aspectRatio: 1,
+      layout: { padding: 10 },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: '#176627',
+            font: { size: getResponsiveFont(13), weight: '500' },
+            usePointStyle: true,
+            pointStyle: 'circle',
+            padding: 8
+          }
+        },
+        tooltip: {
+          backgroundColor: '#176627',
+          titleColor: '#fff',
+          bodyColor: '#fff',
+          cornerRadius: 8,
+          padding: 10,
+          displayColors: false,
+          callbacks: {
+            label: (context) => `Power Consumption – ${context.parsed.toFixed(2)} kWh`,
+            title: (context) => `${context[0].label}`
+          }
+        }
+      },
+      animation: window.innerWidth > 768 ? {
+        duration: 1500,
+        easing: 'easeInOutQuart',
+        onComplete: () => {
+          updateTotal(energyData.total);
+          updateDeviceStatus(energyData.deviceStatus);
+        }
+      } : false
+    }
+  };
+
+  const ctx = document.getElementById('pieChart');
+  if (ctx) {
+    pieChartInstance = new Chart(ctx, config);
+    updateTotal(energyData.total);
+    updateDeviceStatus(energyData.deviceStatus);
+  }
+}
+
+// ===== UI UPDATES =====
+function updateTotal(total) {
+  const totalElement = document.getElementById('totalValue');
+  if (totalElement) {
+    totalElement.textContent = total.toFixed(2);
+  }
+}
+
+function updateDeviceStatus(devices) {
+  const container = document.getElementById('deviceStatusContainer');
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  devices.forEach(device => {
+    const div = document.createElement('div');
+    div.classList.add('device-item');
+    div.innerHTML = `
+      <div class="device-info">
+        <span class="status-dot ${device.is_online ? '' : 'offline'}"></span>
+        <span>${device.name}</span>
+      </div>
+      <div class="device-value">
+        ${device.kwh.toFixed(2)} <span class="unit">kWh</span>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ===== INIT =====
+window.addEventListener('load', () => {
+  initPieChart();
+});

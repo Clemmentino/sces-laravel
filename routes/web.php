@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+
+// ===== PUBLIC ROUTES =====
+Route::get('/', function () {
+    return view('login');
+})->name('login');
+
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+
+// ===== PROTECTED ROUTES (Require Authentication) =====
+Route::middleware('auth')->group(function () {
+
+    // Page Routes
+    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::view('/reports', 'reports')->name('reports');
+    Route::view('/control', 'control')->name('control');
+    Route::view('/users', 'users')->name('users');
+    Route::view('/account', 'account')->name('account');
+
+    // API Routes
+    Route::prefix('api')->group(function () {
+        Route::get('/energy-data', [DashboardController::class, 'getEnergyData']);
+        Route::get('/consumption-data', [DashboardController::class, 'getConsumptionData']);
+    });
+
+    // Auth Routes
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});

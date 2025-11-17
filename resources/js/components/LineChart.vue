@@ -1,0 +1,142 @@
+<template>
+  <div class="card p-3 p-md-4 shadow-sm rounded-4">
+    <h6 class="mb-1 fw-bold">Max vs Actual Demand</h6>
+    <p class="mb-3 text-muted small">Comparison of peak demand against actual usage over time</p>
+
+    <canvas ref="lineChartCanvas" style="max-width: 100%; height: auto;"></canvas>
+
+    <div id="demandAnalysis" class="mt-3">
+      <h6 class="fw-semibold">Demand Analysis</h6>
+      <div class="analysis-item">
+        <span class="analysis-label">Peak Time</span>
+        <span class="analysis-value">{{ analysis.peakTime }}</span>
+      </div>
+      <div class="analysis-item">
+        <span class="analysis-label">Low Demand Time</span>
+        <span class="analysis-value">{{ analysis.lowTime }}</span>
+      </div>
+      <div class="analysis-item">
+        <span class="analysis-label">Demand Variance</span>
+        <span class="analysis-value">{{ analysis.variance }}</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue';
+import { Chart } from 'chart.js/auto';
+import axios from 'axios';
+
+const lineChartCanvas = ref(null);
+let chartInstance = null;
+const analysis = ref({
+  peakTime: '--',
+  lowTime: '--',
+  variance: '--'
+});
+
+async function fetchData() {
+  try {
+    const response = await axios.get('/api/consumption-data');
+    const data = response.data;
+
+    const hours = data.chartData.map(d => d.hour);
+    const consumption = data.chartData.map(d => d.kwh);
+
+    analysis.value = {
+      peakTime: `${data.analysis.peakTime} (${data.analysis.peakKwh.toLocaleString()} kWh)`,
+      lowTime: `${data.analysis.lowTime} (${data.analysis.lowKwh.toLocaleString()} kWh)`,
+      variance: `${data.analysis.variance.toLocaleString()} kWh (${data.analysis.variancePercent}%)`
+    };
+
+    renderChart(hours, consumption);
+  } catch (error) {
+    console.error('Error fetching consumption data:', error);
+  }
+}
+
+function renderChart(hours, consumption) {
+  if (chartInstance) {
+    chartInstance.destroy();
+  }
+
+  const ctx = lineChartCanvas.value.getContext('2d');
+  chartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: hours,
+      datasets: [{
+        label: 'Power Consumption (kWh)',
+        data: consumption,
+        borderColor: '#228B22',
+        backgroundColor: 'rgba(34, 139, 34, 0.1)',
+        borderWidth: 3,
+        fill: true,
+        tension: 0.4,
+        pointRadius: 4,
+        pointBackgroundColor: '#228B22',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        pointHoverRadius: 7,
+        pointHoverBackgroundColor: '#228B22',
+        pointHoverBorderColor: '#fff',
+        pointHoverBorderWidth: 3
+      }, {
+        label: 'Threshold Limit (130 kWh)',
+        data: Array(hours.length).fill(130),
+        borderColor: '#dc3545',
+        backgroundColor: 'rgba(220, 53, 69, 0.05)',
+        borderWidth: 2,
+        borderDash: [10, 5],
+        fill: false,
+        pointRadius: 0,
+        tension: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: {
+            font: { size: 14, weight: '600' },
+            color: '#333',
+            usePointStyle: true,
+            padding: 20
+          }
+        },
+        tooltip: {
+          backgroundColor: '#176627',
+          padding: 12,
+          titleFont: { size: 14, weight: 'bold' },
+          bodyFont: { size: 13 }
+        }
+      },
+      scales: {
+        y: {
+          min: 0,
+          max: 180,
+          ticks: {
+            callback: (val) => val.toLocaleString() + ' kWh',
+            font: { size: 12 },
+            color: '#666'
+          }
+        },
+        x: {
+          ticks: {
+            font: { size: 10 },
+            color: '#666',
+            maxRotation: 45,
+            minRotation: 45
+          }
+        }
+      }
+    }
+  });
+}
+
+onMounted(() => {
+  fetchData();
+});
+</script>
