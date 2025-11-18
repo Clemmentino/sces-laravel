@@ -97,6 +97,9 @@ function renderChart(hours, consumption) {
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      animation: {
+        duration: window.innerWidth < 768 ? 0 : 1000
+      },
       plugins: {
         legend: {
           labels: {

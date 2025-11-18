@@ -41,10 +41,7 @@ const deviceStatus = ref([]);
 const CHART_COLORS = {
   forest: '#176627',
   leaf: '#3fa24b',
-  emeraldForest: '#42a84f',
   forestBreeze: '#68c770',
-  softFern: '#92db94',
-  celadon: '#9ce09e',
   tealForest: '#1e8c6f',
   jadeMoss: '#3bcf95',
   forestLake: '#1a7a68',
@@ -119,7 +116,7 @@ function renderChart(chartData) {
         }
       },
       animation: {
-        duration: 1500,
+        duration: window.innerWidth < 768 ? 0 : 1500,
         easing: 'easeInOutQuart'
       }
     }
