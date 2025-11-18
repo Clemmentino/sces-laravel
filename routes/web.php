@@ -17,7 +17,7 @@ Route::middleware('auth')->group(function () {
     // Page Routes
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     Route::view('/reports', 'reports')->name('reports');
-    Route::view('/controlPanel', 'controlPanel')->name('controlPanel');
+    Route::view('/control', 'control')->name('control');
     Route::view('/users', 'users')->name('users');
     Route::view('/account', 'account')->name('account');
 

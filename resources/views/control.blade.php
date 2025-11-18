@@ -17,7 +17,7 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="{{ asset('css/global.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/controlPanel.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/control.css') }}">
 
 
 
