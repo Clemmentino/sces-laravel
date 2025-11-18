@@ -17,9 +17,10 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="{{ asset('css/global.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/accountPanel.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/controlPanel.css') }}">
 
-  
+
+
 </head>
 
 <body>
@@ -140,7 +141,7 @@
                 </div>
             </div>
         </div>
-        
+
         <form class="modern-form">
             <div class="row g-3">
                 <div class="col-md-6">
@@ -159,7 +160,7 @@
                     <label for="classroom" class="form-label">Classroom</label>
                     <input type="text" class="form-control" id="classroom" placeholder="e.g., Room 101">
                 </div>
-                
+
                 <div class="col-12">
                     <label class="form-label mb-2 ">Schedule Days</label>
                     <div class="day-selector d-flex gap-3">
@@ -193,7 +194,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-md-6">
                     <label for="startTime" class="form-label">Start Time</label>
                     <input type="time" class="form-control" id="startTime">
@@ -203,7 +204,7 @@
                     <input type="time" class="form-control" id="endTime">
                 </div>
             </div>
-            
+
             <div class="mt-4">
                 <button type="button" class="btn btn-success">
                     <i class="bi bi-check-circle me-1"></i>Save Schedule
@@ -506,7 +507,7 @@
                     <!-- Appliances -->
                     <div class="appliances-list">
                         <h6 class="info-section-title mb-3">Appliances</h6>
-                        
+
                         <!-- Air Conditioner -->
                         <div class="appliance-item">
                             <div class="appliance-item-header">
