@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ScheduleController;
 
 // ===== PUBLIC ROUTES =====
 Route::get('/', function () {
@@ -30,3 +31,5 @@ Route::middleware('auth')->group(function () {
     // Auth Routes
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
+
+Route::resource('schedule', ScheduleController::class);
