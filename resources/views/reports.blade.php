@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Report Panel - Smart Campus Dashboard</title>
+  <title>Maintenance Reports - Smart Campus Energy System</title>
 
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -22,8 +22,8 @@
   <!-- Scripts -->
   <script src="{{ asset('js/sidebar.js') }}" defer></script>
 
-  @include('modals.add-report')
-    @include('modals.view-report')
+  @include('partials.modals.addReport')
+    @include('partials.modals.viewReport')
 </head>
 
 <body>
@@ -59,40 +59,40 @@
 
         <!-- Statistics Cards -->
         <div class="row g-3 mb-4">
-          <div class="col-md-4 col-sm-6">
-            <div class="stat-card stat-danger">
-              <div class="stat-icon">
-                <i class="bi bi-exclamation-triangle-fill"></i>
+            <div class="col-md-4 col-sm-12">
+              <div class="stat-card stat-primary">
+                <div class="stat-icon">
+                  <i class="bi bi-file-earmark-text-fill"></i>
+                </div>
+                <div class="stat-details">
+                  <h3 class="stat-number">4</h3>
+                  <p class="stat-label">Total Reports</p>
+                </div>
               </div>
-              <div class="stat-details">
-                <h3 class="stat-number">2</h3>
-                <p class="stat-label">Unresolved</p>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <div class="stat-card stat-primary">
+                <div class="stat-icon">
+                  <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <div class="stat-details">
+                  <h3 class="stat-number">2</h3>
+                  <p class="stat-label">Resolved</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <div class="stat-card stat-danger">
+                <div class="stat-icon">
+                  <i class="bi bi-exclamation-triangle-fill"></i>
+                </div>
+                <div class="stat-details">
+                  <h3 class="stat-number">2</h3>
+                  <p class="stat-label">Unresolved</p>
+                </div>
               </div>
             </div>
           </div>
-          <div class="col-md-4 col-sm-6">
-            <div class="stat-card stat-primary">
-              <div class="stat-icon">
-                <i class="bi bi-check-circle-fill"></i>
-              </div>
-              <div class="stat-details">
-                <h3 class="stat-number">2</h3>
-                <p class="stat-label">Resolved</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 col-sm-12">
-            <div class="stat-card stat-primary">
-              <div class="stat-icon">
-                <i class="bi bi-file-earmark-text-fill"></i>
-              </div>
-              <div class="stat-details">
-                <h3 class="stat-number">4</h3>
-                <p class="stat-label">Total Reports</p>
-              </div>
-            </div>
-          </div>
-        </div>
 
 
         <!-- Reports List -->
@@ -138,7 +138,7 @@
                     </div>
                     <span class="status-badge status-{{ $report['status'] }}">{{ ucfirst($report['status']) }}</span>
                   </div>
-                  <button class="btn btn-sm btn-outline-success action-btn" type="button" data-bs-toggle="modal" data-bs-target="#viewReport">
+                  <button class="btn btn-sm btn-outline-success action-btn rounded-3" type="button" data-bs-toggle="modal" data-bs-target="#viewReport">
                     <i class="bi bi-eye"></i> View Details
                   </button>
                 </div>
