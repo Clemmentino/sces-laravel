@@ -9,9 +9,9 @@ return new class extends Migration
     public function up()
     {
         Schema::create('appliances', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('category'); // HVAC, Lighting, Entertainment, etc.
+            $table->id('appliance_ID');
+            $table->foreignId('classroom_ID')->references('classroom_ID')->on('classrooms');
+            $table->string('appliance');
             $table->decimal('kwh_per_unit', 8, 2); // Power per appliance
             $table->integer('quantity'); // Total count
             $table->boolean('is_active')->default(true);
