@@ -24,8 +24,7 @@
     @vite(['resources/js/dashboard.js'])
 </head>
 <body>
-        <!-- Sidebar -->
-        <aside>
-            @include('partials.sidebar')
-        </aside>
+
 </body>
+
+</html>
