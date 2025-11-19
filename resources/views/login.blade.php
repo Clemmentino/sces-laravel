@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Campus Energy System - Login</title>
+    <title>Login - Smart Campus Energy System</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -35,8 +35,8 @@
                     @endif
 
                     <div class="mb-3">
-                        <input type="text" class="form-control @error('username') is-invalid @enderror" 
-                            id="username" name="username" value="{{ old('username') }}" 
+                        <input type="text" class="form-control @error('username') is-invalid @enderror"
+                            id="username" name="username" value="{{ old('username') }}"
                             placeholder="Enter username" required autofocus>
                         @error('username')
                             <div class="invalid-feedback">
@@ -46,7 +46,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <input type="password" class="form-control @error('password') is-invalid @enderror" 
+                        <input type="password" class="form-control @error('password') is-invalid @enderror"
                             id="password" name="password" placeholder="Enter password" required>
                         @error('password')
                             <div class="invalid-feedback">
