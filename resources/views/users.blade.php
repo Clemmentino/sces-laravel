@@ -109,12 +109,13 @@
                         <!-- Users Cards -->
                         <div class="users-list">
                             <!-- User Card 1 -->
-                            <div class="user-card">
+                            @foreach ( $users as $user)
+                                <div class="user-card">
                                 <div class="user-card-header">
                                     <div class="d-flex align-items-center gap-3 flex-wrap">
-                                        <span class="user-id-badge">#001</span>
+                                        <span class="user-id-badge">{{ $user->id }}</span>
                                         <div class="role-badge role-admin">
-                                            <i class="bi bi-shield-fill"></i> Admin
+                                            <i class="bi bi-shield-fill">{{ $user->role }}</i> 
                                         </div>
                                         <span class="status-badge status-active">Active</span>
                                     </div>
@@ -123,16 +124,16 @@
                                     </button>
                                 </div>
                                 <div class="user-card-body">
-                                    <h6 class="user-card-title">Mark Jhon</h6>
-                                    <p class="user-card-username">@mark</p>
+                                    <h6 class="user-card-title">{{ $user->first_name  }}</h6>
+                                    <p class="user-card-username">{{ $user->username }}</p></p>
                                     <div class="user-card-meta">
                                         <div class="meta-item">
                                             <i class="bi bi-person-circle"></i>
-                                            <span>@mark</span>
+                                            <span>{{ $user->email }}</span>
                                         </div>
                                         <div class="meta-item">
                                             <i class="bi bi-calendar3"></i>
-                                            <span>Nov 10, 2025</span>
+                                            <span>{{ $user->created_at }}</span>
                                         </div>
                                         <div class="meta-item">
                                             <i class="bi bi-shield-check"></i>
@@ -141,74 +142,8 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- User Card 2 -->
-                            <div class="user-card">
-                                <div class="user-card-header">
-                                    <div class="d-flex align-items-center gap-3 flex-wrap">
-                                        <span class="user-id-badge">#002</span>
-                                        <div class="role-badge role-staff">
-                                            <i class="bi bi-person-badge"></i> Staff
-                                        </div>
-                                        <span class="status-badge status-inactive">Inactive</span>
-                                    </div>
-                                    <button class="btn btn-sm btn-outline-success action-btn rounded-3" type="button" data-bs-toggle="modal" data-bs-target="#editUser">
-                                        <i class="bi bi-pencil-square"></i> Edit User
-                                    </button>
-                                </div>
-                                <div class="user-card-body">
-                                    <h6 class="user-card-title">Jacob Graham</h6>
-                                    <p class="user-card-username">@jacob</p>
-                                    <div class="user-card-meta">
-                                        <div class="meta-item">
-                                            <i class="bi bi-person-circle"></i>
-                                            <span>@jacob</span>
-                                        </div>
-                                        <div class="meta-item">
-                                            <i class="bi bi-calendar3"></i>
-                                            <span>Nov 12, 2025</span>
-                                        </div>
-                                        <div class="meta-item">
-                                            <i class="bi bi-shield-check"></i>
-                                            <span>Read, Write, Update</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- User Card 3 -->
-                            <div class="user-card">
-                                <div class="user-card-header">
-                                    <div class="d-flex align-items-center gap-3 flex-wrap">
-                                        <span class="user-id-badge">#003</span>
-                                        <div class="role-badge role-technician">
-                                            <i class="bi bi-tools"></i> Technician
-                                        </div>
-                                        <span class="status-badge status-active">Active</span>
-                                    </div>
-                                    <button class="btn btn-sm btn-outline-success action-btn rounded-3" type="button" data-bs-toggle="modal" data-bs-target="#editUser">
-                                        <i class="bi bi-pencil-square"></i> Edit User
-                                    </button>
-                                </div>
-                                <div class="user-card-body">
-                                    <h6 class="user-card-title">John Loide Cruz</h6>
-                                    <p class="user-card-username">@john</p>
-                                    <div class="user-card-meta">
-                                        <div class="meta-item">
-                                            <i class="bi bi-person-circle"></i>
-                                            <span>@john</span>
-                                        </div>
-                                        <div class="meta-item">
-                                            <i class="bi bi-calendar3"></i>
-                                            <span>Nov 15, 2025</span>
-                                        </div>
-                                        <div class="meta-item">
-                                            <i class="bi bi-shield-check"></i>
-                                            <span>Read, Update</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            @endforeach
+                            
                         </div>
 
                         <!-- Pagination -->

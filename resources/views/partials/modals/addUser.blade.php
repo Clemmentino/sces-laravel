@@ -1,4 +1,3 @@
-<!-- ADD USER MODAL -->
 <div class="modal fade" id="addUser" tabindex="-1" aria-labelledby="addUserLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
         <div class="modal-content modern-modal">
@@ -9,8 +8,9 @@
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
+            
             <div class="modal-body">
-                <form id="addUserForm" class="modern-form" method="POST" action="#">
+                <form action="{{ route('users.store') }}" method="POST" id="addUserForm" class="modern-form">
                     @csrf
 
                     <div class="info-section mb-4">
@@ -18,51 +18,45 @@
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label for="addFirstName" class="form-label">First Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="addFirstName" placeholder="Enter first name" required>
+                                <input type="text" class="form-control" id="addFirstName" name="first_name" placeholder="Enter first name" required>
                             </div>
                             <div class="col-md-6">
                                 <label for="addLastName" class="form-label">Last Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="addLastName" placeholder="Enter last name" required>
+                                <input type="text" class="form-control" id="addLastName" name="last_name" placeholder="Enter last name" required>
                             </div>
                             <div class="col-md-12">
                                 <label for="addEmail" class="form-label">Email Address</label>
-                                <input type="email" class="form-control" id="addEmail" placeholder="Enter email (optional)">
+                                <input type="email" class="form-control" id="addEmail" name="email" placeholder="Enter email">
                             </div>
                         </div>
                     </div>
 
                     <div class="info-section">
-                        <h6 class="info-section-title">Account & Security</h6>
+                        <h6 class="info-section-title">Account</h6>
                         <div class="row g-3">
-                            <div class="col-md-6">
+                            <div class="col">
                                 <label for="addUsername" class="form-label">Username <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="addUsername" placeholder="Enter username" required>
+                                <input type="text" class="form-control" id="addUsername" name="username" placeholder="Enter username" required>
                             </div>
-                            <div class="col-md-6">
-                                <label for="addRole" class="form-label">Role <span class="text-danger">*</span></label>
-                                <select class="form-select" id="addRole" required>
-                                    <option value="" selected disabled>Select role</option>
-                                    <option value="Admin">Admin</option>
-                                    <option value="Staff">Staff</option>
-                                    <option value="Technician">Technician</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6">
+                            <div class="col">
                                 <label for="addPassword" class="form-label">Password <span class="text-danger">*</span></label>
-                                <input type="password" class="form-control" id="addPassword" placeholder="Enter password" required>
+                                <input type="password" class="form-control" id="addPassword" name="password" placeholder="Enter password" required>
                             </div>
-                            <div class="col-md-6">
-                                <label for="addConfirmPassword" class="form-label">Confirm Password <span class="text-danger">*</span></label>
-                                <input type="password" class="form-control" id="addConfirmPassword" placeholder="Confirm password" required>
-                            </div>
-                            <div class="col-12">
-                                <label for="addNotes" class="form-label">Admin Notes</label>
-                                <textarea class="form-control" id="addNotes" rows="3" placeholder="Add onboarding notes or special instructions..."></textarea>
+                            <div class="col">
+                                <label for="addRole" class="form-label">Role <span class="text-danger">*</span></label>
+                                <select class="form-select" id="addRole" name="role" required>
+                                      <option selected disabled>Select Role</option>
+                                    <option value="1">Admin</option>
+                                    <option value="2">Staff</option>
+                                    <option value="3">Technician</option>
+                                </select>
                             </div>
                         </div>
                     </div>
+                
                 </form>
             </div>
+            
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     <i class="bi bi-x-circle me-1"></i>Cancel

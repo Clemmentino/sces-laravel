@@ -17,10 +17,16 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    protected $table= 'users';
+    protected $primaryKey = 'id';
     protected $fillable = [
+        'username',
         'name',
         'email',
         'password',
+        'role',
+        'first_name',
+        'last_name',
     ];
 
     /**
@@ -44,5 +50,10 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    public function roleRelation()
+    {
+        
+        return $this->belongsTo(Role::class, 'role', 'roleID');
     }
 }

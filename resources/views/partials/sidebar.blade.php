@@ -1,4 +1,6 @@
-<?php $role = Auth::user()->role; ?>
+<?php 
+$user = Auth::user();
+$userRole = $user->roleRelation->role; ?>
 
 <!-- DESKTOP SIDEBAR -->
 <div class="sidebar" id="sidebar">
@@ -12,7 +14,7 @@
 
         <div class="nav-items">
 
-            @if ($role === 'Admin' || $role === 'Technician')
+            @if ($userRole === 'Admin' || $userRole === 'Technician' || $userRole === 'Staff')
                 <a href="{{ route('dashboard') }}"
                     class="nav-item text-decoration-none {{ request()->routeIs('dashboard') ? 'active' : '' }}"
                     data-target="dashboard">
@@ -25,7 +27,7 @@
                 </a>
             @endif
 
-            @if ($role === 'Admin' || $role === 'Staff')
+            @if ($userRole === 'Admin' || $userRole === 'Staff')
                 <a href="{{ route('reports') }}"
                     class="nav-item text-decoration-none {{ request()->routeIs('reports') ? 'active' : '' }}"
                     data-target="reports">
@@ -40,7 +42,7 @@
                 </a>
             @endif
 
-            @if ($role === 'Admin' || $role === 'Staff' || $role === 'Technician')
+            @if ($userRole === 'Admin' || $userRole === 'Staff' || $userRole === 'Technician')
                 <a href="{{ route('control') }}"
                     class="nav-item text-decoration-none {{ request()->routeIs('control') ? 'active' : '' }}"
                     data-target="control">
@@ -53,7 +55,7 @@
                 </a>
             @endif
 
-            @if ($role === 'Admin' || $role === 'Staff')
+            @if ($userRole === 'Admin' || $userRole === 'Staff')
                 <a href="{{ route('schedule') }}"
                     class="nav-item text-decoration-none {{ request()->routeIs('schedule') ? 'active' : '' }}"
                     data-target="control">
@@ -66,7 +68,7 @@
                 </a>
             @endif
 
-            @if ($role === 'Admin')
+            @if ($userRole === 'Admin')
                 <a href="{{ route('users') }}"
                     class="nav-item text-decoration-none {{ request()->routeIs('users') ? 'active' : '' }}"
                     data-target="usersPanel">
@@ -144,7 +146,7 @@
 
     <!-- Bottom Navigation Bar -->
     <nav class="bottom-navbar">
-        @if ($role === 'Admin' || $role === 'Technician')
+        @if ($userRole === 'Admin' || $userRole === 'Technician')
             <a href="{{ route('dashboard') }}"
                 class="bottom-nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}"
                 data-target="dashboard">
@@ -157,7 +159,7 @@
             </a>
         @endif
 
-        @if ($role === 'Admin' || $role === 'Staff')
+        @if ($userRole === 'Admin' || $userRole === 'Staff')
             <a href="{{ route('reports') }}"
                 class="bottom-nav-item {{ request()->routeIs('reports') ? 'active' : '' }}" data-target="reports">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -171,7 +173,7 @@
             </a>
         @endif
 
-        @if ($role === 'Admin' || $role === 'Staff' || $role === 'Technician')
+        @if ($userRole === 'Admin' || $userRole === 'Staff' || $userRole === 'Technician')
             <a href="{{ route('control') }}"
                 class="bottom-nav-item {{ request()->routeIs('control') ? 'active' : '' }}" data-target="control">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -183,7 +185,7 @@
             </a>
         @endif
 
-        @if ($role === 'Admin')
+        @if ($userRole === 'Admin')
             <a href="{{ route('users') }}" class="bottom-nav-item {{ request()->routeIs('users') ? 'active' : '' }}"
                 data-target="usersPanel">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
