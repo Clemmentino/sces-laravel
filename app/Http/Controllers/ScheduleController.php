@@ -12,7 +12,8 @@ class ScheduleController extends Controller
      */
     public function index()
     {
-        //
+        $allSchedules = Schedule::all();
+        return view('schedule',['schedules'=>$allSchedules]);
     }
 
     /**
@@ -20,7 +21,7 @@ class ScheduleController extends Controller
      */
     public function create()
     {
-      
+       
     }
 
     /**

@@ -19,6 +19,7 @@ Route::middleware('auth')->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     Route::view('/reports', 'reports')->name('reports');
     Route::view('/control', 'control')->name('control');
+    Route::get('/schedule', [ScheduleController::class, 'index'])->name('schedule');
     Route::view('/users', 'users')->name('users');
     Route::view('/account', 'account')->name('account');
 
@@ -32,4 +33,4 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
-Route::resource('schedule', ScheduleController::class);
+// Route::resource('schedule', ScheduleController::class);
