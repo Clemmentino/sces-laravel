@@ -41,7 +41,7 @@
                             <h4 class="page-title mb-1">User Management</h4>
                             <p class="page-subtitle mb-0">Manage system users and their access permissions</p>
                         </div>
-                        <button type="button" class="btn btn-success btn-add-user" data-bs-toggle="modal" data-bs-target="#addUser">
+                        <button type="button" class="btn btn-success     btn-add-user" data-bs-toggle="modal" data-bs-target="#addUser">
                             <i class="bi bi-plus-circle me-2"></i>Add New User
                         </button>
                     </div>

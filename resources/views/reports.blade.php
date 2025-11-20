@@ -41,10 +41,10 @@
         <!-- Reports Header -->
         <div class="reports-header">
           @if($role === 'Staff')
-          <div class="welcome-banner mb-3">
-            <h5 class="mb-1">Hello, {{ htmlspecialchars(session('name')) }} 👋</h5>
-            <p class="text-muted small mb-0">Track and manage maintenance reports efficiently</p>
-          </div>
+            <div class="top-header pt-1 pb-2 mt-2">
+              <h4 class="fw-bold">Hello, {{ Auth::user()->first_name ?? 'User' }} 👋</h4>
+                <p class="text-muted small mb-3 mb-md-4">Track and manage maintenance reports efficiently</p>
+            </div>
           @endif
           <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
             <div>
