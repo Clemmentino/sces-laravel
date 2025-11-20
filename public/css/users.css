@@ -19,20 +19,21 @@
 }
 
 .btn-add-user {
-    background-color: rgb(23, 102, 39);
-    border-color: rgb(23, 102, 39);
+    background-color: #2d5a3d;
+    border-color: #2d5a3d;
     font-weight: 500;
     padding: 0.625rem 1.5rem;
+    height: 40px !important;
     display: inline-flex;
     align-items: center;
     transition: all 0.2s ease;
 }
 
 .btn-add-user:hover {
-    background-color: rgb(19, 85, 32);
-    border-color: rgb(19, 85, 32);
+    background-color: #234a31;
+    border-color: #234a31;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(23, 102, 39, 0.3);
+    box-shadow: 0 4px 12px rgba(45, 90, 61, 0.3);
 }
 
 /* Statistics Cards */
@@ -433,7 +434,7 @@
 /* Info Sections */
 .info-section {
     padding: 1rem;
-    background: #f8f9fa;
+    /* background: #f8f9fa; */
     border-radius: 10px;
     border: 1px solid #e9ecef;
 }
