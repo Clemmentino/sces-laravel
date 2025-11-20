@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->enum('role', ['Admin', 'Staff', 'Technician'])->default('Staff');
+            $table->foreignId('role')->constrained('roles', 'roleID');
             $table->string('first_name');
             $table->string('last_name');
             $table->rememberToken();

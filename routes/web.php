@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ScheduleController;
+use App\Http\Controllers\UserController;
+
 
 // ===== PUBLIC ROUTES =====
 Route::get('/', function () {
@@ -20,7 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::view('/reports', 'reports')->name('reports');
     Route::view('/control', 'control')->name('control');
     Route::get('/schedule', [ScheduleController::class, 'index'])->name('schedule');
-    Route::view('/users', 'users')->name('users');
+    Route::get('/users', [UserController::class,'index'])->name('users');
     Route::view('/account', 'account')->name('account');
 
     // API Routes
@@ -31,6 +33,12 @@ Route::middleware('auth')->group(function () {
 
     // Auth Routes
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    
+    // Route::resource('schedule', ScheduleController::class);
+    Route::post('/adduser/store',[UserController::class,'store'])->name('users.store');
+
+    
 });
 
-// Route::resource('schedule', ScheduleController::class);
+

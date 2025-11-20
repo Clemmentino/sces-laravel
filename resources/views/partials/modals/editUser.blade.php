@@ -30,10 +30,6 @@
                                 <div class="info-display">Nov 10, 2025</div>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">Last Active</label>
-                                <div class="info-display">2 hours ago</div>
-                            </div>
-                            <div class="col-md-6">
                                 <label class="form-label">Access Level</label>
                                 <div class="info-display d-flex align-items-center gap-2">
                                     <i class="bi bi-shield-check text-success"></i>Full Access

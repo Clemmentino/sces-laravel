@@ -24,8 +24,10 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        $user = Auth::user();
+        $userRole = $user->roleRelation->role;
         // Role-based redirect
-        return match(Auth::user()->role) {
+        return match($userRole) {
             'Admin', 'Technician' => redirect()->route('dashboard'),
             'Staff' => redirect()->route('reports'),
             default => redirect()->route('dashboard'),

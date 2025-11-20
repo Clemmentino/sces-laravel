@@ -18,12 +18,18 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    protected $table= 'users';
+    protected $primaryKey = 'id';
     protected $fillable = [
+        'username',
         'name',
         'first_name',
         'last_name',
         'email',
         'password',
+        'role',
+        'first_name',
+        'last_name',
     ];
 
     /**
@@ -48,14 +54,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-
-    /**
-     * Get the user's full name.
-     *
-     * @return string
-     */
-    public function getFullNameAttribute(): string
+    public function roleRelation()
     {
-        return trim("{$this->first_name} {$this->last_name}");
+        
+        return $this->belongsTo(Role::class, 'role', 'roleID');
     }
 }
