@@ -11,7 +11,7 @@
             
             <div class="modal-body">
                 <form action="{{ route('users.store') }}" method="POST" id="addUserForm" class="modern-form">
-                    @csrf
+                    {!! csrf_field() !!}
 
                     <div class="info-section mb-4">
                         <h6 class="info-section-title">Personal Details</h6>

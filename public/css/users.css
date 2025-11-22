@@ -307,15 +307,15 @@
 /* Edit Button */
 /* Action Button */
 .action-btn {
-    color: #2d5a3d;
-    border-color: #2d5a3d;
+    /* color: #2d5a3d;
+    border-color: #2d5a3d; */
     font-weight: 500;
     transition: all 0.2s ease;
 }
 
 .action-btn:hover {
-    background-color: #2d5a3d;
-    border-color: #2d5a3d;
+    /* background-color: #2d5a3d;
+    border-color: #2d5a3d; */
     color: #fff;
     transform: translateY(-1px);
 }
