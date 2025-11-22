@@ -66,11 +66,11 @@ class UserController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(User $user)
+    public function edit($id)
     {
         $allRoles = Role::all();
-        $allRoles = User::find($id);
-        return view('users',['roles'=>$allRoles,'user'=>$allRoles]);
+        $allUsers = User::find($id);
+        return view('users',['roles'=>$allRoles,'users'=>$allUsers]);
     }
 
     /**

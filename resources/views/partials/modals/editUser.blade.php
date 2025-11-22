@@ -10,20 +10,20 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="editUserForm" class="modern-form" method="POST" action="#">
+                <form id="editUserForm" class="modern-form" method="POST" action="">
                     @csrf
-                    @method('PUT')
+                    @method('PATCH')
 
                     <div class="info-section mb-4">
                         <h6 class="info-section-title">Account Overview</h6>
                         <div class="row g-3">
                             <div class="col-md-4">
                                 <label class="form-label">User ID</label>
-                                <div class="info-display">#001</div>
+                                <input class="info-display" value="{{ $users->id }}" disabled>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label">Username</label>
-                                <div class="info-display">@mark</div>
+                                <input type="form-control" value>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label">Created On</label>
