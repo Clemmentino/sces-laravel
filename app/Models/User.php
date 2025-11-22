@@ -18,7 +18,8 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-    protected $table= 'users';
+    protected $table = 'users';
+
     protected $primaryKey = 'id';
     protected $fillable = [
         'username',
@@ -56,7 +57,7 @@ class User extends Authenticatable
     }
     public function roleRelation()
     {
-        
+
         return $this->belongsTo(Role::class, 'role', 'roleID');
     }
 }

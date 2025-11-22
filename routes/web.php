@@ -34,11 +34,11 @@ Route::middleware('auth')->group(function () {
     // Auth Routes
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    
+
     // Route::resource('schedule', ScheduleController::class);
     Route::post('/adduser/store',[UserController::class,'store'])->name('users.store');
 
-    
+
 });
 
 
