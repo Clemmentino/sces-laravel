@@ -38,7 +38,7 @@ class UserController extends Controller
             'username'   => 'required|string|max:255|unique:users',
             'email'      => 'required|email|unique:users',
             'password'   => 'required|min:6',
-            'role'       => 'required|integer' 
+            'role'       => 'required|integer'
         ]);
 
         // 2. Create the User
@@ -88,4 +88,6 @@ class UserController extends Controller
     {
         //
     }
+
+
 }

@@ -15,7 +15,7 @@ class RoleSeeder extends Seeder
     {
         // Create Admin Role (ID 1)
         DB::table('roles')->insert([
-            'roleID' => 1, 
+            'roleID' => 1,
             'role' => 'Admin',
             'created_at' => now(),
             'updated_at' => now(),
@@ -28,7 +28,7 @@ class RoleSeeder extends Seeder
             'created_at' => now(),
             'updated_at' => now(),
         ]);
-        
+
         // Create Technician Role (ID 3) - Optional
         DB::table('roles')->insert([
             'roleID' => 3,
