@@ -73,7 +73,7 @@
                   <div class="col-md-4">
                     <div class="d-flex align-items-center gap-2 mb-1">
                       <h5 class="profile-name mb-0" id="displayName">
-                        {{ Auth::user()->full_name ?? 'User' }}
+                        {{ Auth::user()->first_name ?? 'User' }} {{ Auth::user()->last_name ?? 'User' }}
                       </h5>
                       <button class="btn btn-sm btn-light rounded-circle p-1 edit-btn"
                               data-bs-toggle="modal" data-bs-target="#editProfileModal">
@@ -82,7 +82,7 @@
                     </div>
                     <p class="profile-title mb-0">
                       <span class="badge-role">
-                        {{ Auth::user()->role ?? 'User' }}
+                        {{ Auth::user()->roleRelation->role ?? 'User' }}
                       </span>
                     </p>
                   </div>

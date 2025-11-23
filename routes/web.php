@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
 
 
 // ===== PUBLIC ROUTES =====
@@ -23,7 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::view('/control', 'control')->name('control');
     Route::get('/schedule', [ScheduleController::class, 'index'])->name('schedule');
     Route::get('/users', [UserController::class,'index'])->name('users');
-    Route::view('/account', 'account')->name('account');
+    Route::get('/account', [ProfileController::class,'index'])->name('account');
 
     // API Routes
     Route::prefix('api')->group(function () {
@@ -37,6 +38,8 @@ Route::middleware('auth')->group(function () {
 
     // Route::resource('schedule', ScheduleController::class);
     Route::post('/adduser/store',[UserController::class,'store'])->name('users.store');
+    Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 
 
 });

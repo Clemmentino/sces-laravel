@@ -17,17 +17,13 @@
                     <div class="info-section mb-4">
                         <h6 class="info-section-title">Account Overview</h6>
                         <div class="row g-3">
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <label class="form-label">User ID</label>
-                                <input class="info-display" value="{{ $users->id }}" disabled>
+                                <input type="text" class="form-control" id="userID" name="userID" disabled>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <label class="form-label">Username</label>
-                                <input type="form-control" value>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Created On</label>
-                                <div class="info-display">Nov 10, 2025</div>
+                                <input type="text" class="form-control" id="editUsername" disabled>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Access Level</label>
@@ -43,23 +39,23 @@
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label for="editFirstName" class="form-label">First Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="editFirstName" value="Mark" required>
+                                <input type="text" class="form-control" id="editFirstName" name="first_name" required>
                             </div>
                             <div class="col-md-6">
                                 <label for="editLastName" class="form-label">Last Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="editLastName" value="Jhon" required>
+                                <input type="text" class="form-control" id="editLastName" name="last_name" required>
                             </div>
                             <div class="col-md-6">
                                 <label for="editRole" class="form-label">Role <span class="text-danger">*</span></label>
-                                <select class="form-select" id="editRole" required>
-                                    <option value="Admin" selected>Admin</option>
-                                    <option value="Staff">Staff</option>
-                                    <option value="Technician">Technician</option>
+                                <select class="form-select" id="editRole" name="role" required>
+                                    @foreach ($roles as $role)
+                                        <option value="{{ $role->roleID }}">{{ $role->role }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="col-md-6">
                                 <label for="editEmail" class="form-label">Email Address</label>
-                                <input type="email" class="form-control" id="editEmail" value="mark.jhon@smartcampus.com">
+                                <input type="email" class="form-control" id="editEmail" name="email">
                             </div>
                         </div>
                     </div>

@@ -20,6 +20,8 @@ return new class extends Migration
             $table->foreignId('role')->constrained('roles', 'roleID');
             $table->string('first_name');
             $table->string('last_name');
+            $table->string('gender');
+            $table->string('status')
             $table->rememberToken();
             $table->timestamps();
         });

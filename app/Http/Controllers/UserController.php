@@ -15,7 +15,8 @@ class UserController extends Controller
     public function index()
     {
          $allUsers = User::all();
-         return view('users',['users'=>$allUsers]);
+         $allRole = Role::all();
+         return view('users',['users'=>$allUsers,'roles'=>$allRole]);
     }
 
     /**
@@ -78,15 +79,31 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        //
+        $request->validate([
+            'first_name' => 'required|string|max:255',
+            'last_name'  => 'required|string|max:255',
+            'email'      => 'required|email|unique:users,email,' . $user->id,
+            'role'       => 'required|integer'
+        ]);
+
+        $user->update([
+            'first_name' => $request->first_name,
+            'last_name'  => $request->last_name,
+            'email'      => $request->email,
+            'role'       => $request->role,
+        ]);
+
+        return redirect()->back()->with('success', 'User updated successfully!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(User $user)
+    public function destroy($user)
     {
-        //
+        User::destroy($user);
+
+        return redirect()->back()->with('success', 'User deleted successfully!');
     }
 
 

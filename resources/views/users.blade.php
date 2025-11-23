@@ -20,8 +20,7 @@
     <link rel="stylesheet" href="{{ asset('css/global.css') }}">
     <link rel="stylesheet" href="{{ asset('css/users.css') }}">
 
-    <!-- Scripts -->
-    <script src="{{ asset('js/sidebar.js') }}" defer></script>
+
 </head>
 
 <body>
@@ -41,7 +40,8 @@
                             <h4 class="page-title mb-1">User Management</h4>
                             <p class="page-subtitle mb-0">Manage system users and their access permissions</p>
                         </div>
-                        <button type="button" class="btn btn-success     btn-add-user" data-bs-toggle="modal" data-bs-target="#addUser">
+                        <button type="button" class="btn btn-success     btn-add-user" data-bs-toggle="modal"
+                            data-bs-target="#addUser">
                             <i class="bi bi-plus-circle me-2"></i>Add New User
                         </button>
                     </div>
@@ -55,7 +55,7 @@
                                 <i class="bi bi-people-fill"></i>
                             </div>
                             <div class="stat-details">
-                                <h3 class="stat-number">3</h3>
+                                <h3 class="stat-number">{{ count($users) }}</h3>
                                 <p class="stat-label">Total Users</p>
                             </div>
                         </div>
@@ -93,7 +93,8 @@
                                 <div class="col-lg-8">
                                     <div class="search-box">
                                         <i class="bi bi-search search-icon"></i>
-                                        <input type="text" id="searchUsers" class="form-control search-input" placeholder="Search by ID, name, username, or role...">
+                                        <input type="text" id="searchUsers" class="form-control search-input"
+                                            placeholder="Search by ID, name, username, or role...">
                                     </div>
                                 </div>
                                 <div class="col-lg-4">
@@ -109,41 +110,54 @@
                         <!-- Users Cards -->
                         <div class="users-list">
                             <!-- User Card 1 -->
-                            @foreach ( $users as $user)
+                            @foreach ($users as $user)
                                 <div class="user-card">
-                                <div class="user-card-header">
-                                    <div class="d-flex align-items-center gap-3 flex-wrap">
-                                        <span class="user-id-badge">{{ $user->id }}</span>
-                                        <div class="role-badge role-admin">
-                                            <i class="bi bi-shield-fill">{{ $user->role }}</i> 
+                                    <div class="user-card-header">
+                                        <div class="d-flex align-items-center gap-3 flex-wrap">
+                                            <span class="user-id-badge">{{ $user->id }}</span>
+                                            <div class="role-badge role-admin">
+                                                <i class="bi bi-shield-fill">{{ $user->roleRelation->role }}</i>
+                                            </div>
+                                            <span class="status-badge status-active">Active</span>
                                         </div>
-                                        <span class="status-badge status-active">Active</span>
-                                    </div>
-                                    <button class="btn btn-sm btn-outline-success action-btn rounded-3" type="button" data-bs-toggle="modal" data-bs-target="#editUser">
-                                        <i class="bi bi-pencil-square"></i> Edit User
-                                    </button>
-                                </div>
-                                <div class="user-card-body">
-                                    <h6 class="user-card-title">{{ $user->first_name  }}</h6>
-                                    <p class="user-card-username">{{ $user->username }}</p></p>
-                                    <div class="user-card-meta">
-                                        <div class="meta-item">
-                                            <i class="bi bi-person-circle"></i>
-                                            <span>{{ $user->email }}</span>
-                                        </div>
-                                        <div class="meta-item">
-                                            <i class="bi bi-calendar3"></i>
-                                            <span>{{ $user->created_at }}</span>
-                                        </div>
-                                        <div class="meta-item">
-                                            <i class="bi bi-shield-check"></i>
-                                            <span>Full Access</span>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-success action-btn rounded-3"
+                                                type="button" data-bs-toggle="modal" data-bs-target="#editUser"
+                                                data-id="{{ $user->id }}" data-username="{{ $user->username }}"
+                                                data-fName="{{ $user->first_name }}"
+                                                data-lName="{{ $user->last_name }}" data-role="{{ $user->role }}"
+                                                data-email="{{ $user->email }}">
+                                                <i class="bi bi-pencil-square"></i> Edit User
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger action-btn rounded-3 delete-user-btn"
+                                                type="button" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                                data-id="{{ $user->id }}" data-name="{{ $user->username }}">
+                                                <i class="bi bi-person-x"></i></i> Delete User
+                                            </button>
                                         </div>
                                     </div>
+                                    <div class="user-card-body">
+                                        <h6 class="user-card-title">{{ $user->first_name }}</h6>
+                                        <p class="user-card-username">{{ $user->username }}</p>
+                                        </p>
+                                        <div class="user-card-meta">
+                                            <div class="meta-item">
+                                                <i class="bi bi-person-circle"></i>
+                                                <span>{{ $user->email }}</span>
+                                            </div>
+                                            <div class="meta-item">
+                                                <i class="bi bi-calendar3"></i>
+                                                <span>{{ $user->created_at }}</span>
+                                            </div>
+                                            <div class="meta-item">
+                                                <i class="bi bi-shield-check"></i>
+                                                <span>Full Access</span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
                             @endforeach
-                            
+
                         </div>
 
                         <!-- Pagination -->
@@ -152,7 +166,8 @@
                             <nav>
                                 <ul class="pagination pagination-sm mb-0">
                                     <li class="page-item disabled">
-                                        <a class="page-link" href="#" tabindex="-1"><i class="bi bi-chevron-left"></i></a>
+                                        <a class="page-link" href="#" tabindex="-1"><i
+                                                class="bi bi-chevron-left"></i></a>
                                     </li>
                                     <li class="page-item active"><a class="page-link" href="#">1</a></li>
                                     <li class="page-item disabled">
@@ -168,8 +183,13 @@
         </div> <!-- End of Container -->
     </div> <!-- End of Main Content -->
 
-    @include('partials.modals.addUser')
-    @include('partials.modals.editUser')
+    @include('partials.modals.usersModal.addUser')
+    @include('partials.modals.usersModal.editUser')
+    @include('partials.modals.usersModal.deleteUser')
+
+    <!-- Scripts -->
+    <script src="{{ asset('js/sidebar.js') }}" defer></script>
+    <script src="{{ asset('js/users.js') }}" defer></script>
 </body>
 
 </html>

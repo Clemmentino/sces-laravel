@@ -23,14 +23,11 @@ class User extends Authenticatable
     protected $primaryKey = 'id';
     protected $fillable = [
         'username',
-        'name',
         'first_name',
         'last_name',
         'email',
         'password',
         'role',
-        'first_name',
-        'last_name',
     ];
 
     /**
