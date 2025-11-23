@@ -8,7 +8,7 @@
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            
+
             <div class="modal-body">
                 <form action="{{ route('users.store') }}" method="POST" id="addUserForm" class="modern-form">
                     {!! csrf_field() !!}
@@ -24,9 +24,18 @@
                                 <label for="addLastName" class="form-label">Last Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="addLastName" name="last_name" placeholder="Enter last name" required>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-6">
                                 <label for="addEmail" class="form-label">Email Address</label>
                                 <input type="email" class="form-control" id="addEmail" name="email" placeholder="Enter email">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="addGender" class="form-label">Gender <span class="text-danger">*</span></label>
+                                <select class="form-select" id="addGender" name="gender" required>
+                                    <option selected disabled>Select Gender</option>
+                                    <option value="1">Male</option>
+                                    <option value="2">Female</option>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -53,10 +62,10 @@
                             </div>
                         </div>
                     </div>
-                
+
                 </form>
             </div>
-            
+
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     <i class="bi bi-x-circle me-1"></i>Cancel
