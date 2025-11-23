@@ -20,6 +20,9 @@
     <link rel="stylesheet" href="{{ asset('css/piechart.css') }}">
     <link rel="stylesheet" href="{{ asset('css/linegraph.css') }}">
 
+
+
+
     <!-- Vue + Dashboard JS -->
     @vite(['resources/js/dashboard.js'])
 </head>

@@ -11,37 +11,42 @@ class DashboardController extends Controller
 
     public function getEnergyData()
     {
-        // Get all active appliances grouped by category
+        // Group by appliance name (not category since it doesn't exist)
         $appliances = Appliance::where('is_active', true)
             ->get()
-            ->groupBy('category')
+            ->groupBy('appliance')  // Changed from 'category' to 'appliance'
             ->map(function ($items) {
                 return $items->sum(function ($item) {
                     return $item->kwh_per_unit * $item->quantity;
                 });
             });
 
-        // Get device counts for status display
+        // Get top 3 appliances for device status
         $deviceStatus = Appliance::where('is_active', true)
-            ->select('name', 'category', 'quantity')
-            ->selectRaw('(kwh_per_unit * quantity) as total_kwh')
-            ->orderByDesc('total_kwh')
-            ->limit(3)
             ->get()
             ->map(function ($item) {
                 return [
-                    'name' => $item->category,
-                    'kwh' => round($item->total_kwh, 2),
-                    'is_online' => true
+                    'name' => $item->appliance,  // Changed from 'category'
+                    'kwh' => round($item->kwh_per_unit * $item->quantity, 2),
+                    'is_online' => true,
+                    'total_kwh' => $item->kwh_per_unit * $item->quantity
                 ];
+            })
+            ->sortByDesc('total_kwh')
+            ->take(3)
+            ->values()  // Reset array keys
+            ->map(function ($item) {
+                unset($item['total_kwh']); // Remove sorting field
+                return $item;
             });
 
         return response()->json([
-            'chartData' => $appliances,
-            'deviceStatus' => $deviceStatus,
+            'chartData' => $appliances->toArray(),  // Convert to array for Chart.js
+            'deviceStatus' => $deviceStatus->values()->toArray(),
             'total' => round($appliances->sum(), 2)
         ]);
     }
+
 
 
     public function getConsumptionData(Request $request)

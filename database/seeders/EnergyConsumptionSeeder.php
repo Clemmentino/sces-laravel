@@ -17,13 +17,11 @@ class EnergyConsumptionSeeder extends Seeder
             // Morning (6-9 AM): Low usage
             if ($hour < 10) {
                 $kwh = rand(15, 35);
-            }
-            // Peak (10 AM - 3 PM): High usage
-            elseif ($hour <= 15) {
+            } elseif ($hour <= 15) {
+                // Peak (10 AM - 3 PM): High usage
                 $kwh = rand(65, 80);
-            }
-            // Evening (4-10 PM): Medium usage
-            else {
+            } else {
+                // Evening (4-10 PM): Medium usage
                 $kwh = rand(35, 55);
             }
 
