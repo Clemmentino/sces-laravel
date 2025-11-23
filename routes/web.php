@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
 
 
 // ===== PUBLIC ROUTES =====
@@ -23,7 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::view('/control', 'control')->name('control');
     Route::get('/schedule', [ScheduleController::class, 'index'])->name('schedule');
     Route::get('/users', [UserController::class,'index'])->name('users');
-    Route::view('/account', 'account')->name('account');
+    Route::get('/account', [ProfileController::class,'index'])->name('account');
 
     // API Routes
     Route::prefix('api')->group(function () {
