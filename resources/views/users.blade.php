@@ -40,7 +40,7 @@
                             <h4 class="page-title mb-1">User Management</h4>
                             <p class="page-subtitle mb-0">Manage system users and their access permissions</p>
                         </div>
-                        <button type="button" class="btn btn-success     btn-add-user" data-bs-toggle="modal"
+                        <button type="button" class="btn btn-success btn-add-user" data-bs-toggle="modal"
                             data-bs-target="#addUser">
                             <i class="bi bi-plus-circle me-2"></i>Add New User
                         </button>
@@ -121,7 +121,7 @@
                                             <span class="status-badge status-active">Active</span>
                                         </div>
                                         <div>
-                                            <button class="btn btn-sm btn-outline-success action-btn rounded-3"
+                                            <button class="btn btn-sm btn-outline action-btn rounded-3" style="border:1px solid rgb(23, 102, 39); color:rgb(23, 102, 39); background-color:transparent;"
                                                 type="button" data-bs-toggle="modal" data-bs-target="#editUser"
                                                 data-id="{{ $user->id }}" data-username="{{ $user->username }}"
                                                 data-fName="{{ $user->first_name }}"

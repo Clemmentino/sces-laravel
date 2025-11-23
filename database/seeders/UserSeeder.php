@@ -18,6 +18,9 @@ class UserSeeder extends Seeder
             'role' => 1,
             'first_name' => 'Clemm',
             'last_name' => 'Amoguis',
+            //'gender' => 'Male',
+            //'status' => 'Active',
+
         ]);
 
         // Staff user
@@ -28,6 +31,8 @@ class UserSeeder extends Seeder
             'role' => 2,
             'first_name' => 'Zaira Nicole',
             'last_name' => 'Galve',
+            //'gender' => 'Female',
+            //'status' => 'Active',
         ]);
 
         // Technician user
@@ -38,6 +43,8 @@ class UserSeeder extends Seeder
             'role' => 3,
             'first_name' => 'Monch Walter',
             'last_name' => 'Quines',
+            //'gender' => 'Male',
+            //'status' => 'Active',
         ]);
     }
 }
