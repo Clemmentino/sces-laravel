@@ -1,48 +1,35 @@
-/* Import Poppins */
+/* Import Poppins font */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 * {
     font-family: 'Poppins', sans-serif !important;
 }
 
-:root {
-    --bs-primary: #176627 !important;
-    --bs-primary-rgb: 23, 102, 39 !important;
-}
-
-.btn-primary {
-    background-color: var(--bs-primary) !important;
-    border-color: var(--bs-primary) !important;
-}
-
-.text-primary {
-    color: var(--bs-primary) !important;
-}
-
-.bg-primary {
-    background-color: var(--bs-primary) !important;
-}
-
+/* Body background image and layout */
 body {
-    background: url("../images/Smart Campus Energy System_page-0003.jpg") center center / cover no-repeat;
+    background: url("../images/Smart Campus Energy System_page-0003.jpg") center center/cover no-repeat;
     min-height: 100vh;
 }
 
+/* Login container full height */
 .login-container {
     height: 100vh;
 }
 
+/* Login box styling */
 .login-box {
     width: 650px;
     max-width: 95%;
     background-color: white;
 }
 
+/* Login image background */
 .login-image {
-    background: url("../images/login-bg.jpg") center center / cover no-repeat;
+    background: url("../images/login-bg.jpg") center center/cover no-repeat;
     min-height: 350px;
 }
 
+/* Button success variant */
 .btn-success {
     background-color: #1e7d32;
     border: none;
@@ -52,6 +39,7 @@ body {
     background-color: #176627;
 }
 
+/* Form validation success and invalid states */
 .was-validated .form-control:valid,
 .was-validated .form-control:invalid {
     background-image: none !important;
@@ -69,11 +57,13 @@ body {
     box-shadow: 0 0 5px rgba(220, 53, 69, 0.4);
 }
 
+/* Form control focus */
 .form-control:focus {
     border-color: #228B22 !important;
     box-shadow: 0 0 5px rgba(34, 139, 34, 0.4);
 }
 
+/* Responsive adjustments for login */
 @media (max-width: 768px) {
     .login-box {
         width: 100%;
@@ -103,4 +93,3 @@ body {
         font-size: 0.9em;
     }
 }
-
