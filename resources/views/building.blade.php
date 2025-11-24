@@ -67,16 +67,7 @@
                                             placeholder="Search appliances, rooms, or buildings...">
                                     </div>
                                 </div>
-                                <div class="col-lg-6">
-                                    <div class="d-flex gap-2 justify-content-lg-end">
-                                        <button type="button" class="btn btn-outline-danger">
-                                            <i class="bi bi-power me-1"></i>Turn Off Selected
-                                        </button>
-                                        <button type="button" class="btn btn-outline-success">
-                                            <i class="bi bi-lightning-charge me-1"></i>Turn On Selected
-                                        </button>
-                                    </div>
-                                </div>
+
                             </div>
                         </div>
 
@@ -87,53 +78,40 @@
                                 <div class="user-card">
                                     <div class="user-card-header">
                                         <div class="d-flex align-items-center gap-3 flex-wrap">
-                                            <span class="user-id-badge">{{ $building->id }}</span>
-                                            <div class="role-badge role-admin">
+                                            <span class="user-id-badge">{{ $building->building_ID }}</span>
+                                            <div class="role-badge">
                                                 <i class="bi bi-shield-fill">{{ $building->building_Name }}</i>
                                             </div>
-                                            <span class="status-badge status-active">Active</span>
                                         </div>
                                         <div>
                                             @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
                                                 <button class="btn btn-sm btn-outline action-btn rounded-3"
                                                     style="border:1px solid rgb(23, 102, 39); color:rgb(23, 102, 39); background-color:transparent;"
-                                                    type="button" data-bs-toggle="modal"
-                                                    data-bs-target="#editUser" data-id="{{ $user->id }}"
-                                                    data-username="{{ $user->username }}"
-                                                    data-fName="{{ $user->first_name }}"
-                                                    data-lName="{{ $user->last_name }}"
-                                                    data-role="{{ $user->role }}"
-                                                    data-email="{{ $user->email }}">
-                                                    <i class="bi bi-pencil-square"></i> Edit User
+                                                    type="button" data-bs-toggle="modal" data-bs-target="#editBuilding"
+                                                    data-id="{{ $building->Building_ID }}"
+                                                    data-buildingName="{{ $building->building_Name }}">
+                                                    <i class="bi bi-pencil-square"></i> Edit Building
                                                 </button>
                                             @endif
                                             @if (auth()->user()->hasRole('Super Admin'))
                                                 <button
                                                     class="btn btn-sm btn-outline-danger action-btn rounded-3 delete-user-btn"
                                                     type="button" data-bs-toggle="modal"
-                                                    data-bs-target="#deleteModal" data-id="{{ $user->id }}"
-                                                    data-name="{{ $user->username }}">
-                                                    <i class="bi bi-person-x"></i></i> Delete User
+                                                    data-bs-target="#deleteBuilding"
+                                                    data-id="{{ $building->building_ID }}"
+                                                    data-name="{{ $building->building_Name }}">
+                                                    <i class="bi bi-person-x"></i></i> Delete Building
                                                 </button>
                                             @endif
                                         </div>
                                     </div>
                                     <div class="user-card-body">
-                                        <h6 class="user-card-title">{{ $user->first_name }}</h6>
-                                        <p class="user-card-username">{{ $user->username }}</p>
+                                        <h6 class="user-card-title">{{ $building->building_Name }}</h6>
                                         </p>
                                         <div class="user-card-meta">
                                             <div class="meta-item">
-                                                <i class="bi bi-person-circle"></i>
-                                                <span>{{ $user->email }}</span>
-                                            </div>
-                                            <div class="meta-item">
                                                 <i class="bi bi-calendar3"></i>
-                                                <span>{{ $user->created_at }}</span>
-                                            </div>
-                                            <div class="meta-item">
-                                                <i class="bi bi-shield-check"></i>
-                                                <span>Full Access</span>
+                                                <span>{{ $building->created_at }}</span>
                                             </div>
                                         </div>
                                     </div>
