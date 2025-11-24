@@ -33,8 +33,8 @@
                                 <label for="addGender" class="form-label">Gender <span class="text-danger">*</span></label>
                                 <select class="form-select" id="addGender" name="gender" required>
                                     <option selected disabled>Select Gender</option>
-                                    <option value="1">Male</option>
-                                    <option value="2">Female</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
                                 </select>
                             </div>
                         </div>
@@ -53,7 +53,7 @@
                             </div>
                             <div class="col">
                                 <label for="addRole" class="form-label">Role <span class="text-danger">*</span></label>
-                                
+
                                 <select class="form-select" id="editRole" name="role" required>
                                     <option value="" disabled selected>Select Role</option>
                                     @foreach ($roles as $role)

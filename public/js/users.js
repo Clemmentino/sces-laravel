@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var lastName = button.getAttribute('data-lName');
             var role = button.getAttribute('data-role');
             var email = button.getAttribute('data-email');
+            var gender = button.getAttribute('data-gender');
 
             var modal = this;
             modal.querySelector('#editUsername').value = username;
@@ -22,6 +23,13 @@ document.addEventListener('DOMContentLoaded', function () {
             for (var i = 0; i < roleSelect.options.length; i++) {
                 if (roleSelect.options[i].value == role) {
                     roleSelect.options[i].selected = true;
+                    break;
+                }
+            }
+            var genderSelect = modal.querySelector('#editGender');
+            for (var i = 0; i < genderSelect.options.length; i++) {
+                if (genderSelect.options[i].value == gender) {
+                    genderSelect.options[i].selected = true;
                     break;
                 }
             }

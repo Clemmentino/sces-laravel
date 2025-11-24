@@ -57,6 +57,14 @@
                                 <label for="editEmail" class="form-label">Email Address</label>
                                 <input type="email" class="form-control" id="editEmail" name="email">
                             </div>
+                            <div class="col-md-6">
+                                <label for="editGender" class="form-label">Gender <span class="text-danger">*</span></label>
+                                <select class="form-select" id="editGender" name="gender" required>
+                                    
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
 

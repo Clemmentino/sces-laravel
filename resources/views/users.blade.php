@@ -147,7 +147,9 @@
                                                     data-fName="{{ $user->first_name }}"
                                                     data-lName="{{ $user->last_name }}"
                                                     data-role="{{ $user->role }}"
-                                                    data-email="{{ $user->email }}">
+                                                    data-email="{{ $user->email }}"
+                                                    data-gender="{{ $user->gender }}"
+                                                    >
                                                     <i class="bi bi-pencil-square"></i> Edit User
                                                 </button>
                                             @endif

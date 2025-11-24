@@ -55,7 +55,6 @@
                                 <i class="bi bi-plus-circle me-2"></i>Add New Building
                             </button>
                         @endif
-
                     </div>
                 </div>
 
@@ -86,9 +85,7 @@
                                     <div class="building-card-header">
                                         <div class="d-flex align-items-center gap-3 flex-wrap">
                                             <span class="building-id-badge">{{ $building->building_ID }}</span>
-                                            <div class="role-badge role-admin">
-                                                <i class="bi bi-shield-fill">{{ $building->building_Name }}</i>
-                                            </div>
+
                                             <span class="status-badge status-active">Active</span>
                                         </div>
                                         <div>
@@ -133,6 +130,8 @@
             </div>
         </div>
     </div>
+
+    @include('partials.modals.buildingModals.addBuilding')
     <script src="{{ asset('js/sidebar.js') }}" defer></script>
     <script src="{{ asset('js/users.js') }}" defer></script>
 </body>

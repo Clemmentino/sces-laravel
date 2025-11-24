@@ -47,7 +47,8 @@ class UserController extends Controller
             'username'   => 'required|string|max:255|unique:users',
             'email'      => 'required|email|unique:users',
             'password'   => 'required|min:6',
-            'role'       => 'required|integer'
+            'role'       => 'required|integer',
+            'gender'     => 'required|string',
         ]);
 
         // 2. Create the User
@@ -97,7 +98,9 @@ class UserController extends Controller
             'first_name' => 'required|string|max:255',
             'last_name'  => 'required|string|max:255',
             'email'      => 'required|email|unique:users,email,' . $user->id,
-            'role'       => 'required|integer'
+            'role'       => 'required|integer',
+            'gender'     => 'required|string',
+
         ]);
 
         $user->update([
@@ -105,6 +108,7 @@ class UserController extends Controller
             'last_name'  => $request->last_name,
             'email'      => $request->email,
             'role'       => $request->role,
+            'gender'     => $request->gender,
         ]);
 
         return redirect()->back()->with('success', 'User updated successfully!');
