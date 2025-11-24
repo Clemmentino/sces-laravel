@@ -5,7 +5,7 @@
             <img src="{{ asset('images/SCES.png') }}" alt="Campus Logo" class="footer-logo-large">
             <p class="footer-desc">Empowering sustainable energy management for campus facilities</p>
         </div>
-
+<!-- Control Panel Header
         <div class="footer-links-wrap">
             <div class="footer-section">
                 <h6>Quick Links</h6>
@@ -14,6 +14,7 @@
                 <a href="{{ url('/reports') }}">Reports</a>
             </div>
         </div>
+-->
 
     </div>
 
