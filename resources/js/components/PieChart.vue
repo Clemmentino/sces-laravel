@@ -1,5 +1,5 @@
 <template>
-  <div class="card p-3 p-md-4 shadow-sm rounded-4">
+  <div class="pie-chart-container p-3 p-md-4 shadow-sm rounded-4">
     <h6 class="mb-1 fw-bold">Energy Consumption Overview</h6>
     <p class="mb-3 text-muted small">Distribution of energy consumption across all live devices for today</p>
 

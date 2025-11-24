@@ -38,21 +38,11 @@
                         <input type="text" class="form-control @error('username') is-invalid @enderror"
                             id="username" name="username" value="{{ old('username') }}"
                             placeholder="Enter username" required autofocus>
-                        @error('username')
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
                     </div>
 
                     <div class="mb-3">
                         <input type="password" class="form-control @error('password') is-invalid @enderror"
                             id="password" name="password" placeholder="Enter password" required>
-                        @error('password')
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
                     </div>
 
                     <button type="submit" class="btn btn-success w-100 fw-bold py-2">

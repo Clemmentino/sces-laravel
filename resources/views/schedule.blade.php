@@ -154,7 +154,7 @@
                     @endforeach
                     <div class="col">
                         <div class="schedule-card">
-                            
+
                         </div>
                     </div>
                 </div>

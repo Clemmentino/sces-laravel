@@ -15,6 +15,11 @@ canvas {
     max-height: 380px;
     margin: 0 auto;
     display: block;
+    margin-bottom: 8px;
+}
+
+.pie-chart-container {
+    background: #ffffff;
 }
 
 /* Centered total text inside the donut */

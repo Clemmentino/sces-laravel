@@ -188,7 +188,6 @@
     @include('partials.modals.usersModal.addUser')
     @include('partials.modals.usersModal.editUser')
     @include('partials.modals.usersModal.deleteUser')
-
     <!-- Scripts -->
     <script src="{{ asset('js/sidebar.js') }}" defer></script>
     <script src="{{ asset('js/users.js') }}" defer></script>

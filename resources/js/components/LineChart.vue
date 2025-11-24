@@ -1,5 +1,5 @@
 <template>
-  <div class="card p-3 p-md-4 shadow-sm rounded-4">
+  <div class="line-graph-container p-3 p-md-4 shadow-sm rounded-4">
     <h6 class="mb-1 fw-bold">Max vs Actual Demand</h6>
     <p class="mb-3 text-muted small">Comparison of peak demand against actual usage over time</p>
 
