@@ -92,7 +92,8 @@
                                         </div>
                                         <div>
                                             @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                                                <button class="btn btn-sm btn-outline action-btn rounded-3"
+                                                <button class="btn btn-sm btn-outline-success action-btn rounded-3" type="button" data-bs-toggle="modal"
+                                                    data-bs-target="#editBuilding"
                                                     style="border:1px solid rgb(23, 102, 39); color:rgb(23, 102, 39); background-color:transparent;"
                                                     type="button" data-bs-toggle="modal" data-bs-target="#editBuilding"
                                                     data-id="{{ $building->Building_ID }}"

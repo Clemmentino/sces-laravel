@@ -33,34 +33,17 @@
     <div class="main-content" id="main-content">
         <div class="container-fluid px-md-2">
             <div class="card-section active" id="usersPanel">
-                <!-- Page Header -->
+                <!-- Users Header -->
                 <div class="users-header">
-                    @if (session('success'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"
-                                aria-label="Close"></button>
-                        </div>
-                    @endif
-
-                    @if (session('error'))
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            {{ session('error') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"
-                                aria-label="Close"></button>
-                        </div>
-                    @endif
                     <div class="d-flex align-items-left justify-content-between flex-wrap gap-3">
                         <div>
                             <h4 class="page-title mb-1">User Management</h4>
                             <p class="page-subtitle mb-0">Manage system users and their access permissions</p>
                         </div>
-                        @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                            <button type="button" class="btn btn-success btn-add-user" data-bs-toggle="modal"
-                                data-bs-target="#addUser">
-                                <i class="bi bi-plus-circle me-2"></i>Add New User
-                            </button>
-                        @endif
+                        <button type="button" class="btn btn-success btn-add-user" data-bs-toggle="modal"
+                            data-bs-target="#addUser">
+                            <i class="bi bi-plus-circle me-2"></i>Add New User
+                        </button>
                     </div>
                 </div>
 
@@ -72,7 +55,7 @@
                                 <i class="bi bi-people-fill"></i>
                             </div>
                             <div class="stat-details">
-                                <h3 class="stat-number">{{ count($userCount) }}</h3>
+                                <h3 class="stat-number">{{ count($users) }}</h3>
                                 <p class="stat-label">Total Users</p>
                             </div>
                         </div>
@@ -138,28 +121,21 @@
                                             <span class="status-badge status-active">Active</span>
                                         </div>
                                         <div>
-                                            @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                                                <button class="btn btn-sm btn-outline action-btn rounded-3"
-                                                    style="border:1px solid rgb(23, 102, 39); color:rgb(23, 102, 39); background-color:transparent;"
-                                                    type="button" data-bs-toggle="modal"
-                                                    data-bs-target="#editUser" data-id="{{ $user->id }}"
-                                                    data-username="{{ $user->username }}"
-                                                    data-fName="{{ $user->first_name }}"
-                                                    data-lName="{{ $user->last_name }}"
-                                                    data-role="{{ $user->role }}"
-                                                    data-email="{{ $user->email }}">
-                                                    <i class="bi bi-pencil-square"></i> Edit User
-                                                </button>
-                                            @endif
-                                            @if (auth()->user()->hasRole('Super Admin'))
-                                                <button
-                                                    class="btn btn-sm btn-outline-danger action-btn rounded-3 delete-user-btn"
-                                                    type="button" data-bs-toggle="modal"
-                                                    data-bs-target="#deleteModal" data-id="{{ $user->id }}"
-                                                    data-name="{{ $user->username }}">
-                                                    <i class="bi bi-person-x"></i></i> Delete User
-                                                </button>
-                                            @endif
+                                            <button class="btn btn-sm btn-outline-success action-btn rounded-3" type="button" data-bs-toggle="modal"
+                                                data-bs-target="#editUser"
+                                                type="button" data-bs-toggle="modal" data-bs-target="#editUser"
+                                                data-id="{{ $user->id }}" data-username="{{ $user->username }}"
+                                                data-fName="{{ $user->first_name }}"
+                                                data-lName="{{ $user->last_name }}" data-role="{{ $user->role }}"
+                                                data-email="{{ $user->email }}">
+                                                <i class="bi bi-pencil-square"></i> Edit User
+                                            </button>
+
+                                            <button class="btn btn-sm btn-outline-danger rounded-3 delete-user-btn"
+                                                type="button" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                                data-id="{{ $user->id }}" data-name="{{ $user->username }}">
+                                                <i class="bi bi-person-x"></i></i> Delete User
+                                            </button>
                                         </div>
                                     </div>
                                     <div class="user-card-body">
@@ -186,10 +162,21 @@
 
                         </div>
 
-
                         <!-- Pagination -->
-                        <div class="mt-3">
-                            {{ $users->links() }}
+                        <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                            <div class="text-muted small">Showing 1 - 3 of 3 users</div>
+                            <nav>
+                                <ul class="pagination pagination-sm mb-0">
+                                    <li class="page-item disabled">
+                                        <a class="page-link" href="#" tabindex="-1"><i
+                                                class="bi bi-chevron-left"></i></a>
+                                    </li>
+                                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                    <li class="page-item disabled">
+                                        <a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a>
+                                    </li>
+                                </ul>
+                            </nav>
                         </div>
                     </div>
                 </div>
@@ -201,6 +188,7 @@
     @include('partials.modals.usersModal.addUser')
     @include('partials.modals.usersModal.editUser')
     @include('partials.modals.usersModal.deleteUser')
+
     <!-- Scripts -->
     <script src="{{ asset('js/sidebar.js') }}" defer></script>
     <script src="{{ asset('js/users.js') }}" defer></script>

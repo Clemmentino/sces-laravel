@@ -784,8 +784,8 @@ body.sidebar-expanded .main-content {
 }
 
 .btn-outline-success {
-    color: #2d5a3d;
     border-color: #2d5a3d;
+    transition: all 0.2s ease;
 }
 
 .btn-outline-success:hover {
