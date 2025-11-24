@@ -58,6 +58,10 @@
                 </div> <!-- End of Row -->
             </div> <!-- End of Dashboard App -->
         </div> <!-- End of Container -->
+
+
+ @include('partials.footer')
+
     </div> <!-- End of Main Content -->
 
     <script src="{{ asset('js/sidebar.js') }}" defer></script>

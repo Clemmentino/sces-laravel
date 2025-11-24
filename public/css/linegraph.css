@@ -1,4 +1,8 @@
 /* Demand Analysis Section */
+.line-graph-container {
+    background: #ffffff;
+}
+
 #demandAnalysis {
     margin-top: 1rem;
 }
@@ -15,6 +19,7 @@
     justify-content: space-between;
     align-items: center;
     background: #f9fbf9;
+    color: #6c757d;
     border-radius: 6px;
     padding: 0.55rem 0.8rem;
     margin-bottom: 0.4rem;
