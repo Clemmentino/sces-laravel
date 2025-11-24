@@ -37,10 +37,14 @@ class BuildingController extends Controller
             return redirect()->back()->with('error', 'You are not authorized to create users.');
         }
         $request->validate([
-            'building_Name' => 'required|string|max:255',
+            'addBuildingName' => 'required|string|max:255',
+            'addBuildingFloors'=>'required|integer',
+            'addBuildingRooms'=>'required|integer',
         ]);
         Building::create([
-            'building_Name' => $request->building_name,
+            'building_Name' => $request->addBuildingName,
+            'total_Floors'=>$request->addBuildingFloors,
+            'total_Rooms'=>$request->addBuildingRooms,
         ]);
 
         // 3. Redirect back with success

@@ -16,48 +16,23 @@
                     <div class="info-section mb-4">
                         <h6 class="info-section-title">Personal Details</h6>
                         <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="addFirstName" class="form-label">First Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="addFirstName" name="first_name" placeholder="Enter first name" required>
+                            <div class="col-md-12">
+                                <label for="addFirstName" class="form-label">Building Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="addBuildingName" name="addBuildingName" placeholder="Enter building name" required>
                             </div>
-                            <div class="col-md-6">
-                                <label for="addLastName" class="form-label">Last Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="addLastName" name="last_name" placeholder="Enter last name" required>
+                            <div class="col-md-12">
+                                <label for="addFirstName" class="form-label">Total Floors <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="addBuildingFloors" name="addBuildingFloors" placeholder="Enter building name" required>
                             </div>
-                            <div class="col-md-6">
-                                <label for="addEmail" class="form-label">Email Address</label>
-                                <input type="email" class="form-control" id="addEmail" name="email" placeholder="Enter email">
+                            <div class="col-md-12">
+                                <label for="addFirstName" class="form-label">Total Rooms <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="addBuildingRooms" name="addBuildingRooms" placeholder="Enter building name" required>
                             </div>
 
-                            <div class="col-md-6">
-                                <label for="addGender" class="form-label">Gender <span class="text-danger">*</span></label>
-                                <select class="form-select" id="addGender" name="gender" required>
-                                    <option selected disabled>Select Gender</option>
-                                    <option value="1">Male</option>
-                                    <option value="2">Female</option>
-                                </select>
-                            </div>
                         </div>
                     </div>
 
-                    <div class="info-section">
-                        <h6 class="info-section-title">Account</h6>
-                        <div class="row g-3">
-                            <div class="col">
-                                <label for="addUsername" class="form-label">Username <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="addUsername" name="username" placeholder="Enter username" required>
-                            </div>
-                            <div class="col">
-                                <label for="addPassword" class="form-label">Password <span class="text-danger">*</span></label>
-                                <input type="password" class="form-control" id="addPassword" name="password" placeholder="Enter password" required>
-                            </div>
-                            <div class="col">
-                                <label for="addRole" class="form-label">Role <span class="text-danger">*</span></label>
 
-                                
-                            </div>
-                        </div>
-                    </div>
 
                 </form>
             </div>
@@ -66,8 +41,8 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     <i class="bi bi-x-circle me-1"></i>Cancel
                 </button>
-                <button type="submit" class="btn btn-success" form="addUserForm">
-                    <i class="bi bi-check-circle me-1"></i>Add User
+                <button type="submit" class="btn btn-success" form="addBuildingForm">
+                    <i class="bi bi-check-circle me-1"></i>Add Building
                 </button>
             </div>
         </div>

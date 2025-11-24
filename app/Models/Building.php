@@ -10,5 +10,5 @@ class Building extends Model
     use HasFactory;
     protected $table ='buildings';
     protected $primaryKey='building_ID';
-    protected $fillable= ['building_Name'];
+    protected $fillable= ['building_Name','total_Floors','total_Rooms'];
 }
