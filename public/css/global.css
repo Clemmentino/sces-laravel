@@ -894,10 +894,11 @@ body.sidebar-expanded .main-content {
 }
 
 .footer-desc {
-    font-size: 0.95rem;
-    color: #556;
+    font-size: 0.85rem;
+    color: rgb(116, 116, 136);
     line-height: 1.5;
     margin: 0;
+    width: 60%;
 }
 
 .footer-links-wrap {

@@ -19,7 +19,7 @@ class UserSeeder extends Seeder
             'first_name' => 'Clemm',
             'last_name' => 'Amoguis',
             'gender' => 'Male',
-            'status' => 'Active',
+            //'status' => 'Active',
 
         ]);
 
@@ -32,7 +32,7 @@ class UserSeeder extends Seeder
             'first_name' => 'Zaira Nicole',
             'last_name' => 'Galve',
             'gender' => 'Female',
-            'status' => 'Active',
+            //'status' => 'Active',
         ]);
 
         // Technician user
@@ -44,7 +44,7 @@ class UserSeeder extends Seeder
             'first_name' => 'Monch Walter',
             'last_name' => 'Quines',
             'gender' => 'Male',
-            'status' => 'Active',
+            //'status' => 'Active',
         ]);
     }
 }
