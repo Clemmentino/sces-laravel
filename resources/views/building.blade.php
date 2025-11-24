@@ -55,10 +55,7 @@
                                 <i class="bi bi-plus-circle me-2"></i>Add New Building
                             </button>
                         @endif
-                        <button type="button" class="btn btn-success btn-add-appliance" data-bs-toggle="modal"
-                            data-bs-target="#addBuilding">
-                            <i class="bi bi-plus-circle me-2"></i>Register Building
-                        </button>
+
                     </div>
                 </div>
 
