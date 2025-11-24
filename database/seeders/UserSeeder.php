@@ -16,6 +16,7 @@ class UserSeeder extends Seeder
             'email' => 'admin@sces.edu',
             'password' => Hash::make('admin123'),
             'role' => 1,
+<<<<<<< Updated upstream
             'first_name' => 'Clemm',
             'last_name' => 'Amoguis',
             'gender' => 'Male',

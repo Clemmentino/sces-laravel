@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('buildings', function (Blueprint $table) {
             $table->id('building_ID');
             $table->string('building_Name');
+            $table->integer('total_Floors');
+            $table->integer('total_Rooms');
             $table->timestamps();
         });
     }

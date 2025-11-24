@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Building;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class BuildingController extends Controller
 {
@@ -31,7 +32,19 @@ class BuildingController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // 0. Authorize the action
+        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+            return redirect()->back()->with('error', 'You are not authorized to create users.');
+        }
+        $request->validate([
+            'building_Name' => 'required|string|max:255',
+        ]);
+        Building::create([
+            'building_Name' => $request->building_name,
+        ]);
+
+        // 3. Redirect back with success
+        return redirect()->back()->with('success', 'Building created successfully!');
     }
 
     /**
@@ -45,10 +58,7 @@ class BuildingController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Building $building)
-    {
-        //
-    }
+    public function edit(Building $building) {}
 
     /**
      * Update the specified resource in storage.
