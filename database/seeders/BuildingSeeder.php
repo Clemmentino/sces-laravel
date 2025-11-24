@@ -11,7 +11,7 @@ class BuildingSeeder extends Seeder
     {
         DB::table('buildings')->insert([
             'building_ID' => 1,
-            'building_Name' => 'Main Building',
+            'building_Name' => 'Academic Building',
             'created_at' => now(),
             'updated_at' => now(),
         ]);

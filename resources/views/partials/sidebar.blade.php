@@ -14,7 +14,7 @@ $userRole = $user->roleRelation->role; ?>
 
         <div class="nav-items">
 
-            @if ($userRole === 'Admin' || $userRole === 'Technician' || $userRole === 'Staff')
+            @if ($userRole === 'Super Admin' || $userRole === 'Admin' || $userRole === 'Technician' || $userRole === 'Staff')
                 <a href="{{ route('dashboard') }}"
                     class="nav-item text-decoration-none {{ request()->routeIs('dashboard') ? 'active' : '' }}"
                     data-target="dashboard">
@@ -27,7 +27,7 @@ $userRole = $user->roleRelation->role; ?>
                 </a>
             @endif
 
-            @if ($userRole === 'Admin' || $userRole === 'Staff')
+            @if ($userRole === 'Super Admin' || $userRole === 'Admin' || $userRole === 'Staff')
                 <a href="{{ route('reports') }}"
                     class="nav-item text-decoration-none {{ request()->routeIs('reports') ? 'active' : '' }}"
                     data-target="reports">
@@ -42,7 +42,22 @@ $userRole = $user->roleRelation->role; ?>
                 </a>
             @endif
 
-            @if ($userRole === 'Admin' || $userRole === 'Staff' || $userRole === 'Technician')
+            @if ($userRole === 'Super Admin' || $userRole === 'Admin')
+                <a href="{{ route('buildings') }}"
+                    class="nav-item text-decoration-none {{ request()->routeIs('buildings') ? 'active' : '' }}"
+                    data-target="control">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-building" viewBox="0 0 16 16">
+                        <path
+                            d="M4 2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM4 5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM7.5 5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM4.5 8a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z" />
+                        <path
+                            d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zm11 0H3v14h3v-2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V15h3z" />
+                    </svg>
+                    <span>Buildings</span>
+                </a>
+            @endif
+
+            @if ($userRole === 'Super Admin' || $userRole === 'Admin' || $userRole === 'Staff' || $userRole === 'Technician')
                 <a href="{{ route('control') }}"
                     class="nav-item text-decoration-none {{ request()->routeIs('control') ? 'active' : '' }}"
                     data-target="control">
@@ -55,7 +70,7 @@ $userRole = $user->roleRelation->role; ?>
                 </a>
             @endif
 
-            @if ($userRole === 'Admin' || $userRole === 'Staff')
+            @if ($userRole === 'Super Admin' || $userRole === 'Admin' || $userRole === 'Staff')
                 <a href="{{ route('schedule') }}"
                     class="nav-item text-decoration-none {{ request()->routeIs('schedule') ? 'active' : '' }}"
                     data-target="control">
@@ -68,7 +83,7 @@ $userRole = $user->roleRelation->role; ?>
                 </a>
             @endif
 
-            @if ($userRole === 'Admin')
+            @if ($userRole === 'Super Admin' || $userRole === 'Admin')
                 <a href="{{ route('users') }}"
                     class="nav-item text-decoration-none {{ request()->routeIs('users') ? 'active' : '' }}"
                     data-target="usersPanel">
@@ -146,7 +161,7 @@ $userRole = $user->roleRelation->role; ?>
 
     <!-- Bottom Navigation Bar -->
     <nav class="bottom-navbar">
-        @if ($userRole === 'Admin' || $userRole === 'Technician')
+        @if ($userRole === 'Super Admin' || $userRole === 'Admin' || $userRole === 'Technician')
             <a href="{{ route('dashboard') }}"
                 class="bottom-nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}"
                 data-target="dashboard">
@@ -159,7 +174,7 @@ $userRole = $user->roleRelation->role; ?>
             </a>
         @endif
 
-        @if ($userRole === 'Admin' || $userRole === 'Staff')
+        @if ($userRole === 'Super Admin' || $userRole === 'Admin' || $userRole === 'Staff')
             <a href="{{ route('reports') }}"
                 class="bottom-nav-item {{ request()->routeIs('reports') ? 'active' : '' }}" data-target="reports">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -173,7 +188,7 @@ $userRole = $user->roleRelation->role; ?>
             </a>
         @endif
 
-        @if ($userRole === 'Admin' || $userRole === 'Staff' || $userRole === 'Technician')
+        @if ($userRole === 'Super Admin' || $userRole === 'Admin' || $userRole === 'Staff' || $userRole === 'Technician')
             <a href="{{ route('control') }}"
                 class="bottom-nav-item {{ request()->routeIs('control') ? 'active' : '' }}" data-target="control">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -185,7 +200,7 @@ $userRole = $user->roleRelation->role; ?>
             </a>
         @endif
 
-        @if ($userRole === 'Admin')
+        @if ($userRole === 'Super Admin' || $userRole === 'Super Admin' || $userRole === 'Admin')
             <a href="{{ route('users') }}" class="bottom-nav-item {{ request()->routeIs('users') ? 'active' : '' }}"
                 data-target="usersPanel">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"

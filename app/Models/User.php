@@ -57,4 +57,17 @@ class User extends Authenticatable
 
         return $this->belongsTo(Role::class, 'role', 'roleID');
     }
+
+    public function hasRole($roles)
+    {
+        if (is_string($roles)) {
+            return $this->roleRelation->role === $roles;
+        }
+
+        if (is_array($roles)) {
+            return in_array($this->roleRelation->role, $roles);
+        }
+
+        return false;
+    }
 }
