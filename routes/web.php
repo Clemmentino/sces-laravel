@@ -1,12 +1,12 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BuildingController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\ProfileController;
-
+use Illuminate\Support\Facades\Route;
 
 // ===== PUBLIC ROUTES =====
 Route::get('/', function () {
@@ -22,9 +22,9 @@ Route::middleware('auth')->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     Route::view('/reports', 'reports')->name('reports');
     Route::view('/control', 'control')->name('control');
+
     Route::get('/schedule', [ScheduleController::class, 'index'])->name('schedule');
-    Route::get('/users', [UserController::class,'index'])->name('users');
-    Route::get('/account', [ProfileController::class,'index'])->name('account');
+    Route::get('/account', [ProfileController::class, 'index'])->name('account');
 
     // API Routes
     Route::prefix('api')->group(function () {
@@ -35,13 +35,22 @@ Route::middleware('auth')->group(function () {
     // Auth Routes
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    Route::middleware(['role:Super Admin,Admin'])->group(function () {
 
-    // Route::resource('schedule', ScheduleController::class);
-    Route::post('/adduser/store',[UserController::class,'store'])->name('users.store');
-    Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.update');
-    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+        Route::controller(UserController::class)->group(function () {
+            Route::get('/users', 'index')->name('users');
+            Route::post('/adduser/store', 'store')->name('users.store');
+            Route::patch('/users/{user}', 'update')->name('users.update');
+            Route::delete('/users/{user}', 'destroy')->name('users.destroy');
+        });
 
+        Route::controller(BuildingController::class)->group(function(){
+            Route::get('/buildings', 'index')->name('buildings');
+            Route::post('/buildings/store', 'store')->name('buildings.store');
+            Route::patch('/buildings/{building}', 'update')->name('buildings.update');
+            Route::delete('/buildings/{building}', 'destroy')->name('buildings.destroy');
+        });
+
+    });
 
 });
-
-

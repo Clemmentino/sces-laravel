@@ -93,7 +93,7 @@
                       <div class="col-6 col-xl-3">
                         <div class="info-item">
                           <span class="info-label">Staff ID</span>
-                          <span class="info-value">SJ53862</span>
+                          <span class="info-value">{{ Auth::user()->id }}</span>
                         </div>
                       </div>
                       <div class="col-6 col-xl-3">
@@ -105,13 +105,13 @@
                       <div class="col-6 col-xl-3">
                         <div class="info-item">
                           <span class="info-label">Staff Account</span>
-                          <span class="info-value">clemmentino.amoguis</span>
+                          <span class="info-value">{{ Auth::user()->username }}</span>
                         </div>
                       </div>
                       <div class="col-6 col-xl-3">
                         <div class="info-item">
                           <span class="info-label">Email</span>
-                          <span class="info-value">amoguis.clemm@dnscedu.onmicrosoft.com</span>
+                          <span class="info-value">{{ Auth::user()->email }}</span>
                         </div>
                       </div>
                     </div>

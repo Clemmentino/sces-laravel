@@ -1,10 +1,10 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
@@ -14,9 +14,12 @@ class UserController extends Controller
      */
     public function index()
     {
-         $allUsers = User::all();
+
+         $allUsers = User::orderBy('id','asc')->paginate(5);
          $allRole = Role::all();
-         return view('users',['users'=>$allUsers,'roles'=>$allRole]);
+         $count = User::all();
+
+         return view('users',['users'=>$allUsers,'roles'=>$allRole,'userCount'=>$count]);
     }
 
     /**
@@ -32,6 +35,11 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        // 0. Authorize the action
+        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+            return redirect()->back()->with('error', 'You are not authorized to create users.');
+        }
+
         // 1. Validate the inputs
         $request->validate([
             'first_name' => 'required|string|max:255',
@@ -50,6 +58,7 @@ class UserController extends Controller
             'email'      => $request->email,
             'password'   => Hash::make($request->password), // Hash the password!
             'role'       => $request->role, // Saves the integer (1, 2, or 3)
+            'gender'     => $request->gender,
         ]);
 
         // 3. Redirect back with success
@@ -79,6 +88,11 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
+        // 0. Authorize the action
+        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+            return redirect()->back()->with('error', 'You are not authorized to update users.');
+        }
+
         $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name'  => 'required|string|max:255',
@@ -101,6 +115,15 @@ class UserController extends Controller
      */
     public function destroy($user)
     {
+        // 0. Authorize the action
+        if (Auth::user()->roleRelation->role !== 'Super Admin') {
+            return redirect()->back()->with('error', 'You are not authorized to delete users.');
+        }
+
+        if (Auth::user()->id == $user) {
+            return redirect()->back()->with('error', 'You cannot delete yourself.');
+        }
+
         User::destroy($user);
 
         return redirect()->back()->with('success', 'User deleted successfully!');

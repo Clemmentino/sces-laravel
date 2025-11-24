@@ -53,11 +53,12 @@
                             </div>
                             <div class="col">
                                 <label for="addRole" class="form-label">Role <span class="text-danger">*</span></label>
-                                <select class="form-select" id="addRole" name="role" required>
-                                      <option selected disabled>Select Role</option>
-                                    <option value="1">Admin</option>
-                                    <option value="2">Staff</option>
-                                    <option value="3">Technician</option>
+                                
+                                <select class="form-select" id="editRole" name="role" required>
+                                    <option value="" disabled selected>Select Role</option>
+                                    @foreach ($roles as $role)
+                                    <option value="{{ $role->roleID }}">{{ $role->role }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
