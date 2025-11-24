@@ -6,19 +6,7 @@
     padding: 1.5rem 0;
 }
 
-.page-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #1a1a1a;
-    margin-bottom: 0.25rem;
-    letter-spacing: -0.5px;
-}
-
-.page-subtitle {
-    font-size: 0.875rem;
-    color: #6c757d;
-}
-
+/* Button add user */
 .btn-add-user {
     background-color: #2d5a3d;
     border-color: #2d5a3d;
@@ -35,124 +23,6 @@
     border-color: #234a31;
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(45, 90, 61, 0.3);
-}
-
-/* Statistics Cards */
-.stat-card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    border: 1px solid #e9ecef;
-    transition: all 0.3s ease;
-    height: 100%;
-}
-
-.stat-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.stat-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    flex-shrink: 0;
-}
-
-.stat-danger .stat-icon {
-    background: rgba(220, 53, 69, 0.1);
-    color: #dc3545;
-}
-
-.stat-warning .stat-icon {
-    background: rgba(255, 193, 7, 0.1);
-    color: #ffc107;
-}
-
-.stat-success .stat-icon {
-    background: rgba(45, 90, 61, 0.1);
-    color: #2d5a3d;
-}
-
-.stat-info .stat-icon {
-    background: rgba(13, 202, 240, 0.1);
-    color: #0dcaf0;
-}
-
-.stat-primary .stat-icon {
-    background: rgba(45, 90, 61, 0.1);
-    color: #2d5a3d;
-}
-
-.stat-details {
-    flex: 1;
-}
-
-.stat-number {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #1a1a1a;
-    margin-bottom: 0;
-    line-height: 1;
-}
-
-.stat-label {
-    font-size: 0.875rem;
-    color: #6c757d;
-    margin-bottom: 0;
-    margin-top: 0.5rem;
-}
-
-/* Modern Card */
-.modern-card {
-    background: white;
-    border-radius: 12px;
-    border: none;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-
-/* Search Box */
-.search-box {
-    position: relative;
-}
-
-.search-icon {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #6c757d;
-    pointer-events: none;
-}
-
-.search-input {
-    padding-left: 2.75rem;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-}
-
-.search-input:focus {
-    border-color: rgb(23, 102, 39);
-    box-shadow: 0 0 0 0.2rem rgba(23, 102, 39, 0.15);
-}
-
-.filter-select {
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-}
-
-.filter-select:focus {
-    border-color: rgb(23, 102, 39);
-    box-shadow: 0 0 0 0.2rem rgba(23, 102, 39, 0.15);
 }
 
 /* Users List */
@@ -305,18 +175,13 @@
     border-color: rgba(23, 102, 39, 0.2);
 }
 
-/* Edit Button */
 /* Action Button */
 .action-btn {
-    /* color: #2d5a3d;
-    border-color: #2d5a3d; */
     font-weight: 500;
     transition: all 0.2s ease;
 }
 
 .action-btn:hover {
-    /* background-color: #2d5a3d;
-    border-color: #2d5a3d; */
     color: #fff;
     transform: translateY(-1px);
 }
@@ -353,8 +218,7 @@
     border-color: #dee2e6;
 }
 
-/* Modal Styles */
-/* Modern Modal */
+/* Modal Styling */
 .modern-modal .modal-header {
     border-bottom: 1px solid #e9ecef;
     padding: 1.5rem;
@@ -378,27 +242,6 @@
 .modern-modal .modal-footer {
     border-top: 1px solid #e9ecef;
     padding: 1rem 1.5rem;
-}
-
-.modern-modal .btn-success {
-    background-color: #2d5a3d;
-    border-color: #2d5a3d;
-    transition: all 0.2s ease;
-}
-
-.modern-modal .btn-success:hover {
-    background-color: #234a31;
-    border-color: #234a31;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(45, 90, 61, 0.2);
-}
-
-.modern-modal .btn-secondary {
-    transition: all 0.2s ease;
-}
-
-.modern-modal .btn-secondary:hover {
-    transform: translateY(-1px);
 }
 
 /* Modern Form */
@@ -432,7 +275,7 @@
     font-size: 0.8125rem;
 }
 
-/* Info Sections */
+/* Info Section */
 .info-section {
     padding: 1rem;
     /* background: #f8f9fa; */
@@ -476,17 +319,6 @@
     border-color: rgba(45, 90, 61, 0.2);
 }
 
-.form-check-input.success-color:checked {
-    background-color: rgb(23, 102, 39);
-    border-color: rgb(23, 102, 39);
-    box-shadow: 0 0 0 0.1rem rgba(23, 102, 39, 0.2);
-}
-
-.form-check-input.success-color:focus {
-    border-color: rgb(23, 102, 39);
-    box-shadow: 0 0 0 0.2rem rgba(23, 102, 39, 0.15);
-}
-
 /* Responsive */
 @media (max-width: 991px) {
     .stat-card {
@@ -505,8 +337,6 @@
 }
 
 @media (max-width: 768px) {
-
-
     .users-header {
         padding: 1rem 0;
     }
@@ -550,7 +380,7 @@
         font-size: 0.8125rem;
     }
 
-    .users-actions .row > * {
+    .users-actions .row>* {
         flex: 0 0 100%;
         max-width: 100%;
     }
