@@ -24,7 +24,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { Chart } from 'chart.js/auto';
 import axios from 'axios';
 
@@ -36,27 +36,18 @@ const analysis = ref({
   variance: '--'
 });
 
-async function fetchData() {
-  try {
-    const response = await axios.get('/api/consumption-data');
-    const data = response.data;
+onMounted(() => {
+  createChart();
+  fetchData();
+});
 
-    const hours = data.chartData.map(d => d.hour);
-    const consumption = data.chartData.map(d => d.kwh);
-
-    analysis.value = {
-      peakTime: `${data.analysis.peakTime} (${data.analysis.peakKwh.toLocaleString()} kWh)`,
-      lowTime: `${data.analysis.lowTime} (${data.analysis.lowKwh.toLocaleString()} kWh)`,
-      variance: `${data.analysis.variance.toLocaleString()} kWh (${data.analysis.variancePercent}%)`
-    };
-
-    renderChart(hours, consumption);
-  } catch (error) {
-    console.error('Error fetching consumption data:', error);
+onBeforeUnmount(() => {
+  if (chartInstance) {
+    chartInstance.destroy();
   }
-}
+});
 
-function renderChart(hours, consumption) {
+function createChart() {
   if (chartInstance) {
     chartInstance.destroy();
   }
@@ -65,10 +56,10 @@ function renderChart(hours, consumption) {
   chartInstance = new Chart(ctx, {
     type: 'line',
     data: {
-      labels: hours,
+      labels: [],
       datasets: [{
         label: 'Power Consumption (kWh)',
-        data: consumption,
+        data: [],
         borderColor: '#228B22',
         backgroundColor: 'rgba(34, 139, 34, 0.1)',
         borderWidth: 3,
@@ -84,7 +75,7 @@ function renderChart(hours, consumption) {
         pointHoverBorderWidth: 3
       }, {
         label: 'Threshold Limit (130 kWh)',
-        data: Array(hours.length).fill(130),
+        data: [],
         borderColor: '#dc3545',
         backgroundColor: 'rgba(220, 53, 69, 0.05)',
         borderWidth: 2,
@@ -94,52 +85,92 @@ function renderChart(hours, consumption) {
         tension: 0
       }]
     },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: {
-        duration: window.innerWidth < 768 ? 0 : 1350
-      },
-      plugins: {
-        legend: {
-          labels: {
-            font: { size: 14, weight: '600' },
-            color: '#333',
-            usePointStyle: true,
-            padding: 20
-          }
-        },
-        tooltip: {
-          backgroundColor: '#176627',
-          padding: 12,
-          titleFont: { size: 14, weight: 'bold' },
-          bodyFont: { size: 13 }
-        }
-      },
-      scales: {
-        y: {
-          min: 0,
-          max: 180,
-          ticks: {
-            callback: (val) => val.toLocaleString() + ' kWh',
-            font: { size: 12 },
-            color: '#666'
-          }
-        },
-        x: {
-          ticks: {
-            font: { size: 10 },
-            color: '#666',
-            maxRotation: 45,
-            minRotation: 45
-          }
-        }
-      }
-    }
+    options: getChartOptions()
   });
 }
 
-onMounted(() => {
-  fetchData();
-});
+async function fetchData() {
+  try {
+    const response = await axios.get('/api/consumption-data');
+    const data = response.data;
+
+    const hours = data.chartData.map(d => d.hour);
+    const consumption = data.chartData.map(d => d.kwh);
+
+    analysis.value = {
+      peakTime: `${data.analysis.peakTime} (${data.analysis.peakKwh.toLocaleString()} kWh)`,
+      lowTime: `${data.analysis.lowTime} (${data.analysis.lowKwh.toLocaleString()} kWh)`,
+      variance: `${data.analysis.variance.toLocaleString()} kWh (${data.analysis.variancePercent}%)`
+    };
+
+    updateChart(hours, consumption);
+  } catch (error) {
+    console.error('Error fetching consumption data:', error);
+  }
+}
+
+function updateChart(hours, consumption) {
+  if (!chartInstance) return;
+  chartInstance.data.labels = hours;
+  chartInstance.data.datasets[0].data = consumption;
+  chartInstance.data.datasets[1].data = Array(hours.length).fill(130);
+  chartInstance.update();
+}
+
+function getChartOptions() {
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: {
+      duration: window.innerWidth < 768 ? 0 : 1350
+    },
+    animations: {
+      x: {
+        duration: 0
+      },
+      y: {
+        easing: 'easeOutCubic',
+        from: (ctx) => {
+          if (ctx.type !== 'data') return;
+          return ctx.chart.scales.y.getBasePixel();
+        }
+      }
+    },
+    plugins: {
+      legend: {
+        labels: {
+          font: { size: 14, weight: '600' },
+          color: '#333',
+          usePointStyle: true,
+          padding: 20
+        }
+      },
+      tooltip: {
+        backgroundColor: '#176627',
+        padding: 12,
+        titleFont: { size: 14, weight: 'bold' },
+        bodyFont: { size: 13 }
+      }
+    },
+    scales: {
+      y: {
+        min: 0,
+        max: 180,
+        ticks: {
+          callback: (val) => val.toLocaleString() + ' kWh',
+          font: { size: 12 },
+          color: '#666'
+        }
+      },
+      x: {
+        ticks: {
+          font: { size: 10 },
+          color: '#666',
+          maxRotation: 45,
+          minRotation: 45
+        }
+      }
+    }
+  };
+}
 </script>
