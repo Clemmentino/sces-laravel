@@ -19,7 +19,9 @@
     <!-- Styles -->
     <link rel="stylesheet" href="{{ asset('css/global.css') }}">
     <link rel="stylesheet" href="{{ asset('css/buildings.css') }}">
-
+    <script src="https://cdn.tailwindcss.com "></script>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=meeting_room" />
 
 </head>
 
@@ -35,13 +37,15 @@
                     @if (session('success'))
                         <div class="alert alert-success alert-dismissible fade show" role="alert">
                             {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close"></button>
                         </div>
                     @endif
                     @if (session('error'))
                         <div class="alert alert-danger alert-dismissible fade show" role="alert">
                             {{ session('error') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close"></button>
                         </div>
                     @endif
                     <div class="d-flex align-items-left justify-content-between flex-wrap gap-3">
@@ -90,8 +94,17 @@
                                         </div>
                                         <div>
                                             @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                                                <button class="btn btn-sm btn-outline action-btn rounded-3"
-                                                    style="border:1px solid rgb(23, 102, 39); color:rgb(23, 102, 39); background-color:transparent;"
+                                                <button
+                                                    class="btn btn-sm btn-outline btn-outline-success action-btn rounded-3">
+                                                    <div class="d-flex justify-content-center">
+                                                        <i class="bi bi-door-open"></i>
+                                                        <span>Register Room</span>
+                                                    </div>
+                                                </button>
+                                            @endif
+                                            @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
+                                                <button
+                                                    class="btn btn-sm btn-outline action-btn btn-outline-success rounded-3"
                                                     type="button" data-bs-toggle="modal" data-bs-target="#editBuilding"
                                                     data-id="{{ $building->Building_ID }}"
                                                     data-buildingName="{{ $building->building_Name }}">
@@ -101,7 +114,8 @@
                                             @if (auth()->user()->hasRole('Super Admin'))
                                                 <button
                                                     class="btn btn-sm btn-outline-danger action-btn rounded-3 delete-building-btn"
-                                                    type="button" data-bs-toggle="modal" data-bs-target="#deleteBuilding"
+                                                    type="button" data-bs-toggle="modal"
+                                                    data-bs-target="#deleteBuilding"
                                                     data-id="{{ $building->building_ID }}"
                                                     data-name="{{ $building->building_Name }}">
                                                     <i class="bi bi-person-x"></i> Delete Building
@@ -132,6 +146,8 @@
     </div>
 
     @include('partials.modals.buildingModals.addBuilding')
+    @include('partials.modals.buildingModals.editBuilding')
+    @include('partials.modals.buildingModals.registerRooms')
     <script src="{{ asset('js/sidebar.js') }}" defer></script>
     <script src="{{ asset('js/users.js') }}" defer></script>
 </body>

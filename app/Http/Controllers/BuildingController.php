@@ -24,7 +24,7 @@ class BuildingController extends Controller
      */
     public function create()
     {
-        //
+
     }
 
     /**
@@ -69,7 +69,22 @@ class BuildingController extends Controller
      */
     public function update(Request $request, Building $building)
     {
-        //
+        // 0. Authorize the action
+        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+            return redirect()->back()->with('error', 'You are not authorized to update users.');
+        }
+        $request->validate([
+            'BuildingName'=> 'required|string|max:255',
+            'BuildingFloors'=>'required|integer',
+            'BuildingRooms'=>'required|integer',
+        ]);
+        $building->update([
+            'building_Name' => $request->editBuildingName,
+            'total_Floors'=>$request->editBuildingFloors,
+            'total_Rooms'=>$request->editBuildingRooms,
+        ]);
+        // 3. Redirect back with success
+        return redirect()->back()->with('success', 'Building updated successfully!');
     }
 
     /**
