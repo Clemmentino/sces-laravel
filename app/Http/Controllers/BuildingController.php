@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Rooms;
 use App\Models\Building;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,9 +23,12 @@ class BuildingController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create($buildingID,$buildingName)
     {
-
+        $rooms = Rooms::all();
+        $selectedBID = $buildingID;
+        $selectedName = $buildingName;
+        return view('rooms',['rooms' => $rooms, 'buildingID'=>$selectedBID,'buildingName'=>$buildingName ]);
     }
 
     /**
@@ -73,15 +77,16 @@ class BuildingController extends Controller
         if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to update users.');
         }
+
         $request->validate([
-            'BuildingName'=> 'required|string|max:255',
-            'BuildingFloors'=>'required|integer',
-            'BuildingRooms'=>'required|integer',
+            'editBuildingName'=> 'required|string|max:255',
+            'editBuildingFloors'=>'required|integer',
+            'editBuildingRooms'=>'required|integer',
         ]);
         $building->update([
-            'building_Name' => $request->editBuildingName,
-            'total_Floors'=>$request->editBuildingFloors,
-            'total_Rooms'=>$request->editBuildingRooms,
+            'building_Name' =>$request->editBuildingName,
+            'total_Floors'  =>$request->editBuildingFloors,
+            'total_Rooms'   =>$request->editBuildingRooms,
         ]);
         // 3. Redirect back with success
         return redirect()->back()->with('success', 'Building updated successfully!');
@@ -90,8 +95,16 @@ class BuildingController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Building $building)
+    public function destroy( $building)
     {
-        //
+        // 0. Authorize the action
+        if (Auth::user()->roleRelation->role !== 'Super Admin') {
+            return redirect()->back()->with('error', 'You are not authorized to buildings.');
+        }
+
+        Building::destroy($building);
+
+        return redirect()->back()->with('success', 'Building deleted successfully!');
+
     }
 }

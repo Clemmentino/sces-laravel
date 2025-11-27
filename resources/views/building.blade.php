@@ -94,20 +94,18 @@
                                         </div>
                                         <div>
                                             @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                                                <button
-                                                    class="btn btn-sm btn-outline btn-outline-success action-btn rounded-3">
-                                                    <div class="d-flex justify-content-center">
-                                                        <i class="bi bi-door-open"></i>
-                                                        <span>Register Room</span>
-                                                    </div>
-                                                </button>
+                                                <a class="btn btn-sm btn-outline action-btn btn-outline-success rounded-3"
+                                                 href="{{ route('rooms.create',[$building->building_ID, $building->building_Name]) }}"><i class="bi bi-door-open"></i>Rooms</a>
                                             @endif
                                             @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
                                                 <button
                                                     class="btn btn-sm btn-outline action-btn btn-outline-success rounded-3"
                                                     type="button" data-bs-toggle="modal" data-bs-target="#editBuilding"
-                                                    data-id="{{ $building->Building_ID }}"
-                                                    data-buildingName="{{ $building->building_Name }}">
+                                                    data-id="{{ $building->building_ID }}"
+                                                    data-buildingName="{{ $building->building_Name }}"
+                                                    data-totalFloors="{{ $building->total_Floors }}"
+                                                    data-totalRooms="{{ $building->total_Rooms }}"
+                                                    >
                                                     <i class="bi bi-pencil-square"></i> Edit Building
                                                 </button>
                                             @endif
@@ -115,9 +113,11 @@
                                                 <button
                                                     class="btn btn-sm btn-outline-danger action-btn rounded-3 delete-building-btn"
                                                     type="button" data-bs-toggle="modal"
-                                                    data-bs-target="#deleteBuilding"
+                                                    data-bs-target="#deleteBuildingModal"
                                                     data-id="{{ $building->building_ID }}"
-                                                    data-name="{{ $building->building_Name }}">
+                                                    data-buildingName="{{ $building->building_Name }}"
+                                                    data-totalFloors="{{ $building->total_Floors }}"
+                                                    data-totalRooms="{{ $building->total_Rooms }}">
                                                     <i class="bi bi-person-x"></i> Delete Building
                                                 </button>
                                             @endif
@@ -147,9 +147,10 @@
 
     @include('partials.modals.buildingModals.addBuilding')
     @include('partials.modals.buildingModals.editBuilding')
-    @include('partials.modals.buildingModals.registerRooms')
+    @include('partials.modals.buildingModals.deleteBuilding')
+
     <script src="{{ asset('js/sidebar.js') }}" defer></script>
-    <script src="{{ asset('js/users.js') }}" defer></script>
+    <script src="{{ asset('js/buildings.js') }}" defer></script>
 </body>
 
 </html>

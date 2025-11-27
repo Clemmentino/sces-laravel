@@ -46,7 +46,7 @@
                         </div>
                         <button type="button" class="btn btn-success btn-add-appliance" data-bs-toggle="modal"
                             data-bs-target="#addAppliance">
-                            <i class="bi bi-plus-circle me-2"></i>Add Appliance
+                            <i class="bi bi-plus-circle me-2"></i>Assign Appliance
                         </button>
                     </div>
                 </div>

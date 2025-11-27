@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('classroom_schedule', function (Blueprint $table) {
+        Schema::create('room_schedules', function (Blueprint $table) {
             $table->id('schedule_ID');
-            $table->foreignId('classroom_ID')->references('classroom_ID')->on('classrooms');
+            $table->foreignId('room_ID')->references('room_ID')->on('rooms');
             $table->string('course_Code');
             $table->string('instructor_Name');
             $table->enum('day_of_week',['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);

@@ -14,7 +14,7 @@ class ApplianceSeeder extends Seeder
             [
                 'appliance' => 'Air Conditioner',
                 'category' => 'Cooling',
-                'classroom_ID' => 1,
+                'room_ID' => 1,
                 'kwh_per_unit' => 1.14,
                 'quantity' => 58,
                 'is_active' => true
@@ -24,7 +24,7 @@ class ApplianceSeeder extends Seeder
             [
                 'appliance' => 'Television',
                 'category' => 'Entertainment',
-                'classroom_ID' => 1,
+                'room_ID' => 1,
                 'kwh_per_unit' => 0.12,
                 'quantity' => 30,
                 'is_active' => true
@@ -34,7 +34,7 @@ class ApplianceSeeder extends Seeder
             [
                 'appliance' => 'Wall Fan',
                 'category' => 'Cooling',
-                'classroom_ID' => 1,
+                'room_ID' => 1,
                 'kwh_per_unit' => 0.06,
                 'quantity' => 112,
                 'is_active' => true
@@ -44,7 +44,7 @@ class ApplianceSeeder extends Seeder
             [
                 'appliance' => 'Lights',
                 'category' => 'Lighting',
-                'classroom_ID' => 1,
+                'room_ID' => 1,
                 'kwh_per_unit' => 0.02,
                 'quantity' => 336,
                 'is_active' => true
@@ -54,7 +54,7 @@ class ApplianceSeeder extends Seeder
             [
                 'appliance' => 'Desktop Computer',
                 'category' => 'Computing',
-                'classroom_ID' => 1,
+                'room_ID' => 1,
                 'kwh_per_unit' => 0.05,
                 'quantity' => 70,
                 'is_active' => true

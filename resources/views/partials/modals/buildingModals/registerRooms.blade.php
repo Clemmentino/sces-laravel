@@ -10,22 +10,27 @@
             </div>
 
             <div class="modal-body">
-                <form action="{{ route('buildings.store') }}" method="POST" id="addBuildingForm" class="modern-form">
+                <form action="{{ route('room.store') }}" method="POST" id="addBuildingForm" class="modern-form">
                     {!! csrf_field() !!}
 
                     <div class="info-section mb-4">
                         <h6 class="info-section-title">Personal Details</h6>
                         <div class="row g-3">
+
                             <div class="col-md-12">
-                                <label for="addFirstName" class="form-label">Building Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="addBuildingName" name="addBuildingName" placeholder="Enter building name" required>
+                                <label for="addFirstName" class="form-label">Building <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="building" name="building" value="{{ $building->building_ID }}" required>
                             </div>
                             <div class="col-md-12">
-                                <label for="addFirstName" class="form-label">Total Floors <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="addBuildingFloors" name="addBuildingFloors" placeholder="Enter building name" required>
+                                <label for="addFirstName" class="form-label">Room Number <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="roomName" name="addBuildingName" placeholder="Enter building name" required>
                             </div>
                             <div class="col-md-12">
-                                <label for="addFirstName" class="form-label">Total Rooms <span class="text-danger">*</span></label>
+                                <label for="addFirstName" class="form-label">Room Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="roomFloor" name="addBuildingFloors" placeholder="Enter building name" required>
+                            </div>
+                            <div class="col-md-12">
+                                <label for="addFirstName" class="form-label">Floor level <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="addBuildingRooms" name="addBuildingRooms" placeholder="Enter building name" required>
                             </div>
 

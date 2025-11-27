@@ -3,8 +3,8 @@
         <div class="modal-content modern-modal">
             <div class="modal-header">
                 <div>
-                    <h5 class="modal-title mb-1" id="addUserLabel">Create New User</h5>
-                    <p class="modal-subtitle mb-0">Register a building.</p>
+                    <h5 class="modal-title mb-1" id="BuildingLabel">Edit Building</h5>
+                    <p class="modal-subtitle mb-0">Update building details.</p>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -15,8 +15,12 @@
                     @method('PATCH')
 
                     <div class="info-section mb-4">
-                        <h6 class="info-section-title">Personal Details</h6>
+                        <h6 class="info-section-title">Building Details</h6>
                         <div class="row g-3">
+                            <div class="col-md-12">
+                                <label class="form-label">Building ID</label>
+                                <input type="text" class="form-control" id="buildingID" name="buildingID" disabled>
+                            </div>
                             <div class="col-md-12">
                                 <label for="addBuildingName" class="form-label">Building Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="editBuildingName" name="editBuildingName" placeholder="Enter building name" required>
@@ -40,7 +44,7 @@
                     <i class="bi bi-x-circle me-1"></i>Cancel
                 </button>
                 <button type="submit" class="btn btn-success" form="editBuildingForm">
-                    <i class="bi bi-check-circle me-1"></i>Add Building
+                    <i class="bi bi-check-circle me-1"></i>Edit Building
                 </button>
             </div>
         </div>
