@@ -28,7 +28,7 @@ class BuildingController extends Controller
         $rooms = Rooms::all();
         $selectedBID = $buildingID;
         $selectedName = $buildingName;
-        return view('rooms',['rooms' => $rooms, 'buildingID'=>$selectedBID,'buildingName'=>$buildingName ]);
+        return view('rooms',['rooms' => $rooms, 'buildingID'=>$selectedBID,'buildingName'=>$selectedName ]);
     }
 
     /**

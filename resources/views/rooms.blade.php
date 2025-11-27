@@ -143,7 +143,7 @@
 
     @include('partials.modals.buildingModals.registerRooms')
     <script src="{{ asset('js/sidebar.js') }}" defer></script>
-    <script src="{{ asset('js/rooms.js') }}" defer></script>
+    {{-- <script src="{{ asset('js/rooms.js') }}" defer></script> --}}
 </body>
 
 </html>

@@ -46,7 +46,7 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::controller(BuildingController::class)->group(function(){
-            Route::get('rooms/create/{buildingID}','create')->name('rooms.create');
+            Route::get('rooms/create/{buildingID}/{buildingName}','create')->name('rooms.create');
             Route::get('/buildings', 'index')->name('buildings');
             Route::post('/buildings/store', 'store')->name('buildings.store');
             Route::patch('/buildings/{building}', 'update')->name('buildings.update');
