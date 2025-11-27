@@ -10,9 +10,9 @@ return new class extends Migration
     {
         Schema::create('appliances', function (Blueprint $table) {
             $table->id('appliance_ID');
-            $table->foreignId('classroom_ID')
-                  ->references('classroom_ID')
-                  ->on('classrooms');
+            $table->foreignId('room_ID')
+                  ->references('room_ID')
+                  ->on('rooms');
             $table->string('appliance');
             $table->string('category');  // ADDED - No separate table needed
             $table->decimal('kwh_per_unit', 8, 2);

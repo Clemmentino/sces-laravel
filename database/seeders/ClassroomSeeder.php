@@ -9,8 +9,8 @@ class ClassroomSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('classrooms')->insert([
-            'classroom_ID' => 1,
+        DB::table('rooms')->insert([
+            'room_ID' => 1,
             'building_ID' => 1,
             'floor' => 1,
             'room_Num' => 101,

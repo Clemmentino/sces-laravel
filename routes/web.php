@@ -1,12 +1,13 @@
 <?php
 
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\BuildingController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ScheduleController;
-use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\RoomsController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\BuildingController;
+use App\Http\Controllers\ScheduleController;
+use App\Http\Controllers\DashboardController;
 
 // ===== PUBLIC ROUTES =====
 Route::get('/', function () {
@@ -39,17 +40,26 @@ Route::middleware('auth')->group(function () {
 
         Route::controller(UserController::class)->group(function () {
             Route::get('/users', 'index')->name('users');
-            Route::post('/adduser/store', 'store')->name('users.store');
+            Route::post('/users/store', 'store')->name('users.store');
             Route::patch('/users/{user}', 'update')->name('users.update');
             Route::delete('/users/{user}', 'destroy')->name('users.destroy');
         });
 
         Route::controller(BuildingController::class)->group(function(){
+            Route::get('rooms/create/{buildingID}','create')->name('rooms.create');
             Route::get('/buildings', 'index')->name('buildings');
             Route::post('/buildings/store', 'store')->name('buildings.store');
             Route::patch('/buildings/{building}', 'update')->name('buildings.update');
             Route::delete('/buildings/{building}', 'destroy')->name('buildings.destroy');
         });
+
+        Route::controller(RoomsController::class)->group(function(){
+            Route::get('/rooms', 'index')->name('buildings');
+            Route::post('/rooms/store', 'store')->name('room.store');
+            Route::patch('/rooms/{roomID}', 'update')->name('room.update');
+            Route::delete('/rooms/{roomID}', 'destroy')->name('room.destroy');
+        });
+
 
     });
 

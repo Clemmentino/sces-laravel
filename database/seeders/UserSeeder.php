@@ -16,8 +16,8 @@ class UserSeeder extends Seeder
             'email' => 'admin@sces.edu',
             'password' => Hash::make('admin123'),
             'role' => 1,
-            'first_name' => 'Clemm',
-            'last_name' => 'Amoguis',
+            'first_name' => 'Monch Walter',
+            'last_name' => 'Quines',
             'gender' => 'Male',
             //'status' => 'Active',
 
@@ -41,8 +41,8 @@ class UserSeeder extends Seeder
             'email' => 'technician@sces.edu',
             'password' => Hash::make('tech123'),
             'role' => 3,
-            'first_name' => 'Monch Walter',
-            'last_name' => 'Quines',
+            'first_name' => 'Clemm',
+            'last_name' => 'Amoguis',
             'gender' => 'Male',
             //'status' => 'Active',
         ]);

@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('classrooms', function (Blueprint $table) {
-            $table->id('classroom_ID');
+        Schema::create('rooms', function (Blueprint $table) {
+            $table->id('room_ID');
             $table->foreignId('building_ID')->references('building_ID')->on('buildings');
-            $table->integer('floor');
             $table->integer('room_Num');
+            $table->integer('floor');
             $table->timestamps();
         });
     }
