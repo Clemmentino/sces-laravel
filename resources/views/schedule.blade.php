@@ -44,10 +44,12 @@
                             <h4 class="page-title mb-1">Schedule Panel</h4>
                             <p class="page-subtitle mb-0">Monitor and manage all schedules across buildings</p>
                         </div>
+                        @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
                         <button type="button" class="btn btn-success btn-add-appliance" data-bs-toggle="button"
                             data-bs-target="#addSchedule">
                             <i class="bi bi-plus-circle me-2"></i>Add Schedule
                         </button>
+                        @endif
                     </div>
                 </div>
 
