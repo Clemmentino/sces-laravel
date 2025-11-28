@@ -3,6 +3,12 @@ document.addEventListener('DOMContentLoaded', function() {
   const menuToggle = document.getElementById('menu-toggle');
   const overlay = document.getElementById('overlay');
 
+  // Expand sidebar initially on desktop
+  if (window.innerWidth >= 768 && sidebar) {
+    sidebar.classList.add('expanded');
+    document.body.classList.add('sidebar-expanded');
+  }
+
   // Desktop sidebar collapse/expand
   const collapseBtn = document.getElementById('collapse');
   if (collapseBtn) {
@@ -12,12 +18,15 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Close sidebar when clicking outside 
+  // Close sidebar when clicking outside on desktop
   document.addEventListener('click', (e) => {
-    if (window.innerWidth >= 768 && sidebar) {
-      if (!sidebar.contains(e.target) && !e.target.closest('.sidebar-toggle') && !e.target.closest('#collapse')) {
-        sidebar.classList.remove('expanded');
-        document.body.classList.remove('sidebar-expanded');
+    if (window.innerWidth >= 768 && sidebar && sidebar.classList.contains('expanded')) {
+      if (!sidebar.contains(e.target) && !e.target.closest('#collapse')) {
+        // Check if the click is on a nav-item
+        if (!e.target.closest('.nav-item')) {
+          sidebar.classList.remove('expanded');
+          document.body.classList.remove('sidebar-expanded');
+        }
       }
     }
   });
@@ -36,11 +45,22 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Reset mobile menu on window resize
+  // Reset mobile menu on window resize, and handle sidebar expansion
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768 && menuToggle) {
-      menuToggle.checked = false;
-      document.body.style.overflow = '';
+    if (window.innerWidth >= 768) {
+      if (menuToggle) {
+        menuToggle.checked = false;
+        document.body.style.overflow = '';
+      }
+      if (sidebar && !sidebar.classList.contains('expanded')) {
+        sidebar.classList.add('expanded');
+        document.body.classList.add('sidebar-expanded');
+      }
+    } else {
+        if(sidebar) {
+            sidebar.classList.remove('expanded');
+            document.body.classList.remove('sidebar-expanded');
+        }
     }
   });
 
@@ -56,7 +76,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Close mobile menu when clicking a nav link
   document.querySelectorAll('.nav-item, .bottom-nav-item, .menu-link').forEach(item => {
     item.addEventListener('click', () => {
-      if (menuToggle) {
+      if (menuToggle && menuToggle.checked) {
         menuToggle.checked = false;
         document.body.style.overflow = '';
       }

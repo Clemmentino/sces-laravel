@@ -3,7 +3,7 @@
         <div class="modal-content modern-modal">
             <div class="modal-header">
                 <div>
-                    <h5 class="modal-title mb-1" id="addUserLabel">Create New User</h5>
+                    <h5 class="modal-title mb-1" id="addUserLabel">Add Builing</h5>
                     <p class="modal-subtitle mb-0">Register a building.</p>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -14,7 +14,7 @@
                     {!! csrf_field() !!}
 
                     <div class="info-section mb-4">
-                        <h6 class="info-section-title">Personal Details</h6>
+                        <h6 class="info-section-title">Building Details</h6>
                         <div class="row g-3">
                             <div class="col-md-12">
                                 <label for="addFirstName" class="form-label">Building Name <span class="text-danger">*</span></label>

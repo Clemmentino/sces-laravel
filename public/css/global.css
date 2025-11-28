@@ -166,7 +166,6 @@ body {
     flex: 1;
     padding-top: 25px;
     margin-left: 110px;
-    margin-right: 30px;
     transition: margin-left 0.4s ease;
 }
 
@@ -283,7 +282,7 @@ body.sidebar-expanded .main-content {
 
 @media (max-width: 767px) {
     .main-content {
-        margin-right: 0px;
+        margin-left: 0;
     }
 
     /* Hide desktop sidebar */

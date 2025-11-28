@@ -12,7 +12,7 @@ $userRole = $user->roleRelation->role; ?>
             </span>
         </div>
 
-        <div class="nav-items">
+        <div class="nav-items" id="collapse">
 
             @if ($userRole === 'Super Admin' || $userRole === 'Admin' || $userRole === 'Technician' || $userRole === 'Staff')
                 <a href="{{ route('dashboard') }}"

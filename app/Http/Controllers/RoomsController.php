@@ -34,14 +34,16 @@ class RoomsController extends Controller
             return redirect()->back()->with('error', 'You are not authorized to create users.');
         }
         $request->validate([
-            'addBuildingName' => 'required|string|max:255',
-            'addBuildingFloors'=>'required|integer',
-            'addBuildingRooms'=>'required|integer',
+            'buildingID' => 'required',
+            'addRoomName' => 'required|string|max:255',
+            'addRoomNumber'=>'required|integer',
+            'addRoomFloor'=>'required|integer',
         ]);
         Rooms::create([
-            'building_ID' => $request->addBuildingName,
-            'room_Num'=>$request->addBuildingFloors,
-            'floor'=>$request->addBuildingRooms,
+            'building_ID' => $request->buildingID,
+            'room_Name'=>$request->addRoomName,
+            'room_Num'=>$request->addRoomNumber,
+            'floor'=>$request->addRoomFloor,
         ]);
 
         // 3. Redirect back with success

@@ -55,7 +55,7 @@
                         </div>
                         @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
                             <button type="button" class="btn btn-success btn-add-building" data-bs-toggle="modal"
-                                data-bs-target="#addroom">
+                                data-bs-target="#addRoom">
                                 <i class="bi bi-plus-circle me-2"></i>Add Rooms
                             </button>
                         @endif
@@ -85,8 +85,8 @@
 
                         <div class="rooms-list">
                             @foreach ($rooms as $room)
-                                <div class="rooms-card">
-                                    <div class="rooms-card-header">
+                                <div class="building-card">
+                                    <div class="building-card-header">
                                         <div class="d-flex align-items-center gap-3 flex-wrap">
                                             <span class="room-id-badge">{{ $room->room_ID }}</span>
 
@@ -103,7 +103,7 @@
                                                     data-roomFloor="{{ $room->floor }}"
 
                                                     >
-                                                    <i class="bi bi-pencil-square"></i> Edit Building
+                                                    <i class="bi bi-pencil-square"></i> Edit Room
                                                 </button>
                                             @endif
                                             @if (auth()->user()->hasRole('Super Admin'))
@@ -114,13 +114,13 @@
                                                     data-id="{{ $room->room_ID }}"
                                                     data-roomNum="{{ $room->roomNum }}"
                                                     data-roomFloor="{{ $room->floor }}">
-                                                    <i class="bi bi-person-x"></i> delete room
+                                                    <i class="bi bi-person-x"></i> delete Room
                                                 </button>
                                             @endif
                                         </div>
                                     </div>
                                     <div class="building-card-body">
-                                        <h6 class="building-card-title">{{ $room->room_Num }}</h6>
+                                        <h6 class="building-card-title">{{ $room->room_Name }}</h6>
                                         <div class="building-card-meta">
                                             <div class="meta-item">
                                                 <i class="bi bi-calendar3"></i>
