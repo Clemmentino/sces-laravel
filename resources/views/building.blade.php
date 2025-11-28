@@ -95,7 +95,7 @@
                                         <div>
                                             @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
                                                 <a class="btn btn-sm btn-outline action-btn btn-outline-success rounded-3"
-                                                 href="{{ route('rooms.create',[$building->building_ID, $building->building_Name]) }}"><i class="bi bi-door-open"></i>Rooms</a>
+                                                 href="{{ route('rooms.show',[$building->building_ID, $building->building_Name]) }}"><i class="bi bi-door-open"></i>Rooms</a>
                                             @endif
                                             @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
                                                 <button

@@ -16,17 +16,14 @@
                     <div class="info-section mb-4">
                         <h6 class="info-section-title">Room Details</h6>
                         <div class="row g-3">
-                            <div class="col-md-12">
-                                <label for="addFirstName" class="form-label">Building Id <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="buildingID" name="buildingID" value="{{ $buildingID }}" disabled>
-                            </div>
+                            <input type="hidden" name="buildingID" value="{{ $buildingID }}">
                             <div class="col-md-12">
                                 <label for="addFirstName" class="form-label">Room Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="addRoomName" name="addRoomName" placeholder="Enter room number" required>
+                                <input type="text" class="form-control" id="addRoomName" name="addRoomName" placeholder="Enter room name" required>
                             </div>
                             <div class="col-md-12">
                                 <label for="addFirstName" class="form-label">Room Number <span class="text-danger">*</span></label>
-                                <input type="number" class="form-control" id="addRoomNumber" name="addRoomNum" placeholder="Enter room name" required>
+                                <input type="number" class="form-control" id="addRoomNumber" name="addRoomNumber" placeholder="Enter room number" required>
                             </div>
 
                             <div class="col-md-12">

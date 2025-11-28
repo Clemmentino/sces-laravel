@@ -46,7 +46,6 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::controller(BuildingController::class)->group(function(){
-            Route::get('rooms/create/{buildingID}/{buildingName}','create')->name('rooms.create');
             Route::get('/buildings', 'index')->name('buildings');
             Route::post('/buildings/store', 'store')->name('buildings.store');
             Route::patch('/buildings/{building}', 'update')->name('buildings.update');
@@ -54,7 +53,7 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::controller(RoomsController::class)->group(function(){
-            Route::get('/rooms', 'index')->name('buildings');
+            Route::get('/rooms/{buildingID}/{buildingName}', 'show')->name('rooms.show');
             Route::post('/rooms/store', 'store')->name('room.store');
             Route::patch('/rooms/{roomID}', 'update')->name('room.update');
             Route::delete('/rooms/{roomID}', 'destroy')->name('room.destroy');

@@ -83,7 +83,7 @@
                             </div>
                         </div>
 
-                        <div class="rooms-list">
+                        <div class="buildings-list">
                             @foreach ($rooms as $room)
                                 <div class="building-card">
                                     <div class="building-card-header">

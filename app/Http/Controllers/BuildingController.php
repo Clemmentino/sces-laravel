@@ -21,17 +21,6 @@ class BuildingController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create($buildingID,$buildingName)
-    {
-        $rooms = Rooms::all();
-        $selectedBID = $buildingID;
-        $selectedName = $buildingName;
-        return view('rooms',['rooms' => $rooms, 'buildingID'=>$selectedBID,'buildingName'=>$selectedName ]);
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)

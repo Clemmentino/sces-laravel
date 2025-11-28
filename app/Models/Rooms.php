@@ -13,7 +13,8 @@ class Rooms extends Model
     protected $primaryKey = 'room_ID';
     protected $fillable = [
         'building_ID',
-        'room_ID',
+        'room_Name',
+        'room_Num',
         'floor',
     ];
 }

@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Rooms;
-use Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+use Illuminate\Support\Facades\Log;
 
 class RoomsController extends Controller
 {
@@ -47,15 +49,18 @@ class RoomsController extends Controller
         ]);
 
         // 3. Redirect back with success
-        return redirect()->back()->with('success', 'Building created successfully!');
+        return redirect()->back()->with('success', 'Room registered successfully!');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Rooms $rooms)
+    public function show($buildingID, $buildingName)
     {
-        //
+        $rooms = Rooms::where('building_ID', $buildingID)->get();
+        $selectedBID = $buildingID;
+        $selectedName = $buildingName;
+        return view('rooms', ['rooms' => $rooms, 'buildingID' => $selectedBID, 'buildingName' => $selectedName]);
     }
 
     /**
