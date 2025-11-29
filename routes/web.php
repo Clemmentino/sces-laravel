@@ -20,7 +20,7 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::middleware('auth')->group(function () {
 
     // Page Routes
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::view('/reports', 'reports')->name('reports');
     Route::view('/control', 'control')->name('control');
 

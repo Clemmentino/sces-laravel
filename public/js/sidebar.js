@@ -1,12 +1,23 @@
 document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(() => {
+      document.body.classList.add('sidebar-animation');
+  }, 1);
+
   const sidebar = document.getElementById('sidebar');
   const menuToggle = document.getElementById('menu-toggle');
   const overlay = document.getElementById('overlay');
 
-  // Expand sidebar initially on desktop
+  // Sidebar state management
+  const sidebarState = sessionStorage.getItem('sidebarState');
+
   if (window.innerWidth >= 768 && sidebar) {
-    sidebar.classList.add('expanded');
-    document.body.classList.add('sidebar-expanded');
+    if (sidebarState === 'collapsed') {
+      sidebar.classList.remove('expanded');
+      document.body.classList.remove('sidebar-expanded');
+    } else {
+      sidebar.classList.add('expanded');
+      document.body.classList.add('sidebar-expanded');
+    }
   }
 
   // Desktop sidebar collapse/expand
@@ -15,21 +26,13 @@ document.addEventListener('DOMContentLoaded', function() {
     collapseBtn.addEventListener('click', () => {
       sidebar?.classList.toggle('expanded');
       document.body.classList.toggle('sidebar-expanded');
+      if (sidebar.classList.contains('expanded')) {
+        sessionStorage.setItem('sidebarState', 'expanded');
+      } else {
+        sessionStorage.setItem('sidebarState', 'collapsed');
+      }
     });
   }
-
-  // Close sidebar when clicking outside on desktop
-  document.addEventListener('click', (e) => {
-    if (window.innerWidth >= 768 && sidebar && sidebar.classList.contains('expanded')) {
-      if (!sidebar.contains(e.target) && !e.target.closest('#collapse')) {
-        // Check if the click is on a nav-item
-        if (!e.target.closest('.nav-item')) {
-          sidebar.classList.remove('expanded');
-          document.body.classList.remove('sidebar-expanded');
-        }
-      }
-    }
-  });
 
   // Mobile menu overlay close
   if (overlay) {

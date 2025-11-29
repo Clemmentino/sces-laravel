@@ -1,43 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maintenance Reports - Smart Campus Energy System</title>
+@extends('layouts.app')
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+@section('title', 'Maintenance Reports - Smart Campus Energy System')
 
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css">
+@section('styles')
+    <link rel="stylesheet" href="{{ asset('css/reports.css') }}">
+@endsection
 
-  <!-- jQuery -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="{{ asset('css/global.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/reports.css') }}">
-
-  <!-- Scripts -->
-  <script src="{{ asset('js/sidebar.js') }}" defer></script>
-
-  @include('partials.modals.addReport')
-    @include('partials.modals.viewReport')
-</head>
-
-<body>
-  <?php $role = Auth::user()->role; ?>
-
-  <!-- Sidebar -->
-  <aside>
-    @include('partials.sidebar')
-  </aside>
-
-  <!-- Main Content -->
-  <div class="main-content" id="main-content">
-    <div class="container-fluid px-md-2">
-      <div class="card-section active" id="reports">
+@section('content')
+    <?php $role = Auth::user()->role; ?>
+    <div class="card-section active" id="reports">
         <!-- Reports Header -->
         <div class="reports-header">
           @if($role === 'Staff')
@@ -181,8 +152,10 @@
             </div>
           </div>
         </div>
-      </div> <!-- End of Card Section -->
-    </div> <!-- End of Container -->
-  </div> <!-- End of Main Content -->
-</body>
-</html>
+    </div> <!-- End of Card Section -->
+@endsection
+
+@section('scripts')
+    @include('partials.modals.addReport')
+    @include('partials.modals.viewReport')
+@endsection

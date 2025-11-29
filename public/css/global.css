@@ -45,6 +45,13 @@ body {
     overflow: hidden;
     /* transition: width 0.4s ease, box-shadow 0.4s ease; */
 }
+body.sidebar-animation .sidebar {
+    transition: width 0.4s ease, box-shadow 0.4s ease;
+}
+
+body.sidebar-animation .main-content {
+    transition: margin-left 0.4s ease;
+}
 
 .sidebar.expanded {
     width: 220px;
@@ -96,6 +103,7 @@ body {
     width: 100%;
 }
 
+
 .nav-item {
     display: flex;
     align-items: center;
@@ -131,7 +139,7 @@ body {
     height: 24px;
     flex-shrink: 0;
     fill: var(--bs-primary);
-    /* transition: transform 0.3s ease, fill 0.3s ease; */
+    transition: transform 0.3s ease, fill 0.3s ease;
 }
 
 .nav-item:hover svg {
@@ -145,7 +153,7 @@ body {
     color: var(--text);
     opacity: 0;
     transform: translateX(-15px);
-    /* transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease; */
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
 }
 
 .sidebar.expanded .nav-item span {
@@ -284,6 +292,7 @@ body.sidebar-expanded .main-content {
 @media (max-width: 767px) {
     .main-content {
         margin-left: 0;
+        margin-right: 0;
     }
 
     /* Hide desktop sidebar */
@@ -440,6 +449,7 @@ body.sidebar-expanded .main-content {
         box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
         border-top-left-radius: 21px;
         border-top-right-radius: 21px;
+
     }
 
     .bottom-nav-item {
@@ -449,7 +459,7 @@ body.sidebar-expanded .main-content {
         justify-content: center;
         gap: 4px;
         padding: 8px 16px;
-        min-width: 70px;
+        min-width: 10px;
         text-decoration: none;
         color: var(--text);
         border-radius: 12px;
