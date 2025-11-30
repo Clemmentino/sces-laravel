@@ -14,15 +14,13 @@
             @if (session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
                     {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"
-                        aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             @endif
             @if (session('error'))
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
                     {{ session('error') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"
-                        aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             @endif
             <div class="d-flex align-items-left justify-content-between flex-wrap gap-3">
@@ -42,22 +40,18 @@
         <div class="card border-0 shadow-sm modern-card">
             <div class="card-body p-4">
                 <div class="buildings-actions mb-4">
-                    <div class="row g-3 align-items-center">
-                        <div class="col-lg-8">
-                            <div class="search-box">
+                    <form action="{{ route('buildings.index') }}" method="GET" class="row g-3 align-items-center">
+                        <div class="d-flex gap-2">
+                            <div class="col-lg-10 search-box">
                                 <i class="bi bi-search search-icon"></i>
-                                <input type="text" id="searchBuildings" class="form-control search-input"
-                                    placeholder="Search by ID, name, etc...">
+                                <input type="text" id="search" name="search" class="form-control search-input"
+                                    placeholder="Search by ID, name, etc..." value="{{ $search ?? '' }}">
+                            </div>
+                            <div class="col-lg-2 ">
+                                <button type="submit" class="btn btn-outline-success form-control  h-100">Search</button>
                             </div>
                         </div>
-                        <div class="col-lg-4">
-                            <select class="form-select filter-select">
-                                <option value="all">All Status</option>
-                                <option value="active">Active</option>
-                                <option value="inactive">Inactive</option>
-                            </select>
-                        </div>
-                    </div>
+                    </form>
                 </div>
 
                 <div class="buildings-list">
@@ -71,26 +65,24 @@
                                 </div>
                                 <div>
                                     @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                                        <a class="btn btn-sm btn-outline action-btn btn-outline-success rounded-3"
-                                         href="{{ route('rooms.show',[$building->building_ID, $building->building_Name]) }}"><i class="bi bi-door-open"></i>Rooms</a>
+                                        <a class="btn btn-sm btn-outline action-btn btn-outline-success rounded-3 text-center"
+                                            href="{{ route('rooms.show', [$building->building_ID, $building->building_Name]) }}"><i
+                                                class="bi bi-door-open"></i>Rooms</a>
                                     @endif
                                     @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                                        <button
-                                            class="btn btn-sm btn-outline action-btn btn-outline-success rounded-3"
+                                        <button class="btn btn-sm btn-outline action-btn btn-outline-success rounded-3"
                                             type="button" data-bs-toggle="modal" data-bs-target="#editBuilding"
                                             data-id="{{ $building->building_ID }}"
                                             data-buildingName="{{ $building->building_Name }}"
                                             data-totalFloors="{{ $building->total_Floors }}"
-                                            data-totalRooms="{{ $building->total_Rooms }}"
-                                            >
+                                            data-totalRooms="{{ $building->total_Rooms }}">
                                             <i class="bi bi-pencil-square"></i> Edit Building
                                         </button>
                                     @endif
                                     @if (auth()->user()->hasRole('Super Admin'))
                                         <button
                                             class="btn btn-sm btn-outline-danger action-btn rounded-3 delete-building-btn"
-                                            type="button" data-bs-toggle="modal"
-                                            data-bs-target="#deleteBuildingModal"
+                                            type="button" data-bs-toggle="modal" data-bs-target="#deleteBuildingModal"
                                             data-id="{{ $building->building_ID }}"
                                             data-buildingName="{{ $building->building_Name }}"
                                             data-totalFloors="{{ $building->total_Floors }}"
@@ -114,7 +106,7 @@
                 </div>
 
                 <div class="mt-3">
-                    {{ $buildings->links() }}
+                    {{ $buildings->appends(['search' => $search])->links() }}
                 </div>
             </div>
         </div>

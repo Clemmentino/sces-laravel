@@ -35,13 +35,13 @@
             @yield('content')
         </div>
 
-        @include('partials.footer')
+        {{-- @include('partials.footer')as --}}
     </div>
 
     <script src="{{ asset('js/sidebar.js') }}" defer></script>
     @yield('scripts')
     <script>
-        
+
     </script>
 </body>
 

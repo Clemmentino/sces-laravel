@@ -25,6 +25,7 @@
         </div>
 
         <!-- Class Schedule Card -->
+        @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
         <div class="card border-0 shadow-sm modern-card mt-4">
             <div class="card-body p-4">
                 <div class="section-header mb-4">
@@ -121,6 +122,7 @@
                 </form>
             </div>
         </div>
+        @endif
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
             @foreach ( $schedules as $schedule)

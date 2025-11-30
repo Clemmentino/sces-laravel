@@ -156,6 +156,6 @@
 @endsection
 
 @section('scripts')
-    @include('partials.modals.addReport')
+    @include('partials.modals.reportModal.addReport')
     @include('partials.modals.viewReport')
 @endsection

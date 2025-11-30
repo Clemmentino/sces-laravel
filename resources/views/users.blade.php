@@ -81,22 +81,18 @@
             <div class="card-body p-4">
                 <!-- Search and Filter -->
                 <div class="users-actions mb-4">
-                    <div class="row g-3 align-items-center">
+                    <form action="{{ route('users.index') }}" method="GET" class="row g-3 align-items-center">
                         <div class="col-lg-8">
                             <div class="search-box">
                                 <i class="bi bi-search search-icon"></i>
-                                <input type="text" id="searchUsers" class="form-control search-input"
-                                    placeholder="Search by ID, name, username, or role...">
+                                <input type="text" id="search" name="search" class="form-control search-input"
+                                    placeholder="Search by ID, name, username, or role..." value="{{ $search ?? '' }}">
                             </div>
                         </div>
                         <div class="col-lg-4">
-                            <select class="form-select filter-select">
-                                <option value="all">All Status</option>
-                                <option value="active">Active</option>
-                                <option value="inactive">Inactive</option>
-                            </select>
+                            <button type="submit" class="btn btn-primary">Search</button>
                         </div>
-                    </div>
+                    </form>
                 </div>
 
                 <!-- Users Cards -->
@@ -166,7 +162,7 @@
 
                 <!-- Pagination -->
                 <div class="mt-3">
-                    {{ $users->links() }}
+                    {{ $users->appends(['search' => $search])->links() }}
                 </div>
             </div>
         </div>

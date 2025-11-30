@@ -43,8 +43,8 @@ $userRole = $user->roleRelation->role; ?>
             @endif
 
             @if ($userRole === 'Super Admin' || $userRole === 'Admin')
-                <a href="{{ route('buildings') }}"
-                    class="nav-item text-decoration-none {{ request()->routeIs('buildings') ? 'active' : '' }}"
+                <a href="{{ route('buildings.index') }}"
+                    class="nav-item text-decoration-none {{ request()->routeIs('buildings.index') ? 'active' : '' }}"
                     data-target="control">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                         class="bi bi-building" viewBox="0 0 16 16">
@@ -84,8 +84,8 @@ $userRole = $user->roleRelation->role; ?>
             @endif
 
             @if ($userRole === 'Super Admin' || $userRole === 'Admin')
-                <a href="{{ route('users') }}"
-                    class="nav-item text-decoration-none {{ request()->routeIs('users') ? 'active' : '' }}"
+                <a href="{{ route('users.index') }}"
+                    class="nav-item text-decoration-none {{ request()->routeIs('users.index') ? 'active' : '' }}"
                     data-target="usersPanel">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                         class="bi bi-people-fill" viewBox="0 0 16 16">
@@ -188,8 +188,8 @@ $userRole = $user->roleRelation->role; ?>
             </a>
         @endif
         @if ($userRole === 'Super Admin' || $userRole === 'Admin')
-            <a href="{{ route('buildings') }}"
-                class="bottom-nav-item {{ request()->routeIs('buildings') ? 'active' : '' }}"
+            <a href="{{ route('buildings.index') }}"
+                class="bottom-nav-item {{ request()->routeIs('buildings.index') ? 'active' : '' }}"
                 data-target="control">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-building" viewBox="0 0 16 16">
@@ -227,7 +227,7 @@ $userRole = $user->roleRelation->role; ?>
         @endif
 
         @if ($userRole === 'Super Admin' || $userRole === 'Super Admin' || $userRole === 'Admin')
-            <a href="{{ route('users') }}" class="bottom-nav-item {{ request()->routeIs('users') ? 'active' : '' }}"
+            <a href="{{ route('users.index') }}" class="bottom-nav-item {{ request()->routeIs('users.index') ? 'active' : '' }}"
                 data-target="usersPanel">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-people-fill" viewBox="0 0 16 16">

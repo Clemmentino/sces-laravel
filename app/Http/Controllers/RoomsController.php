@@ -55,12 +55,28 @@ class RoomsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show($buildingID, $buildingName)
+    public function show(Request $request, $buildingID, $buildingName)
     {
-        $rooms = Rooms::where('building_ID', $buildingID)->get();
+        $query = Rooms::where('building_ID', $buildingID);
+
+        if ($request->has('search')) {
+            $search = $request->input('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('room_ID', 'like', "%{$search}%")
+                  ->orWhere('room_Name', 'like', "%{$search}%");
+            });
+        }
+
+        $rooms = $query->paginate(10);
         $selectedBID = $buildingID;
         $selectedName = $buildingName;
-        return view('rooms', ['rooms' => $rooms, 'buildingID' => $selectedBID, 'buildingName' => $selectedName]);
+
+        return view('rooms', [
+            'rooms' => $rooms,
+            'buildingID' => $selectedBID,
+            'buildingName' => $selectedName,
+            'search' => $request->input('search')
+        ]);
     }
 
     /**
@@ -74,16 +90,40 @@ class RoomsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Rooms $rooms)
+    public function update(Request $request, $roomID)
     {
-        //
+        // 0. Authorize the action
+        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+            return redirect()->back()->with('error', 'You are not authorized to update rooms.');
+        }
+        $request->validate([
+            'editRoomName' => 'required|string|max:255',
+            'editRoomNum'=>'required|integer',
+            'editFloor'=>'required|integer',
+        ]);
+        $room = Rooms::find($roomID);
+        $room->room_Name = $request->editRoomName;
+        $room->room_Num = $request->editRoomNum;
+        $room->floor = $request->editFloor;
+        $room->save();
+
+        // 3. Redirect back with success
+        return redirect()->back()->with('success', 'Room updated successfully!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Rooms $rooms)
+    public function destroy($roomID)
     {
-        //
+        // 0. Authorize the action
+        if (Auth::user()->roleRelation->role !== 'Super Admin') {
+            return redirect()->back()->with('error', 'You are not authorized to delete rooms.');
+        }
+        $room = Rooms::find($roomID);
+        $room->delete();
+
+        // 3. Redirect back with success
+        return redirect()->back()->with('success', 'Room deleted successfully!');
     }
 }

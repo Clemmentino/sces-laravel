@@ -12,60 +12,16 @@ class ApplianceSeeder extends Seeder
         $appliances = [
             // Air Conditioner - Cooling Category
             [
+                'room_ID' => 1,
                 'appliance' => 'Air Conditioner',
                 'category' => 'Cooling',
-                'room_ID' => 1,
-                'kwh_per_unit' => 1.14,
-                'quantity' => 58,
-                'is_active' => true
+                'rated_watt' => 1.14,
+                'status' => 'Active'
             ],
 
-            // Television - Entertainment Category
-            [
-                'appliance' => 'Television',
-                'category' => 'Entertainment',
-                'room_ID' => 1,
-                'kwh_per_unit' => 0.12,
-                'quantity' => 30,
-                'is_active' => true
-            ],
 
-            // Wall Fans - Cooling Category
-            [
-                'appliance' => 'Wall Fan',
-                'category' => 'Cooling',
-                'room_ID' => 1,
-                'kwh_per_unit' => 0.06,
-                'quantity' => 112,
-                'is_active' => true
-            ],
-
-            // Lights - Lighting Category
-            [
-                'appliance' => 'Lights',
-                'category' => 'Lighting',
-                'room_ID' => 1,
-                'kwh_per_unit' => 0.02,
-                'quantity' => 336,
-                'is_active' => true
-            ],
-
-            // Desktop Computer - Computing Category
-            [
-                'appliance' => 'Desktop Computer',
-                'category' => 'Computing',
-                'room_ID' => 1,
-                'kwh_per_unit' => 0.05,
-                'quantity' => 70,
-                'is_active' => true
-            ],
         ];
 
-        foreach ($appliances as $appliance) {
-            DB::table('appliances')->insert(array_merge($appliance, [
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]));
-        }
+
     }
 }

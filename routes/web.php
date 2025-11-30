@@ -39,21 +39,21 @@ Route::middleware('auth')->group(function () {
     Route::middleware(['role:Super Admin,Admin'])->group(function () {
 
         Route::controller(UserController::class)->group(function () {
-            Route::get('/users', 'index')->name('users');
+            Route::get('/users', 'index')->name('users.index');
             Route::post('/users/store', 'store')->name('users.store');
             Route::patch('/users/{user}', 'update')->name('users.update');
             Route::delete('/users/{user}', 'destroy')->name('users.destroy');
         });
 
         Route::controller(BuildingController::class)->group(function(){
-            Route::get('/buildings', 'index')->name('buildings');
+            Route::get('/buildings', 'index')->name('buildings.index');
             Route::post('/buildings/store', 'store')->name('buildings.store');
             Route::patch('/buildings/{building}', 'update')->name('buildings.update');
             Route::delete('/buildings/{building}', 'destroy')->name('buildings.destroy');
         });
 
         Route::controller(RoomsController::class)->group(function(){
-            Route::get('/rooms/{buildingID}/{buildingName}', 'show')->name('rooms.show');
+            Route::get('/roomus/{buildingID}/{buildingName}', 'show')->name('rooms.show');
             Route::post('/rooms/store', 'store')->name('room.store');
             Route::patch('/rooms/{roomID}', 'update')->name('room.update');
             Route::delete('/rooms/{roomID}', 'destroy')->name('room.destroy');

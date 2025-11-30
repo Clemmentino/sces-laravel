@@ -14,10 +14,9 @@ return new class extends Migration
                   ->references('room_ID')
                   ->on('rooms');
             $table->string('appliance');
-            $table->string('category');  // ADDED - No separate table needed
-            $table->decimal('kwh_per_unit', 8, 2);
-            $table->integer('quantity');
-            $table->boolean('is_active')->default(true);
+            $table->string('category');  // ADDED - No separate table neede
+            $table->decimal('rated_watt', 8, 2);
+            $table->enum('status', ['Active', 'Inactive','Maintenance','Offline']);
             $table->timestamps();
         });
     }
