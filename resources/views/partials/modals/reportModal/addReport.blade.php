@@ -57,10 +57,7 @@
                 <option value="Fourth Floor">Fourth Floor</option>
               </select>
             </div>
-            <div class="col-md-6">
-              <label for="reportDate" class="form-label">Date Reported <span class="text-danger">*</span></label>
-              <input type="date" class="form-control" id="reportDate" name="date" required>
-            </div>
+            
             <div class="col-12">
               <label for="reportUsername" class="form-label">Reported By <span class="text-danger">*</span></label>
               <input type="text" class="form-control" id="reportUsername" name="username" placeholder="Your full name" required>

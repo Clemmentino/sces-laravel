@@ -12,23 +12,26 @@ class BuildingController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $Buildings = Building::orderBy('building_ID', 'asc')->paginate(5);
+        $query = Building::query();
+
+        if ($request->has('search')) {
+            $search = $request->input('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('building_ID', 'like', "%{$search}%")
+                  ->orWhere('building_Name', 'like', "%{$search}%");
+            });
+        }
+
+        $buildings = $query->orderBy('building_ID', 'asc')->paginate(5);
         $count = Building::all();
 
-        return view('building', ['buildings' => $Buildings, 'buildingCount' => $count]);
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create($buildingID,$buildingName)
-    {
-        $rooms = Rooms::all();
-        $selectedBID = $buildingID;
-        $selectedName = $buildingName;
-        return view('rooms',['rooms' => $rooms, 'buildingID'=>$selectedBID,'buildingName'=>$selectedName ]);
+        return view('building', [
+            'buildings' => $buildings,
+            'buildingCount' => $count,
+            'search' => $request->input('search') // Pass search query to the view
+        ]);
     }
 
     /**

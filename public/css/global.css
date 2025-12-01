@@ -43,7 +43,14 @@ body {
     background: var(--panel-bg);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     overflow: hidden;
+    /* transition: width 0.4s ease, box-shadow 0.4s ease; */
+}
+body.sidebar-animation .sidebar {
     transition: width 0.4s ease, box-shadow 0.4s ease;
+}
+
+body.sidebar-animation .main-content {
+    transition: margin-left 0.4s ease;
 }
 
 .sidebar.expanded {
@@ -96,6 +103,7 @@ body {
     width: 100%;
 }
 
+
 .nav-item {
     display: flex;
     align-items: center;
@@ -108,7 +116,7 @@ body {
     cursor: pointer;
     overflow: hidden;
     white-space: nowrap;
-    transition: background 0.3s ease, transform 0.3s ease, padding 0.3s ease, border-radius 0.3s ease, width 0.3s ease;
+    /* transition: background 0.3s ease, transform 0.3s ease, padding 0.3s ease, border-radius 0.3s ease, width 0.3s ease; */
 }
 
 .sidebar.expanded .nav-item {
@@ -167,7 +175,7 @@ body {
     padding-top: 25px;
     margin-left: 110px;
     margin-right: 30px;
-    transition: margin-left 0.4s ease;
+    /* transition: margin-left 0.4s ease; */
 }
 
 /* Main content adjustment when sidebar is expanded */
@@ -283,7 +291,8 @@ body.sidebar-expanded .main-content {
 
 @media (max-width: 767px) {
     .main-content {
-        margin-right: 0px;
+        margin-left: 0;
+        margin-right: 0;
     }
 
     /* Hide desktop sidebar */
@@ -440,6 +449,7 @@ body.sidebar-expanded .main-content {
         box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
         border-top-left-radius: 21px;
         border-top-right-radius: 21px;
+
     }
 
     .bottom-nav-item {
@@ -449,7 +459,7 @@ body.sidebar-expanded .main-content {
         justify-content: center;
         gap: 4px;
         padding: 8px 16px;
-        min-width: 70px;
+        min-width: 10px;
         text-decoration: none;
         color: var(--text);
         border-radius: 12px;
@@ -866,6 +876,8 @@ body.sidebar-expanded .main-content {
     padding-top: 2.2rem;
     padding-bottom: 1rem;
     border-radius: 28px 28px 0 0;
+    
+
 }
 
 .footer-inner {

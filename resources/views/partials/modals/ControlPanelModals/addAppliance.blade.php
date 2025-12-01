@@ -10,18 +10,17 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form class="modern-form">
+                <form class="modern-form" method="POST" action="{{ route('control.store') }}" id="addApplianceForm">
+                    {!! csrf_field() !!}
+                    
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="inputBuilding" class="form-label">Building</label>
                             <select class="form-select" id="inputBuilding" required>
+                                @foreach ($buildings as $building)
+                                <option value="{{ $building->building_ID }}">{{ $building->building_Name }}</option>
+                                @endforeach
                                 <option value="" selected disabled>Select Building</option>
-                                <option value="Academic Building">Academic Building</option>
-                                <option value="Science Building">Science Building</option>
-                                <option value="NTED Building">NTED Building</option>
-                                <option value="IC Building">IC Building</option>
-                                <option value="ILEGG Building">ILEGG Building</option>
-                                <option value="IAAS Building">IAAS Building</option>
                             </select>
                         </div>
                         <div class="col-md-6">
@@ -36,25 +35,21 @@
                         </div>
                         <div class="col-12">
                             <label for="inputRoom" class="form-label">Room</label>
-                            <select class="form-select" id="inputRoom" required>
+                            <select class="form-select" id="inputRoom" name="room_ID" required>
                                 <option value="" selected disabled>Select Room</option>
-                                <option value="Room 101">Room 101</option>
-                                <option value="Room 102">Room 102</option>
-                                <option value="Room 103">Room 103</option>
-                                <option value="Room 104">Room 104</option>
                             </select>
                         </div>
                         <div class="col-12">
                             <label for="applianceModel" class="form-label">Appliance Model</label>
-                            <input type="text" class="form-control" id="applianceModel" placeholder="e.g., Samsung AC-2000" required>
+                            <input type="text" class="form-control" id="applianceModel" name="appliance" placeholder="e.g., Samsung AC-2000" required>
                         </div>
                         <div class="col-12">
                             <label for="powerRating" class="form-label">Power Rating (Watts)</label>
-                            <input type="number" class="form-control" id="powerRating" placeholder="e.g., 1500" required>
+                            <input type="number" class="form-control" id="powerRating" name="rated_watt" placeholder="e.g., 1500" required>
                         </div>
                         <div class="col-12">
                             <label for="inputCategory" class="form-label">Category</label>
-                            <select class="form-select" id="inputCategory" required>
+                            <select class="form-select" id="inputCategory" name="category" required>
                                 <option value="" selected disabled>Select Category</option>
                                 <option value="Aircon">Air Conditioner</option>
                                 <option value="Fan">Fan</option>
@@ -69,10 +64,41 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     <i class="bi bi-x-circle me-1"></i>Cancel
                 </button>
-                <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+                <button type="submit" class="btn btn-success" form="addApplianceForm">
                     <i class="bi bi-check-circle me-1"></i>Add Appliance
                 </button>
             </div>
         </div>
     </div>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const buildingSelect = document.getElementById('inputBuilding');
+        const roomSelect = document.getElementById('inputRoom');
+
+        buildingSelect.addEventListener('change', function () {
+            const buildingId = this.value;
+            roomSelect.innerHTML = '<option value="" selected disabled>Loading...</option>';
+
+            if (buildingId) {
+                fetch(`/get-rooms/${buildingId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        roomSelect.innerHTML = '<option value="" selected disabled>Select Room</option>';
+                        data.forEach(room => {
+                            const option = document.createElement('option');
+                            option.value = room.room_ID;
+                            option.textContent = room.room_Name;
+                            roomSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Error fetching rooms:', error);
+                        roomSelect.innerHTML = '<option value="" selected disabled>Error loading rooms</option>';
+                    });
+            } else {
+                roomSelect.innerHTML = '<option value="" selected disabled>Select Room</option>';
+            }
+        });
+    });
+</script>
