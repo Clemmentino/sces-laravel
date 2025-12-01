@@ -36,7 +36,7 @@
                     <div class="row g-3 align-items-center">
                         <div class="col-lg-6">
                             <div class="search-box d-flex">
-                                <i class="bi bi-search search-icon m-2"></i>
+                                <i class="bi bi-search search-icon"></i>
                                 <input type="text" id="search" class="form-control search-input"
                                     placeholder="Search appliances, rooms, or buildings...">
                             </div>
@@ -103,6 +103,6 @@
 @endsection
 
 @section('scripts')
-    @include('partials.modals.addAppliance')
-    @include('partials.modals.manageAppliance')
+    @include('partials.modals.ControlPanelModals.addAppliance')
+    @include('partials.modals.ControlPanelModals.manageAppliance')
 @endsection

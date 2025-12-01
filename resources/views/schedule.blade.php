@@ -137,6 +137,5 @@
 @endsection
 
 @section('scripts')
-    @include('partials.modals.addAppliance')
-    @include('partials.modals.manageAppliance')
+
 @endsection

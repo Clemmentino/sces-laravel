@@ -41,7 +41,7 @@
 
         <!-- Statistics Cards -->
         <div class="row g-3 mb-4">
-            <div class="col-md-4 col-sm-6">
+            <div class="col-md-4 col-sm-3">
                 <div class="stat-card stat-primary">
                     <div class="stat-icon">
                         <i class="bi bi-people-fill"></i>
@@ -52,7 +52,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-sm-6">
+            <div class="col-md-4 col-sm-3">
                 <div class="stat-card stat-success">
                     <div class="stat-icon">
                         <i class="bi bi-person-check-fill"></i>
@@ -63,7 +63,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-sm-12">
+            <div class="col-md-4 col-sm-3">
                 <div class="stat-card stat-danger">
                     <div class="stat-icon">
                         <i class="bi bi-person-x-fill"></i>
@@ -82,15 +82,15 @@
                 <!-- Search and Filter -->
                 <div class="users-actions mb-4">
                     <form action="{{ route('users.index') }}" method="GET" class="row g-3 align-items-center">
-                        <div class="col-lg-8">
-                            <div class="search-box">
+                        <div class="d-flex gap-2">
+                            <div class="search-box col-lg-10">
                                 <i class="bi bi-search search-icon"></i>
                                 <input type="text" id="search" name="search" class="form-control search-input"
                                     placeholder="Search by ID, name, username, or role..." value="{{ $search ?? '' }}">
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <button type="submit" class="btn btn-primary">Search</button>
+                            <div class="col-lg-2">
+                                <button type="submit" class="btn btn-outline-success form-control h-100">Search</button>
+                            </div>
                         </div>
                     </form>
                 </div>
@@ -100,7 +100,7 @@
                     <!-- User Card 1 -->
                     @foreach ($users as $user)
                         <div class="user-card">
-                            <div class="user-card-header">
+                            <div class="user-card-header d-flex">
                                 <div class="d-flex align-items-center gap-3 flex-wrap">
                                     <span class="user-id-badge">{{ $user->id }}</span>
                                     <div class="role-badge role-admin">
@@ -108,7 +108,7 @@
                                     </div>
                                     <span class="status-badge status-active">Active</span>
                                 </div>
-                                <div>
+                                <div class='d-flex justify-content-end gap-2'>
                                     @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
                                         <button class="btn btn-sm btn-outline action-btn rounded-3"
                                             style="border:1px solid rgb(23, 102, 39); color:rgb(23, 102, 39); background-color:transparent;"
@@ -135,7 +135,7 @@
                                     @endif
                                 </div>
                             </div>
-                            <div class="user-card-body">
+                            <div class="user-card-body bg-tertiary">
                                 <h6 class="user-card-title">{{ $user->first_name }}</h6>
                                 <p class="user-card-username">{{ $user->username }}</p>
                                 </p>

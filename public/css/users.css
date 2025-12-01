@@ -362,6 +362,7 @@
     }
 
     .stat-card {
+        display: none;
         padding: 1rem;
         justify-content: center;
     }
@@ -416,7 +417,7 @@
 
 @media (max-width: 576px) {
     .user-card-header {
-        align-items: flex-start;
+        align-items: flex; 
     }
 
     .action-btn {

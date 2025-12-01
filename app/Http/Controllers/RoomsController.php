@@ -111,6 +111,12 @@ class RoomsController extends Controller
         return redirect()->back()->with('success', 'Room updated successfully!');
     }
 
+    public function getRoomsByBuilding($buildingId)
+    {
+        $rooms = Rooms::where('building_ID', $buildingId)->get();
+        return response()->json($rooms);
+    }
+
     /**
      * Remove the specified resource from storage.
      */

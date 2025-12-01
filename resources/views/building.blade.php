@@ -58,7 +58,7 @@
                     @foreach ($buildings as $building)
                         <div class="building-card">
                             <div class="building-card-header">
-                                <div class="d-flex align-items-center gap-3 flex-wrap">
+                                <div class="d-flex align-items-center gap-3">
                                     <span class="building-id-badge">{{ $building->building_ID }}</span>
 
                                     <span class="status-badge status-active">Active</span>
