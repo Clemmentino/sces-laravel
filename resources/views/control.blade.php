@@ -16,7 +16,7 @@
                     <p class="page-subtitle mb-0">Monitor and manage all appliances across buildings</p>
                 </div>
                 @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                    
+
                 <button type="button" class="btn btn-success btn-add-appliance" data-bs-toggle="modal"
                     data-bs-target="#addAppliance">
                     <i class="bi bi-plus-circle me-2"></i>Assign Appliance
@@ -30,7 +30,7 @@
 
         <!-- Main Control Panel -->
         <div class="card border-0 shadow-sm modern-card mt-4">
-            <div class="card-body p-4">
+            <div class="card-body p-md-4 p-sm-0">
                 <!-- Search and Actions -->
                 <div class="control-actions mb-4">
                     <div class="row g-3 align-items-center">

@@ -319,6 +319,40 @@
     border-color: rgba(45, 90, 61, 0.2);
 }
 
+/* Compact icon-only buttons */
+.action-btn {
+    padding: 0.35rem 0.5rem !important;
+    min-width: 32px;
+    height: 32px;
+}
+
+/* Tighter card spacing */
+.user-card-header {
+    padding: 0.875rem 1rem !important;
+}
+
+.user-card-body {
+    padding: 1rem !important;
+}
+
+/* Smaller badges */
+.user-id-badge,
+.role-badge,
+.status-badge {
+    padding: 0.25rem 0.625rem !important;
+    font-size: 0.75rem !important;
+}
+
+/* Smaller text */
+.user-card-title {
+    font-size: 0.9375rem !important;
+    margin-bottom: 0.25rem !important;
+}
+
+.meta-item {
+    font-size: 0.8125rem !important;
+}
+
 /* Responsive */
 @media (max-width: 991px) {
     .stat-card {
@@ -417,7 +451,7 @@
 
 @media (max-width: 576px) {
     .user-card-header {
-        align-items: flex; 
+        align-items: flex;
     }
 
     .action-btn {

@@ -65,29 +65,20 @@
 
                                     <span class="status-badge status-active">Active</span>
                                 </div>
-                                <div>
-
+                                <div class="d-flex flex-wrap gap-2 justify-content-start align-items-center">
                                     @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                                        <button
-                                            class="btn btn-sm btn-outline action-btn btn-outline-success rounded-3"
-                                            type="button" data-bs-toggle="modal" data-bs-target="#editRoom"
-                                            data-id="{{ $room->room_ID }}"
-                                            data-roomNum="{{ $room->room_Num }}"
-                                            data-roomFloor="{{ $room->floor }}"
-                                            data-roomName="{{ $room->room_Name }}"
-                                            >
-                                            <i class="bi bi-pencil-square"></i> Edit Room
+                                        <button class="btn btn-sm btn-outline-success rounded-3 action-btn" type="button" data-bs-toggle="modal"
+                                            data-bs-target="#editRoom" data-id="{{ $room->room_ID }}" data-roomNum="{{ $room->room_Num }}"
+                                            data-roomFloor="{{ $room->floor }}" data-roomName="{{ $room->room_Name }}">
+                                            <i class="bi bi-pencil-square me-1"></i> Edit Room
                                         </button>
                                     @endif
+
                                     @if (auth()->user()->hasRole('Super Admin'))
-                                        <button
-                                            class="btn btn-sm btn-outline-danger action-btn rounded-3 delete-room-btn"
-                                            type="button" data-bs-toggle="modal"
-                                            data-bs-target="#deleteRoomModal"
-                                            data-id="{{ $room->room_ID }}"
-                                            data-roomName="{{ $room->room_Name }}"
-                                            data-roomNum="{{ $room->room_Num }}">
-                                            <i class="bi bi-person-x"></i> delete Room
+                                        <button class="btn btn-sm btn-outline-danger rounded-3 action-btn delete-room-btn" type="button"
+                                            data-bs-toggle="modal" data-bs-target="#deleteRoomModal" data-id="{{ $room->room_ID }}"
+                                            data-roomName="{{ $room->room_Name }}" data-roomNum="{{ $room->room_Num }}">
+                                            <i class="bi bi-trash me-1"></i> Delete Room
                                         </button>
                                     @endif
                                 </div>
