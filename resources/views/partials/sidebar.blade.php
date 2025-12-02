@@ -25,7 +25,7 @@
         <div class="nav-section">
             <span class="nav-header">Main</span>
             <ul class="nav-list">
-                @if(Auth::user()->hasRole(['Super Admin', 'Admin', 'Technician', 'Staff']))
+                @if(Auth::user()->hasRole(['Admin', 'Staff']))
                 <li>
                     <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                         <i class="bi bi-grid-1x2-fill"></i>
@@ -34,7 +34,7 @@
                 </li>
                 @endif
 
-                @if(Auth::user()->hasRole(['Super Admin', 'Admin', 'Staff']))
+                @if(Auth::user()->hasRole(['Admin', 'Staff']))
                 <li>
                     <a href="{{ route('reports') }}" class="nav-link {{ request()->routeIs('reports') ? 'active' : '' }}">
                         <i class="bi bi-file-earmark-bar-graph-fill"></i>
@@ -43,9 +43,9 @@
                 </li>
                 @endif
 
-                @if(Auth::user()->hasRole(['Super Admin', 'Admin', 'Staff', 'Technician']))
+                @if(Auth::user()->hasRole(['Admin', 'Staff']))
                 <li>
-                    <a href="{{ route('control.index') }}" class="nav-link {{ request()->routeIs('control.*') ? 'active' : '' }}">
+                    <a href="{{ route('control.index') }}" class="nav-link {{ request()->routeIs('control.index') ? 'active' : '' }}">
                         <i class="bi bi-sliders"></i>
                         <span class="link-text">Control Panel</span>
                     </a>
@@ -58,7 +58,7 @@
         <div class="nav-section">
             <span class="nav-header">Management</span>
             <ul class="nav-list">
-                @if(Auth::user()->hasRole(['Super Admin', 'Admin']))
+                @if(Auth::user()->hasRole([ 'Admin']))
                 <li>
                     <a href="{{ route('buildings.index') }}" class="nav-link {{ request()->routeIs('buildings.*') ? 'active' : '' }}">
                         <i class="bi bi-buildings-fill"></i>
@@ -67,7 +67,7 @@
                 </li>
                 @endif
 
-                @if(Auth::user()->hasRole(['Super Admin', 'Admin', 'Staff']))
+                @if(Auth::user()->hasRole(['Admin', 'Staff']))
                 <li>
                     <a href="{{ route('schedule') }}" class="nav-link {{ request()->routeIs('schedule') ? 'active' : '' }}">
                         <i class="bi bi-calendar-week-fill"></i>
@@ -76,7 +76,7 @@
                 </li>
                 @endif
 
-                @if(Auth::user()->hasRole(['Super Admin', 'Admin']))
+                @if(Auth::user()->hasRole(['Admin']))
                 <li>
                     <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
                         <i class="bi bi-people-fill"></i>

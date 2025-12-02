@@ -37,10 +37,10 @@ class UserSeeder extends Seeder
 
         // Technician user
         User::create([
-            'username' => 'technician',
-            'email' => 'technician@sces.edu',
-            'password' => Hash::make('tech123'),
-            'role' => 3,
+            'username' => 'staff2',
+            'email' => 'staff2@sces.edu',
+            'password' => Hash::make('staff123#2'),
+            'role' => 2,
             'first_name' => 'Clemm',
             'last_name' => 'Amoguis',
             'gender' => 'Male',

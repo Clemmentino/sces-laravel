@@ -20,7 +20,7 @@ class RandomUser extends Seeder
                 'email' => Str::random(10).'@example.com',
                 'email_verified_at' => now(),
                 'password' => Hash::make('password'), // Securely hashed
-                'role' => rand(1, 3), // Random role ID between 1 and 3
+                'role' => rand(1, 2), // Random role ID between 1 and 3
                 'first_name' => Str::random(5),
                 'last_name' => Str::random(5),
                 'gender' => ['Male', 'Female'][rand(0, 1)],
