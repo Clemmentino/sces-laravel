@@ -47,7 +47,7 @@ body {
 
 .card {
     background: var(--white);
-    border-radius: 17px;
+    border-radius: 8px;
     padding: 20px;
     margin-bottom: 20px;
     transition: all 0.3s ease;
@@ -69,10 +69,10 @@ body {
     border-radius: 10px;
     border: none;
     cursor: pointer;
-    font-weight: bolder;
     transition: all 0.3s ease;
     font-size: 0.8125rem;
     box-shadow: 0 2px 6px rgba(23, 102, 39, 0.2);
+    border-radius: 6px;
 }
 
 .btn-success:hover {
@@ -167,7 +167,7 @@ body {
 /* ===== STATISTICS CARDS ===== */
 .stat-card {
     background: #fff;
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 1.5rem;
     display: flex;
     align-items: center;
@@ -322,6 +322,7 @@ body {
     appearance: none;
     cursor: pointer;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
 }
 
 .form-select:focus {
@@ -385,6 +386,7 @@ body {
     font-size: 0.875rem;
     transition: all 0.2s ease;
     height: 44px;
+    border-radius: 8px;
 }
 
 .search-input:focus {
