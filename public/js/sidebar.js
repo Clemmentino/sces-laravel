@@ -1,88 +1,61 @@
-document.addEventListener('DOMContentLoaded', function() {
-  setTimeout(() => {
-      document.body.classList.add('sidebar-animation');
-  }, 1);
+document.addEventListener('DOMContentLoaded', function () {
+    const html = document.documentElement;
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const overlay = document.getElementById('sidebarOverlay');
+    const mobileClose = document.getElementById('mobileClose');
+    const mobileTrigger = document.getElementById('mobileSidebarTrigger');
 
-  const sidebar = document.getElementById('sidebar');
-  const menuToggle = document.getElementById('menu-toggle');
-  const overlay = document.getElementById('overlay');
+    // --- 1. Desktop Toggle ---
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', function () {
+            html.classList.toggle('sidebar-collapsed');
 
-  // Sidebar state management
-  const sidebarState = sessionStorage.getItem('sidebarState');
-
-  if (window.innerWidth >= 768 && sidebar) {
-    if (sidebarState === 'collapsed') {
-      sidebar.classList.remove('expanded');
-      document.body.classList.remove('sidebar-expanded');
-    } else {
-      sidebar.classList.add('expanded');
-      document.body.classList.add('sidebar-expanded');
+            // Save state
+            if (html.classList.contains('sidebar-collapsed')) {
+                localStorage.setItem('sidebarState', 'collapsed');
+            } else {
+                localStorage.setItem('sidebarState', 'expanded');
+            }
+        });
     }
-  }
 
-  // Desktop sidebar collapse/expand
-  const collapseBtn = document.getElementById('collapse');
-  if (collapseBtn) {
-    collapseBtn.addEventListener('click', () => {
-      sidebar?.classList.toggle('expanded');
-      document.body.classList.toggle('sidebar-expanded');
-      if (sidebar.classList.contains('expanded')) {
-        sessionStorage.setItem('sidebarState', 'expanded');
-      } else {
-        sessionStorage.setItem('sidebarState', 'collapsed');
-      }
-    });
-  }
+    // --- 2. Mobile Logic ---
+    function openMobileSidebar() {
+        html.classList.add('mobile-sidebar-open');
+        document.body.style.overflow = 'hidden';
+    }
 
-  // Mobile menu overlay close
-  if (overlay) {
-    overlay.addEventListener('click', () => {
-      if (menuToggle) menuToggle.checked = false;
-    });
-  }
-
-  // Mobile menu toggle - prevent body scroll when menu is open
-  if (menuToggle) {
-    menuToggle.addEventListener('change', function() {
-      document.body.style.overflow = this.checked ? 'hidden' : '';
-    });
-  }
-
-  // Reset mobile menu on window resize, and handle sidebar expansion
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768) {
-      if (menuToggle) {
-        menuToggle.checked = false;
+    function closeMobileSidebar() {
+        html.classList.remove('mobile-sidebar-open');
         document.body.style.overflow = '';
-      }
-      if (sidebar && !sidebar.classList.contains('expanded')) {
-        sidebar.classList.add('expanded');
-        document.body.classList.add('sidebar-expanded');
-      }
-    } else {
-        if(sidebar) {
-            sidebar.classList.remove('expanded');
-            document.body.classList.remove('sidebar-expanded');
+    }
+
+    if (mobileTrigger) {
+        mobileTrigger.addEventListener('click', openMobileSidebar);
+    }
+
+    if (mobileClose) {
+        mobileClose.addEventListener('click', closeMobileSidebar);
+    }
+
+    if (overlay) {
+        overlay.addEventListener('click', closeMobileSidebar);
+    }
+
+    // Close sidebar when clicking a nav link (UX best practice for mobile)
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth < 768) {
+                closeMobileSidebar();
+            }
+        });
+    });
+
+    // --- 3. Responsive Reset ---
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) {
+            closeMobileSidebar();
         }
-    }
-  });
-
-
-  const currentPath = window.location.pathname;
-  document.querySelectorAll('.nav-item, .bottom-nav-item, ').forEach(item => {
-    const href = item.getAttribute('href');
-    if (href && currentPath.includes(href)) {
-      item.classList.add('active');
-    }
-  });
-
-  // Close mobile menu when clicking a nav link
-  document.querySelectorAll('.nav-item, .bottom-nav-item, .menu-link').forEach(item => {
-    item.addEventListener('click', () => {
-      if (menuToggle && menuToggle.checked) {
-        menuToggle.checked = false;
-        document.body.style.overflow = '';
-      }
     });
-  });
 });

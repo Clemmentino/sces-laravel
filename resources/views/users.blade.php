@@ -78,7 +78,7 @@
 
         <!-- Users List -->
         <div class="card border-0 shadow-sm modern-card">
-            <div class="card-body p-4">
+            <div class="card-body  p-md-4 p-sm-2">
                 <!-- Search and Filter -->
                 <div class="users-actions mb-4">
                     <form action="{{ route('users.index') }}" method="GET" class="row g-3 align-items-center">
@@ -121,7 +121,7 @@
                                             data-email="{{ $user->email }}"
                                             data-gender="{{ $user->gender }}"
                                             >
-                                            <i class="bi bi-pencil-square"></i> Edit User
+                                            <i class="bi bi-pencil-square"></i> Edit
                                         </button>
                                     @endif
                                     @if (auth()->user()->hasRole('Super Admin'))
@@ -130,7 +130,7 @@
                                             type="button" data-bs-toggle="modal"
                                             data-bs-target="#deleteModal" data-id="{{ $user->id }}"
                                             data-name="{{ $user->username }}">
-                                            <i class="bi bi-person-x"></i></i> Delete User
+                                            <i class="bi bi-person-x"></i> Delete
                                         </button>
                                     @endif
                                 </div>
