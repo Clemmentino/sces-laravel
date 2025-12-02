@@ -56,7 +56,7 @@ $userRole = $user->roleRelation->role; ?>
 
             @if ($userRole === 'Super Admin' || $userRole === 'Admin' || $userRole === 'Staff' || $userRole === 'Technician')
                 <a href="{{ route('control.index') }}"
-                    class="nav-item text-decoration-none {{ request()->routeIs('control') ? 'active' : '' }}">
+                    class="nav-item text-decoration-none {{ request()->routeIs('control.index') ? 'active' : '' }}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                         class="bi bi-sliders" viewBox="0 0 16 16">
                         <path fill-rule="evenodd"
@@ -195,7 +195,7 @@ $userRole = $user->roleRelation->role; ?>
 
         @if ($userRole === 'Super Admin' || $userRole === 'Admin' || $userRole === 'Staff' || $userRole === 'Technician')
             <a href="{{ route('control.index') }}"
-                class="bottom-nav-item {{ request()->routeIs('control') ? 'active' : '' }}">
+                class="bottom-nav-item {{ request()->routeIs('control.index') ? 'active' : '' }}">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-sliders" viewBox="0 0 16 16">
                     <path fill-rule="evenodd"

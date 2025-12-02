@@ -15,12 +15,15 @@ class ApplianceController extends Controller
      */
     public function index()
     {
-        $query = Appliance::query();
 
         $allBuildings = Building::all();
-        
+        $allappliances =Appliance::get('room_ID',);
+
+
+
         return view('control',[
-            'buildings' => $allBuildings
+            'buildings' => $allBuildings,
+            'appliances' => $allappliances
         ]);
     }
 
