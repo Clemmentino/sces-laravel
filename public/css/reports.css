@@ -44,7 +44,7 @@
 .report-card {
     background: #fff;
     border: 1px solid #e9ecef;
-    border-radius: 12px;
+    border-radius: 8px;
     overflow: hidden;
     transition: all 0.3s ease;
 }
@@ -361,16 +361,11 @@
 @media (max-width: 768px) {
     .reports-header {
         padding: 1rem 0;
+        padding-bottom: 24px;
+        margin-bottom: 16px ;
+        margin-top: 10px;
     }
 
-    .page-title {
-        font-size: 1.25rem;
-    }
-
-    .btn-add-report {
-        width: 100%;
-        justify-content: center;
-    }
 
     .stat-card {
         padding: 1rem;
