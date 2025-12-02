@@ -62,14 +62,14 @@ function createChart() {
         data: [],
         borderColor: '#228B22',
         backgroundColor: 'rgba(34, 139, 34, 0.1)',
-        borderWidth: 3,
+        borderWidth: 1,
         fill: true,
         tension: 0.4,
         pointRadius: 4,
         pointBackgroundColor: '#228B22',
         pointBorderColor: '#fff',
         pointBorderWidth: 2,
-        pointHoverRadius: 7,
+        pointHoverRadius: 6,
         pointHoverBackgroundColor: '#228B22',
         pointHoverBorderColor: '#fff',
         pointHoverBorderWidth: 3
@@ -78,7 +78,7 @@ function createChart() {
         data: [],
         borderColor: '#dc3545',
         backgroundColor: 'rgba(220, 53, 69, 0.05)',
-        borderWidth: 2,
+        borderWidth: 1,
         borderDash: [10, 5],
         fill: false,
         pointRadius: 0,
@@ -137,14 +137,16 @@ function getChartOptions() {
       }
     },
     plugins: {
-      legend: {
+    legend: {
         labels: {
-          font: { size: 14, weight: '600' },
-          color: '#333',
-          usePointStyle: true,
-          padding: 20
+        font: { size: 12, weight: '600' },
+        color: '#333',
+        usePointStyle: true,
+        boxWidth: 8,
+        boxHeight: 8,
+        padding: 12
         }
-      },
+    },
       tooltip: {
         backgroundColor: '#176627',
         padding: 12,
@@ -156,13 +158,21 @@ function getChartOptions() {
       y: {
         min: 0,
         max: 180,
+        grid: {
+          display: false,
+          drawBorder: false
+        },
         ticks: {
           callback: (val) => val.toLocaleString() + ' kWh',
           font: { size: 12 },
           color: '#666'
         }
       },
-      x: {
+        x: {
+        grid: {
+          display: false,
+          drawBorder: false
+        },
         ticks: {
           font: { size: 10 },
           color: '#666',
