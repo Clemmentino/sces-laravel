@@ -12,7 +12,7 @@
             <div class="modal-body">
                 <form class="modern-form" method="POST" action="{{ route('control.store') }}" id="addApplianceForm">
                     {!! csrf_field() !!}
-                    
+
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="inputBuilding" class="form-label">Building</label>
@@ -23,17 +23,8 @@
                                 <option value="" selected disabled>Select Building</option>
                             </select>
                         </div>
-                        <div class="col-md-6">
-                            <label for="inputFloor" class="form-label">Floor</label>
-                            <select class="form-select" id="inputFloor" required>
-                                <option value="" selected disabled>Select Floor</option>
-                                <option value="Ground Floor">Ground Floor</option>
-                                <option value="Second Floor">Second Floor</option>
-                                <option value="Third Floor">Third Floor</option>
-                                <option value="Fourth Floor">Fourth Floor</option>
-                            </select>
-                        </div>
-                        <div class="col-12">
+
+                        <div class="col-6">
                             <label for="inputRoom" class="form-label">Room</label>
                             <select class="form-select" id="inputRoom" name="room_ID" required>
                                 <option value="" selected disabled>Select Room</option>
