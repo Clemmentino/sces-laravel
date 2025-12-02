@@ -113,5 +113,4 @@
 {{-- Mobile Overlay --}}
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-{{-- Mobile Toggle Trigger (Place this in your Top Navbar or Layout) --}}
-{{-- <button class="btn btn-primary d-md-none" id="mobileSidebarTrigger"><i class="bi bi-list"></i></button> --}}
+
