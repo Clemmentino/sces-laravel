@@ -1,0 +1,81 @@
+/* ========================================
+   CLEAN DASHBOARD DESIGN (Metrics Only)
+   ======================================== */
+
+:root {
+    --card-bg: #ffffff;
+    --card-radius: 12px;
+    --card-border: 1px solid #e2e8f0;
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --text-header: #1e293b;
+    --accent-green: #176627;
+    --dash-gap: 24px;
+}
+
+/* --- Grid Layout --- */
+.dashboard-metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--dash-gap);
+    padding-bottom: 40px;
+}
+
+@media (min-width: 1200px) {
+    .dashboard-metrics-grid {
+        /* CHANGED: 3fr 1fr gives the Line Chart (left) 75% of the screen width */
+        grid-template-columns: 3fr 1fr;
+        align-items: start;
+    }
+}
+
+/* --- Metric Card --- */
+.metric-card {
+    background: var(--card-bg);
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 500px;
+    /* Tall enough for charts */
+    transition: box-shadow 0.3s ease;
+}
+
+.metric-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Header --- */
+.metric-header {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metric-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-header);
+    margin: 0;
+}
+
+.metric-subtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+    display: block;
+    margin-top: 4px;
+}
+
+/* --- Chart Wrapper --- */
+.chart-wrapper {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+}
