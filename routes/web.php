@@ -1,20 +1,24 @@
 <?php
 
-use App\Models\Appliance;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\RoomsController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\BuildingController;
-use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\ApplianceController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BuildingController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RoomsController;
+use App\Http\Controllers\ScheduleController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
 
 // ===== PUBLIC ROUTES =====
 Route::get('/', function () {
     return view('login');
 })->name('login');
+
+Route::get('/report', function () {
+    return view('reports');
+})->name('reports');
+
 
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 
@@ -23,10 +27,7 @@ Route::middleware('auth')->group(function () {
 
     // Page Routes
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::view('/reports', 'reports')->name('reports');
-    
 
-    Route::get('/schedule', [ScheduleController::class, 'index'])->name('schedule');
     Route::get('/account', [ProfileController::class, 'index'])->name('account');
 
     // API Routes
@@ -40,7 +41,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/get-rooms/{buildingId}', [RoomsController::class, 'getRoomsByBuilding']);
 
-    Route::middleware(['role:Super Admin,Admin'])->group(function () {
+    Route::middleware(['role:Admin,Staff'])->group(function () {
 
         Route::controller(UserController::class)->group(function () {
             Route::get('/users', 'index')->name('users.index');
@@ -49,27 +50,29 @@ Route::middleware('auth')->group(function () {
             Route::delete('/users/{user}', 'destroy')->name('users.destroy');
         });
 
-        Route::controller(BuildingController::class)->group(function(){
+        Route::controller(BuildingController::class)->group(function () {
             Route::get('/buildings', 'index')->name('buildings.index');
             Route::post('/buildings/store', 'store')->name('buildings.store');
             Route::patch('/buildings/{building}', 'update')->name('buildings.update');
             Route::delete('/buildings/{building}', 'destroy')->name('buildings.destroy');
         });
 
-        Route::controller(RoomsController::class)->group(function(){
+        Route::controller(RoomsController::class)->group(function () {
             Route::get('/rooms/{buildingID}/{buildingName}', 'show')->name('rooms.show');
             Route::post('/rooms/store', 'store')->name('room.store');
             Route::patch('/rooms/{roomID}', 'update')->name('room.update');
             Route::delete('/rooms/{roomID}', 'destroy')->name('room.destroy');
         });
-        Route::controller(ApplianceController::class)->group(function(){
+        Route::controller(ApplianceController::class)->group(function () {
             Route::get('/control', 'index')->name('control.index');
             Route::post('/control/store', 'store')->name('control.store');
             Route::patch('/control/{roomID}', 'update')->name('control.update');
             Route::delete('/control/{roomID}', 'destroy')->name('control.destroy');
         });
 
+        Route::controller(ScheduleController::class)->group(function () {
+            Route::get('/schedule', 'index')->name('schedule');
 
+        });
     });
-
 });

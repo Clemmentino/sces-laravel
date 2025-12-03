@@ -24,105 +24,107 @@
             </div>
         </div>
 
-        <!-- Class Schedule Card -->
-        @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-        <div class="card border-0 shadow-sm modern-card mt-4">
-            <div class="card-body p-4">
-                <div class="section-header mb-4">
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="section-icon bg-primary-subtle">
-                            <i class="bi bi-calendar-check text-primary"></i>
-                        </div>
-                        <div>
-                            <h6 class="section-title mb-0">Class Schedule</h6>
-                            <p class="section-subtitle mb-0">Add and manage class schedules</p>
+        <div id="addSchedule">
+            <!-- Class Schedule Card -->
+            @if (auth()->user()->hasRole(['Admin']))
+            <div class="card border-0 shadow-sm modern-card mt-4">
+                <div class="card-body p-4">
+                    <div class="section-header mb-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="section-icon bg-primary-subtle">
+                                <i class="bi bi-calendar-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="section-title mb-0">Class Schedule</h6>
+                                <p class="section-subtitle mb-0">Add and manage class schedules</p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <form class="modern-form" action="">
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label for="courseCode" class="form-label">Course Code</label>
-                            <input type="text" class="form-control" id="courseCode"
-                                placeholder="e.g., CS101">
-                        </div>
-                        <div class="col-md-6">
-                            <label for="instructorName" class="form-label">Instructor Name</label>
-                            <input type="text" class="form-control" id="instructorName"
-                                placeholder="e.g., Dr. Smith">
-                        </div>
-                        <div class="col-md-6">
-                            <label for="buildingName" class="form-label">Building</label>
-                            <input type="text" class="form-control" id="buildingName"
-                                placeholder="e.g., Academic Building">
-                        </div>
-                        <div class="col-md-6">
-                            <label for="classroom" class="form-label">Classroom</label>
-                            <input type="text" class="form-control" id="classroom"
-                                placeholder="e.g., Room 101">
-                        </div>
+                    <form class="modern-form" action="">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="courseCode" class="form-label">Course Code</label>
+                                <input type="text" class="form-control" id="courseCode"
+                                    placeholder="e.g., CS101">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="instructorName" class="form-label">Instructor Name</label>
+                                <input type="text" class="form-control" id="instructorName"
+                                    placeholder="e.g., Dr. Smith">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="buildingName" class="form-label">Building</label>
+                                <input type="text" class="form-control" id="buildingName"
+                                    placeholder="e.g., Academic Building">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="classroom" class="form-label">Classroom</label>
+                                <input type="text" class="form-control" id="classroom"
+                                    placeholder="e.g., Room 101">
+                            </div>
 
-                        <div class="col-12">
-                            <label class="form-label mb-2 ">Schedule Days</label>
-                            <div class="day-selector d-flex gap-3">
-                                <div class="form-check day-check">
-                                    <input class="form-check-input" type="checkbox" value="Sunday"
-                                        id="daySun">
-                                    <label class="form-check-label" for="daySun">Sun</label>
+                            <div class="col-12">
+                                <label class="form-label mb-2 ">Schedule Days</label>
+                                <div class="day-selector d-flex gap-3">
+                                    <div class="form-check day-check">
+                                        <input class="form-check-input" type="checkbox" value="Sunday"
+                                            id="daySun">
+                                        <label class="form-check-label" for="daySun">Sun</label>
+                                    </div>
+                                    <div class="form-check day-check">
+                                        <input class="form-check-input" type="checkbox" value="Monday"
+                                            id="dayMon">
+                                        <label class="form-check-label" for="dayMon">Mon</label>
+                                    </div>
+                                    <div class="form-check day-check">
+                                        <input class="form-check-input" type="checkbox" value="Tuesday"
+                                            id="dayTue">
+                                        <label class="form-check-label" for="dayTue">Tue</label>
+                                    </div>
+                                    <div class="form-check day-check">
+                                        <input class="form-check-input" type="checkbox" value="Wednesday"
+                                            id="dayWed">
+                                        <label class="form-check-label" for="dayWed">Wed</label>
+                                    </div>
+                                    <div class="form-check day-check">
+                                        <input class="form-check-input" type="checkbox" value="Thursday"
+                                            id="dayThu">
+                                        <label class="form-check-label" for="dayThu">Thu</label>
+                                    </div>
+                                    <div class="form-check day-check">
+                                        <input class="form-check-input" type="checkbox" value="Friday"
+                                            id="dayFri">
+                                        <label class="form-check-label" for="dayFri">Fri</label>
+                                    </div>
+                                    <div class="form-check day-check">
+                                        <input class="form-check-input" type="checkbox" value="Saturday"
+                                            id="daySat">
+                                        <label class="form-check-label" for="daySat">Sat</label>
+                                    </div>
                                 </div>
-                                <div class="form-check day-check">
-                                    <input class="form-check-input" type="checkbox" value="Monday"
-                                        id="dayMon">
-                                    <label class="form-check-label" for="dayMon">Mon</label>
-                                </div>
-                                <div class="form-check day-check">
-                                    <input class="form-check-input" type="checkbox" value="Tuesday"
-                                        id="dayTue">
-                                    <label class="form-check-label" for="dayTue">Tue</label>
-                                </div>
-                                <div class="form-check day-check">
-                                    <input class="form-check-input" type="checkbox" value="Wednesday"
-                                        id="dayWed">
-                                    <label class="form-check-label" for="dayWed">Wed</label>
-                                </div>
-                                <div class="form-check day-check">
-                                    <input class="form-check-input" type="checkbox" value="Thursday"
-                                        id="dayThu">
-                                    <label class="form-check-label" for="dayThu">Thu</label>
-                                </div>
-                                <div class="form-check day-check">
-                                    <input class="form-check-input" type="checkbox" value="Friday"
-                                        id="dayFri">
-                                    <label class="form-check-label" for="dayFri">Fri</label>
-                                </div>
-                                <div class="form-check day-check">
-                                    <input class="form-check-input" type="checkbox" value="Saturday"
-                                        id="daySat">
-                                    <label class="form-check-label" for="daySat">Sat</label>
-                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="startTime" class="form-label">Start Time</label>
+                                <input type="time" class="form-control" id="startTime">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="endTime" class="form-label">End Time</label>
+                                <input type="time" class="form-control" id="endTime">
                             </div>
                         </div>
 
-                        <div class="col-md-6">
-                            <label for="startTime" class="form-label">Start Time</label>
-                            <input type="time" class="form-control" id="startTime">
+                        <div class="mt-4">
+                            <button type="button" class="btn btn-success">
+                                <i class="bi bi-check-circle me-1"></i>Save Schedule
+                            </button>
                         </div>
-                        <div class="col-md-6">
-                            <label for="endTime" class="form-label">End Time</label>
-                            <input type="time" class="form-control" id="endTime">
-                        </div>
-                    </div>
-
-                    <div class="mt-4">
-                        <button type="button" class="btn btn-success">
-                            <i class="bi bi-check-circle me-1"></i>Save Schedule
-                        </button>
-                    </div>
-                </form>
+                    </form>
+                </div>
             </div>
+            @endif
         </div>
-        @endif
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
             @foreach ( $schedules as $schedule)
