@@ -8,167 +8,218 @@
 
 @section('content')
     <div class="card-section active" id="usersPanel">
-        <!-- Page Header -->
-        <div class="users-header">
-            @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"
-                        aria-label="Close"></button>
-                </div>
-            @endif
 
-            @if (session('error'))
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    {{ session('error') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"
-                        aria-label="Close"></button>
-                </div>
-            @endif
-            <div class="d-flex align-items-left justify-content-between flex-wrap gap-3">
+        <!-- Header (Locked Design) -->
+        <div class="control-panel-header mb-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
                 <div>
                     <h4 class="page-title mb-1">User Management</h4>
                     <p class="page-subtitle mb-0">Manage system users and their access permissions</p>
                 </div>
                 @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                    <button type="button" class="btn btn-success btn-add-user" data-bs-toggle="modal"
-                        data-bs-target="#addUser">
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addUser">
                         <i class="bi bi-plus-circle me-2"></i>Add New User
                     </button>
                 @endif
             </div>
         </div>
 
-        <!-- Statistics Cards -->
-        <div class="row g-3 mb-4">
-            <div class="col-md-4 col-sm-3">
-                <div class="stat-card stat-primary">
-                    <div class="stat-icon">
-                        <i class="bi bi-people-fill"></i>
-                    </div>
-                    <div class="stat-details">
-                        <h3 class="stat-number">{{ count($userCount) }}</h3>
-                        <p class="stat-label">Total Users</p>
+        <!-- Alerts (Kept from your code) -->
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i> {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+        @if (session('error'))
+            <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        <!-- Stats Overview -->
+        <div class="row g-2 mb-2">
+
+            <!-- Card 1 -->
+            <div class="col-4">
+                <div class="card border-0 shadow-sm modern-card h-70">
+                    <div
+                        class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
+                        <!-- Icon -->
+                        <div class="rounded p-1 p-lg-2 bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center mb-1 mb-lg-0"
+                            style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
+                            <i class="bi bi-people-fill fs-6 fs-lg-4"></i>
+                        </div>
+                        <!-- Text -->
+                        <div>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">{{ count($userCount) }}</h5>
+                            <small class="text-muted d-block text-nowrap" style="font-size: 0.6rem; font-size: 0.8rem;">Total
+                                Users</small>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-sm-3">
-                <div class="stat-card stat-success">
-                    <div class="stat-icon">
-                        <i class="bi bi-person-check-fill"></i>
-                    </div>
-                    <div class="stat-details">
-                        <h3 class="stat-number">2</h3>
-                        <p class="stat-label">Active Users</p>
+
+            <!-- Card 2 -->
+            <div class="col-4">
+                <div class="card border-0 shadow-sm modern-card h-70">
+                    <div
+                        class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
+                        <div class="rounded p-1 p-lg-2 bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center mb-1 mb-lg-0"
+                            style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
+                            <i class="bi bi-person-check-fill fs-6 fs-lg-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">2</h5>
+                            <small class="text-muted d-block text-nowrap" style="font-size: 0.6rem; font-size: 0.8rem;">Active
+                                Users</small>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-sm-3">
-                <div class="stat-card stat-danger">
-                    <div class="stat-icon">
-                        <i class="bi bi-person-x-fill"></i>
-                    </div>
-                    <div class="stat-details">
-                        <h3 class="stat-number">1</h3>
-                        <p class="stat-label">Inactive Users</p>
+
+            <!-- Card 3 -->
+            <div class="col-4">
+                <div class="card border-0 shadow-sm modern-card h-70">
+                    <div
+                        class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
+                        <div class="rounded p-1 p-lg-2 bg-danger bg-opacity-10 text-danger d-flex align-items-center justify-content-center mb-1 mb-lg-0"
+                            style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
+                            <i class="bi bi-person-x-fill fs-6 fs-lg-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">1</h5>
+                            <small class="text-muted d-block text-nowrap"
+                                style="font-size: 0.6rem; font-size: 0.8rem;">Inactive</small>
+                        </div>
                     </div>
                 </div>
+            </div>
+
+        </div>
+
+
+        <!-- Search & Filter Bar (Locked Design) -->
+        <div class="card border-0 shadow-sm modern-card mb-4">
+            <div class="card-body p-3">
+                <form action="{{ route('users.index') }}" method="GET" class="d-flex flex-wrap gap-3 align-items-center">
+                    <div class="position-relative flex-grow-1" style="min-width: 200px;">
+                        <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                        <input type="text" name="search" class="form-control ps-5"
+                            placeholder="Search by ID, name, username, or role..." value="{{ $search ?? '' }}">
+                    </div>
+                    <button type="submit" class="btn btn-outline-success">Search</button>
+                </form>
             </div>
         </div>
 
-        <!-- Users List -->
+        <!-- Users List (Flat List - Locked Design) -->
         <div class="card border-0 shadow-sm modern-card">
-            <div class="card-body  p-md-4 p-sm-2">
-                <!-- Search and Filter -->
-                <div class="users-actions mb-4">
-                    <form action="{{ route('users.index') }}" method="GET" class="row g-3 align-items-center">
-                        <div class="d-flex gap-2">
-                            <div class="search-box col-lg-10">
-                                <i class="bi bi-search search-icon"></i>
-                                <input type="text" id="search" name="search" class="form-control search-input"
-                                    placeholder="Search by ID, name, username, or role..." value="{{ $search ?? '' }}">
-                            </div>
-                            <div class="col-lg-2">
-                                <button type="submit" class="btn btn-outline-success form-control h-100">Search</button>
-                            </div>
-                        </div>
-                    </form>
+            <div class="card-body p-0">
+
+                <!-- Table Header -->
+                <div class="d-none d-md-grid users-table-row bg-light border-bottom p-3 fw-bold text-muted small text-uppercase">
+                    <div class="text-center">ID</div>
+                    <div class="px-2">User Profile</div>
+                    <div class="ps-2">Role</div>
+                    <div class="ps-2">Status</div>
+                    <div></div> <!-- Empty for actions -->
                 </div>
 
-                <!-- Users Cards -->
+                <!-- Users Loop -->
                 <div class="users-list">
-                    <!-- User Card 1 -->
                     @foreach ($users as $user)
-                        <div class="user-card">
-                            <div class="user-card-header d-flex">
-                                <div class="d-flex align-items-center gap-3 flex-wrap">
-                                    <span class="user-id-badge">{{ $user->id }}</span>
-                                    <div class="role-badge role-admin">
-                                        <i class="bi bi-shield-fill">{{ $user->roleRelation->role }}</i>
-                                    </div>
-                                    <span class="status-badge status-active">Active</span>
-                                </div>
-                                <div class='d-flex justify-content-end gap-2'>
-                                    @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                                        <button class="btn btn-sm btn-outline action-btn rounded-3"
-                                            style="border:1px solid rgb(23, 102, 39); color:rgb(23, 102, 39); background-color:transparent;"
-                                            type="button" data-bs-toggle="modal"
-                                            data-bs-target="#editUser" data-id="{{ $user->id }}"
-                                            data-username="{{ $user->username }}"
-                                            data-fName="{{ $user->first_name }}"
-                                            data-lName="{{ $user->last_name }}"
-                                            data-role="{{ $user->role }}"
-                                            data-email="{{ $user->email }}"
-                                            data-gender="{{ $user->gender }}"
-                                            >
-                                            <i class="bi bi-pencil-square"></i> Edit
-                                        </button>
-                                    @endif
-                                    @if (auth()->user()->hasRole('Super Admin'))
-                                        <button
-                                            class="btn btn-sm btn-outline-danger action-btn rounded-3 delete-user-btn"
-                                            type="button" data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal" data-id="{{ $user->id }}"
-                                            data-name="{{ $user->username }}">
-                                            <i class="bi bi-person-x"></i> Delete
-                                        </button>
-                                    @endif
-                                </div>
+                        <!-- Apply 'users-table-row' here too -->
+                        <div
+                            class="users-table-row border-bottom p-3 hover-bg-light transition-base position-relative d-flex flex-column d-md-grid">
+
+                            <!-- ID -->
+                            <div class="text-center text-muted small font-monospace mb-2 mb-md-0">
+                                #{{ $user->id }}
                             </div>
-                            <div class="user-card-body bg-tertiary">
-                                <h6 class="user-card-title">{{ $user->first_name }}</h6>
-                                <p class="user-card-username">{{ $user->username }}</p>
-                                </p>
-                                <div class="user-card-meta">
-                                    <div class="meta-item">
-                                        <i class="bi bi-person-circle"></i>
-                                        <span>{{ $user->email }}</span>
+
+                            <!-- User Profile -->
+                            <div class="px-md-2 mb-2 mb-md-0">
+                                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center border text-secondary fw-bold"
+                                        style="width: 40px; height: 40px; font-size: 1rem;">
+                                        {{ substr($user->username, 0, 1) }}
                                     </div>
-                                    <div class="meta-item">
-                                        <i class="bi bi-calendar3"></i>
-                                        <span>{{ $user->created_at }}</span>
-                                    </div>
-                                    <div class="meta-item">
-                                        <i class="bi bi-shield-check"></i>
-                                        <span>Full Access</span>
+                                    <div>
+                                        <div class="fw-bold text-dark">{{ $user->first_name }} {{ $user->last_name }}</div>
+                                        <div class="small text-muted">{{ $user->username }} &bull; {{ $user->email }}</div>
                                     </div>
                                 </div>
                             </div>
+
+                            <!-- Role Badge -->
+                            <div class="ps-md-2 mb-2 mb-md-0 text-center text-md-start">
+                                <span class="badge bg-light text-dark border fw-normal d-inline-flex align-items-center gap-2">
+                                    <i class="bi bi-shield-fill text-success"></i> {{ $user->roleRelation->role }}
+                                </span>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="ps-md-2 mb-2 mb-md-0 text-center text-md-start">
+                                @if($user->status === 'Active')
+                                    <span
+                                        class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-3">Active</span>
+                                @else
+                                    <span
+                                        class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary rounded-pill px-3">Inactive</span>
+                                @endif
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="text-end position-absolute-mobile">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-light border-0 text-muted" type="button" data-bs-toggle="dropdown">
+                                        <i class="bi bi-three-dots-vertical"></i>
+                                    </button>
+                                    <!-- Dropdown Menu (Keep Existing Code) -->
+                                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                        @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
+                                            <li>
+                                                <button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#editUser"
+                                                    data-id="{{ $user->id }}" data-username="{{ $user->username }}"
+                                                    data-fName="{{ $user->first_name }}" data-lName="{{ $user->last_name }}"
+                                                    data-role="{{ $user->role }}" data-email="{{ $user->email }}"
+                                                    data-gender="{{ $user->gender }}">
+                                                    <i class="bi bi-pencil-square me-2 text-muted"></i>Edit
+                                                </button>
+                                            </li>
+                                        @endif
+                                        @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li>
+                                                <button class="dropdown-item text-danger delete-user-btn" type="button" data-bs-toggle="modal"
+                                                    data-bs-target="#deleteModal" data-id="{{ $user->id }}" data-name="{{ $user->username }}">
+                                                    <i class="bi bi-person-x me-2"></i>Delete
+                                                </button>
+                                            </li>
+                                        @endif
+                                    </ul>
+                                </div>
+                            </div>
+
                         </div>
                     @endforeach
-
                 </div>
 
 
                 <!-- Pagination -->
-                <div class="mt-3">
+                <div class="p-3 border-top">
                     {{ $users->appends(['search' => $search])->links() }}
                 </div>
             </div>
         </div>
 
-    </div> <!-- End of Card Section -->
+    </div>
 
+    <!-- Modals (Kept exactly as you requested) -->
     @include('partials.modals.usersModal.addUser')
     @include('partials.modals.usersModal.editUser')
     @include('partials.modals.usersModal.deleteUser')

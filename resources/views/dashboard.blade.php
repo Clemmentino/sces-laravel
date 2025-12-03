@@ -10,7 +10,7 @@
 @section('content')
     <div class="card-section active" id="dashboard-app">
         <!-- Greeting Section -->
-        <div class="top-header pt-1 pb-2 mt-2">
+        <div class="top-header pb-2">
             <h4 class="fw-bold">Hello, {{ Auth::user()->first_name ?? 'User' }} 👋</h4>
             <p class="text-muted small mb-3 mb-md-4">What are you looking for today?</p>
         </div>

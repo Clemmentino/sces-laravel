@@ -1,4 +1,7 @@
-/* Reports Header */
+/* ========================================
+   EXISTING MODAL & CARD STYLES (KEPT)
+   ======================================== */
+
 .reports-header {
     padding: 1.5rem 0;
 }
@@ -16,229 +19,7 @@
     color: #1a1a1a;
 }
 
-.btn-add-report {
-    background-color: #2d5a3d;
-    border-color: #2d5a3d;
-    font-weight: 500;
-    padding: 0.625rem 1.5rem;
-    display: inline-flex;
-    align-items: center;
-    transition: all 0.2s ease;
-}
 
-.btn-add-report:hover {
-    background-color: #234a31;
-    border-color: #234a31;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(45, 90, 61, 0.3);
-}
-
-/* Reports List */
-.reports-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-/* Report Card */
-.report-card {
-    background: #fff;
-    border: 1px solid #e9ecef;
-    border-radius: 8px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-
-.report-card-header {
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid #e9ecef;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.report-id-badge {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: #2d5a3d;
-    padding: 0.375rem 0.75rem;
-    background: rgba(45, 90, 61, 0.1);
-    border-radius: 8px;
-    border: 1px solid rgba(45, 90, 61, 0.2);
-}
-
-.report-card-body {
-    padding: 1.25rem;
-}
-
-.report-card-title {
-    font-size: 1rem;
-    font-weight: 600;
-    color: #1a1a1a;
-    margin-bottom: 0.5rem;
-}
-
-.report-card-desc {
-    font-size: 0.875rem;
-    color: #6c757d;
-    margin-bottom: 1rem;
-    line-height: 1.5;
-}
-
-/* Report Card Meta */
-.report-card-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-}
-
-.meta-item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.875rem;
-    color: #495057;
-}
-
-.meta-item i {
-    font-size: 1.125rem;
-    color: #6c757d;
-}
-
-/* Appliance Badges */
-.appliance-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.375rem 0.75rem;
-    border-radius: 8px;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    background: rgba(45, 90, 61, 0.1);
-    color: #2d5a3d;
-    border: 1px solid rgba(45, 90, 61, 0.2);
-}
-
-.appliance-lights,
-.appliance-aircon,
-.appliance-fan,
-.appliance-tv {
-    background: rgba(45, 90, 61, 0.1);
-    color: #2d5a3d;
-    border-color: rgba(45, 90, 61, 0.2);
-}
-
-/* Location Info */
-.location-info,
-.date-info {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    font-size: 0.8125rem;
-    color: #495057;
-}
-
-.location-info i,
-.date-info i {
-    color: #6c757d;
-}
-
-/* Status Badges */
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.375rem 0.75rem;
-    border-radius: 8px;
-    font-size: 0.8125rem;
-    font-weight: 500;
-}
-
-.status-unresolved {
-    background: rgba(220, 53, 69, 0.1);
-    color: #dc3545;
-    border: 1px solid rgba(220, 53, 69, 0.2);
-}
-
-.status-unresolved::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: #dc3545;
-    display: inline-block;
-    flex-shrink: 0;
-}
-
-.status-resolved {
-    background: rgba(40, 167, 69, 0.1);
-    color: #28a745;
-    border: 1px solid rgba(40, 167, 69, 0.2);
-}
-
-.status-resolved::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: #28a745;
-    display: inline-block;
-    flex-shrink: 0;
-}
-
-/* Action Button */
-.action-btn {
-    color: #2d5a3d;
-    border-color: #2d5a3d;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.action-btn:hover {
-    background-color: #2d5a3d;
-    border-color: #2d5a3d;
-    color: #fff;
-    transform: translateY(-1px);
-}
-
-/* Pagination */
-.pagination .page-link {
-    color: #2d5a3d;
-    border-color: #dee2e6;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.875rem;
-}
-
-.pagination .page-link:hover {
-    background-color: #f8f9fa;
-    border-color: #dee2e6;
-    color: #234a31;
-}
-
-.pagination .page-item.active .page-link {
-    background-color: #2d5a3d !important;
-    border-color: #2d5a3d !important;
-    color: #fff !important;
-}
-
-.pagination .page-item.active .page-link:hover {
-    background-color: #234a31 !important;
-    border-color: #234a31 !important;
-    color: #fff !important;
-}
-
-.pagination .page-item.disabled .page-link {
-    color: #6c757d;
-    background-color: #fff;
-    border-color: #dee2e6;
-}
-
-/* Modal Styling */
 .modern-modal .modal-header {
     border-bottom: 1px solid #e9ecef;
     padding: 1.5rem;
@@ -264,7 +45,7 @@
     padding: 1rem 1.5rem;
 }
 
-/* Modern Form */
+
 .modern-form .form-label {
     font-size: 0.8125rem;
     font-weight: 600;
@@ -289,13 +70,7 @@
     box-shadow: 0 0 0 0.2rem rgba(45, 90, 61, 0.1);
 }
 
-.modern-form .form-control::placeholder,
-.modern-form textarea::placeholder {
-    color: #adb5bd;
-    font-size: 0.8125rem;
-}
 
-/* Info Display */
 .info-display {
     padding: 0.625rem 0.875rem;
     background: #f8f9fa;
@@ -306,7 +81,6 @@
     border: 1px solid #e9ecef;
 }
 
-/* Info Section */
 .info-section {
     padding: 1rem;
     background: #f8f9fa;
@@ -321,7 +95,6 @@
     margin-bottom: 1rem;
 }
 
-/* Description Box */
 .description-box {
     padding: 1rem;
     background: #f8f9fa;
@@ -332,104 +105,67 @@
     line-height: 1.6;
 }
 
-/* Button Styles */
-.btn-secondary {
-    transition: all 0.2s ease;
+/* ========================================
+   NEW LIST VIEW STYLES (ADDED)
+   ======================================== */
+
+
+.hover-bg-light:hover {
+    background-color: #f8fafc !important;
 }
 
-.btn-secondary:hover {
-    transform: translateY(-1px);
+.transition-base {
+    transition: background-color 0.2s ease;
 }
 
-/* Responsive */
-@media (max-width: 991px) {
-    .stat-card {
-        padding: 1.25rem;
-    }
 
-    .stat-icon {
-        width: 48px;
-        height: 48px;
-        font-size: 1.25rem;
-    }
-
-    .stat-number {
-        font-size: 1.75rem;
-    }
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.3px;
 }
 
-@media (max-width: 768px) {
-    .reports-header {
-        padding: 1rem 0;
-        padding-bottom: 24px;
-        margin-bottom: 16px ;
-        margin-top: 10px;
-    }
+
+@media (max-width: 767.98px) {
 
 
-    .stat-card {
-        padding: 1rem;
-    }
-
-    .stat-icon {
-        width: 44px;
-        height: 44px;
-        font-size: 1.125rem;
-    }
-
-    .stat-number {
-        font-size: 1.5rem;
-    }
-
-    .stat-label {
-        font-size: 0.8125rem;
-    }
-
-    .report-card-header {
-        padding: 1rem;
-    }
-
-    .report-card-body {
-        padding: 1rem;
-    }
-
-    .report-card-title {
-        font-size: 0.9375rem;
-    }
-
-    .report-card-desc {
-        font-size: 0.8125rem;
-    }
-
-    .report-card-meta {
-        gap: 1rem;
-    }
-
-    .meta-item {
-        font-size: 0.8125rem;
-    }
-}
-
-@media (max-width: 576px) {
-    .welcome-banner {
-        padding: 0.875rem 1rem;
-    }
-
-    .welcome-banner h5 {
-        font-size: 1rem;
-    }
-
-    .report-card-header {
+    form.d-flex {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch !important;
     }
 
-    .action-btn {
-        width: 100%;
+    form.d-flex .position-relative,
+    form.d-flex select {
+        width: 100% !important;
     }
 
-    .report-card-meta {
-        flex-direction: column;
-        gap: 0.75rem;
+
+    .reports-list .d-flex.align-items-center {
+        align-items: flex-start !important;
+        gap: 0.5rem;
+    }
+
+
+    .d-none.d-md-flex {
+        display: none !important;
+    }
+
+
+    .reports-list .text-center,
+    .reports-list .text-end {
+        text-align: left !important;
+        width: 100% !important;
+    }
+
+
+    .reports-list .text-end.ms-3 {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: auto !important;
+    }
+
+
+    .reports-list>div {
+        position: relative;
     }
 }
