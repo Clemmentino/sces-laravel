@@ -100,12 +100,9 @@
                     <span class="user-role">{{ Auth::user()->roleRelation->role ?? 'Guest' }}</span>
                 </div>
             </a>
-            <form action="{{ route('logout') }}" method="POST" class="logout-form">
-                @csrf
-                <button type="submit" class="logout-btn" title="Logout">
+                <button type="button" data-bs-toggle="modal" data-bs-target="#logoutModal" class="logout-btn" title="Logout">
                     <i class="bi bi-box-arrow-right"></i>
                 </button>
-            </form>
         </div>
     </div>
 </nav>
