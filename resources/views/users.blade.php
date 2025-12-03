@@ -109,7 +109,7 @@
                                     <span class="status-badge status-active">Active</span>
                                 </div>
                                 <div class='d-flex justify-content-end gap-2'>
-                                    @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
+                                    @if (auth()->user()->hasRole(['Admin']))
                                         <button class="btn btn-sm btn-outline action-btn rounded-3"
                                             style="border:1px solid rgb(23, 102, 39); color:rgb(23, 102, 39); background-color:transparent;"
                                             type="button" data-bs-toggle="modal"
@@ -124,7 +124,7 @@
                                             <i class="bi bi-pencil-square"></i> Edit
                                         </button>
                                     @endif
-                                    @if (auth()->user()->hasRole('Super Admin'))
+                                    @if (auth()->user()->hasRole('Admin'))
                                         <button
                                             class="btn btn-sm btn-outline-danger action-btn rounded-3 delete-user-btn"
                                             type="button" data-bs-toggle="modal"

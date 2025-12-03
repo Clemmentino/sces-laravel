@@ -66,7 +66,7 @@
                                     <span class="status-badge status-active">Active</span>
                                 </div>
                                 <div class="d-flex flex-wrap gap-2 justify-content-start align-items-center">
-                                    @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
+                                    @if (auth()->user()->hasRole(['Admin']))
                                         <button class="btn btn-sm btn-outline-success rounded-3 action-btn" type="button" data-bs-toggle="modal"
                                             data-bs-target="#editRoom" data-id="{{ $room->room_ID }}" data-roomNum="{{ $room->room_Num }}"
                                             data-roomFloor="{{ $room->floor }}" data-roomName="{{ $room->room_Name }}">
@@ -74,7 +74,7 @@
                                         </button>
                                     @endif
 
-                                    @if (auth()->user()->hasRole('Super Admin'))
+                                    @if (auth()->user()->hasRole('Admin'))
                                         <button class="btn btn-sm btn-outline-danger rounded-3 action-btn delete-room-btn" type="button"
                                             data-bs-toggle="modal" data-bs-target="#deleteRoomModal" data-id="{{ $room->room_ID }}"
                                             data-roomName="{{ $room->room_Name }}" data-roomNum="{{ $room->room_Num }}">

@@ -64,14 +64,14 @@
                                     <span class="status-badge status-active">Active</span>
                                 </div>
                                 <div class="d-flex flex-wrap gap-2 justify-content-start align-items-center">
-                                    @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
+                                    @if (auth()->user()->hasRole(['Admin']))
                                         <a class="btn btn-sm btn-outline-success rounded-3 action-btn"
                                             href="{{ route('rooms.show', [$building->building_ID, $building->building_Name]) }}">
                                             <i class="bi bi-door-open me-1"></i> Rooms
                                         </a>
                                     @endif
 
-                                    @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
+                                    @if (auth()->user()->hasRole(['Admin']))
                                         <button class="btn btn-sm btn-outline-success rounded-3 action-btn" type="button" data-bs-toggle="modal"
                                             data-bs-target="#editBuilding" data-id="{{ $building->building_ID }}"
                                             data-buildingName="{{ $building->building_Name }}" data-totalFloors="{{ $building->total_Floors }}"
@@ -80,7 +80,7 @@
                                         </button>
                                     @endif
 
-                                    @if (auth()->user()->hasRole('Super Admin'))
+                                    @if (auth()->user()->hasRole('Admin'))
                                         <button class="btn btn-sm btn-outline-danger rounded-3 action-btn delete-building-btn" type="button"
                                             data-bs-toggle="modal" data-bs-target="#deleteBuildingModal" data-id="{{ $building->building_ID }}"
                                             data-buildingName="{{ $building->building_Name }}" data-totalFloors="{{ $building->total_Floors }}"
