@@ -32,5 +32,6 @@
 @endsection
 
 @section('scripts')
+    @include('partials.modals.accountModal.logoutWarning')
     @vite(['resources/js/dashboard.js'])
 @endsection

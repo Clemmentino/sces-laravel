@@ -154,6 +154,7 @@
 @endsection
 
 @section('scripts')
+    @include('partials.modals.accountModal.logoutWarning')
     @include('partials.modals.buildingModals.registerRooms')
     @include('partials.modals.buildingModals.editrooms')
     @include('partials.modals.buildingModals.deleteRoom')

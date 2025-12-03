@@ -119,11 +119,11 @@
 
                 <div class="reports-list">
                     @php
-                        // Example Data (Replace with real data)
-                        $reports = [
-                            ['id' => '001', 'title' => 'Broken light fixture', 'desc' => 'Light not working', 'reporter' => 'Mark Jhon', 'location' => 'Academic Bldg, Room 101', 'date' => 'Nov 18, 2025', 'status' => 'unresolved'],
-                            ['id' => '002', 'title' => 'AC not cooling properly', 'desc' => 'Temperature issue', 'reporter' => 'Jacob Graham', 'location' => 'Science Bldg, Room 205', 'date' => 'Nov 15, 2025', 'status' => 'resolved'],
-                        ];
+// Example Data (Replace with real data)
+$reports = [
+    ['id' => '001', 'title' => 'Broken light fixture', 'desc' => 'Light not working', 'reporter' => 'Mark Jhon', 'location' => 'Academic Bldg, Room 101', 'date' => 'Nov 18, 2025', 'status' => 'unresolved'],
+    ['id' => '002', 'title' => 'AC not cooling properly', 'desc' => 'Temperature issue', 'reporter' => 'Jacob Graham', 'location' => 'Science Bldg, Room 205', 'date' => 'Nov 15, 2025', 'status' => 'resolved'],
+];
                     @endphp
 
                     @forelse($reports as $report)
@@ -222,6 +222,6 @@
 
 @section('scripts')
     @include('partials.modals.reportModal.addReport')
-    <!-- Ensure the ID of the modal inside this include matches '#viewReportModal' -->
+    @include('partials.modals.accountModal.logoutWarning')
     @include('partials.modals.viewReport')
 @endsection

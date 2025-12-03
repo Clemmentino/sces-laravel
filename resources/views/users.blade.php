@@ -219,12 +219,14 @@
 
     </div>
 
+
+@endsection
+
+@section('scripts')
     <!-- Modals (Kept exactly as you requested) -->
     @include('partials.modals.usersModal.addUser')
     @include('partials.modals.usersModal.editUser')
     @include('partials.modals.usersModal.deleteUser')
-@endsection
-
-@section('scripts')
+    @include('partials.modals.accountModal.logoutWarning')
     <script src="{{ asset('js/users.js') }}" defer></script>
 @endsection

@@ -130,10 +130,9 @@
 
     </div>
 
-    <!-- Include Modal -->
-    @include('partials.modals.scheduleModals.addSchedule')
 @endsection
 
 @section('scripts')
-    <!-- Add scripts if needed -->
+    @include('partials.modals.scheduleModals.addSchedule')
+    @include('partials.modals.accountModal.logoutWarning')
 @endsection

@@ -37,7 +37,7 @@ class UserSeeder extends Seeder
 
         // Staff user
         User::create([
-            'username' => 'staff2',
+            'username' => 'staff',
             'email' => 'staff2@sces.edu',
             'password' => Hash::make('staff123'),
             'role' => 3,

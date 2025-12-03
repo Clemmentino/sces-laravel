@@ -169,6 +169,7 @@
 @section('scripts')
     <!-- Include your Modals Here -->
     @include('partials.modals.ControlPanelModals.addAppliance')
+    @include('partials.modals.accountModal.logoutWarning')
     {{-- @include('partials.modals.applianceModals.editAppliance') --}}
     {{-- @include('partials.modals.applianceModals.deleteAppliance') --}}
 
