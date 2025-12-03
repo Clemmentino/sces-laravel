@@ -1,0 +1,161 @@
+/* ========================================
+   SCHEDULE SPECIFIC STYLES
+   ======================================== */
+
+
+.day-selector {
+    flex-wrap: wrap;
+    gap: 0.5rem !important;
+
+}
+
+.day-check {
+    margin: 0;
+    padding: 0;
+}
+
+.day-check .form-check-input {
+    display: none;
+
+}
+
+.day-check .form-check-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    min-width: 50px;
+}
+
+.day-check .form-check-label:hover {
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+
+.day-check .form-check-input:checked+.form-check-label {
+    background: #176627;
+
+    color: #ffffff;
+    border-color: #176627;
+}
+
+
+.schedule-display-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.schedule-display-card:hover {
+    border-color: #cbd5e1;
+}
+
+.sched-time {
+    font-family: 'Poppins', sans-serif;
+
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.sched-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #176627;
+    margin-bottom: 0.5rem;
+}
+
+.sched-meta {
+    font-size: 0.85rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE FIXES
+   ======================================== */
+
+@media (max-width: 767.98px) {
+
+
+    .card,
+    .modern-card,
+    .building-card,
+    .room-card {
+        width: 100% !important;
+        min-width: 0 !important;
+
+        margin-bottom: 1rem;
+    }
+
+
+    .control-panel-header .d-flex {
+        flex-direction: column;
+        align-items: flex-start !important;
+        width: 100%;
+    }
+
+
+    .control-panel-header button,
+    .control-panel-header a {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+
+    .card-body .d-flex {
+        flex-wrap: wrap;
+    }
+
+    .card-body form {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .card-body form .position-relative {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-body form button {
+        width: 100%;
+    }
+
+
+    .d-flex.align-items-center.gap-3 {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .fw-bold.mx-3 {
+        font-size: 0.9rem;
+        min-width: auto !important;
+
+        text-align: center;
+        flex: 1;
+    }
+
+
+    .d-flex.align-items-center.gap-2 {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    .form-select {
+        width: 100% !important;
+    }
+}

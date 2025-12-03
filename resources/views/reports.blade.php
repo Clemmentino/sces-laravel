@@ -7,154 +7,221 @@
 @endsection
 
 @section('content')
-            <?php $role = Auth::user()->role; ?>
-            <div class="card-section active" id="reports">
-                <!-- Reports Header -->
-                <div class="reports-header">
-                  @if($role === 'Staff')
-                    <div class="top-header pt-1 pb-2 mt-2">
-                      <h4 class="fw-bold">Hello, {{ Auth::user()->first_name ?? 'User' }} 👋</h4>
-                        <p class="text-muted small mb-3 mb-md-4">Track and manage maintenance reports efficiently</p>
-                    </div>
-                  @endif
-                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-                    <div>
-                      <h4 class="page-title mb-1">Maintenance Reports</h4>
-                      <p class="page-subtitle mb-0">Monitor and resolve reported issues across campus</p>
-                    </div>
-                    <button type="button" class="btn btn-success btn-add-report" data-bs-toggle="modal" data-bs-target="#addAppliance">
-                            <i class="bi bi-plus-circle me-2"></i>Assign Appliance
-                        </button>
-                  </div>
+    <div class="card-section active" id="reportsPanel">
+
+        <!-- Header -->
+        <div class="control-panel-header mb-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <div>
+                    <h4 class="page-title mb-1">Maintenance Reports</h4>
+                    <p class="page-subtitle mb-0">Monitor and resolve reported issues across campus</p>
                 </div>
-                <!-- Statistics Cards -->
-                <div class="row g-3 mb-4">
-                    <div class="col-md-4 col-sm-12">
-                      <div class="stat-card stat-primary">
-                        <div class="stat-icon">
-                          <i class="bi bi-file-earmark-text-fill"></i>
-                        </div>
-                        <div class="stat-details">
-                          <h3 class="stat-number">4</h3>
-                          <p class="stat-label">Total Reports</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                      <div class="stat-card stat-primary">
-                        <div class="stat-icon">
-                          <i class="bi bi-check-circle-fill"></i>
-                        </div>
-                        <div class="stat-details">
-                          <h3 class="stat-number">2</h3>
-                          <p class="stat-label">Resolved</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                      <div class="stat-card stat-danger">
-                        <div class="stat-icon">
-                          <i class="bi bi-exclamation-triangle-fill"></i>
-                        </div>
-                        <div class="stat-details">
-                          <h3 class="stat-number">2</h3>
-                          <p class="stat-label">Unresolved</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addReport">
+                    <i class="bi bi-plus-circle me-2"></i>New Report
+                </button>
+            </div>
+        </div>
 
+        <!-- Stats Overview (Responsive Fix) -->
+        <div class="row g-2 mb-2">
 
-                <!-- Reports List -->
-                <div class="card border-0 shadow-sm modern-card mt-4">
-                  <div class="card-body p-md-4 p-sm-0">
-                    <!-- Search and Filter -->
-                    <div class="reports-actions mb-4">
-                      <div class="row g-3 align-items-center">
-                        <div class="col-lg-8">
-                          <div class="search-box">
-                            <i class="bi bi-search search-icon"></i>
-                            <input type="text" id="searchReports" class="form-control search-input" placeholder="Search by ID, description, reporter, or appliance...">
-                          </div>
+            <!-- Total Reports -->
+            <div class="col-4">
+                <div class="card border-0 shadow-sm modern-card h-70">
+                    <div
+                        class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
+                        <div class="rounded p-1 p-lg-2 bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center mb-1 mb-lg-0"
+                            style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
+                            <i class="bi bi-file-earmark-text fs-6 fs-lg-4"></i>
                         </div>
-                        <div class="col-lg-4">
-                          <select class="form-select filter-select">
+                        <div>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">{{ $totalReports ?? 0 }}</h5>
+                            <small class="text-muted d-block text-nowrap"
+                                style="font-size: 0.6rem; font-size: 0.8rem;">Total Reports</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resolved -->
+            <div class="col-4">
+                <div class="card border-0 shadow-sm modern-card h-70">
+                    <div
+                        class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
+                        <div class="rounded p-1 p-lg-2 bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center mb-1 mb-lg-0"
+                            style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
+                            <i class="bi bi-check-circle fs-6 fs-lg-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">{{ $resolvedReports ?? 0 }}</h5>
+                            <small class="text-muted d-block text-nowrap"
+                                style="font-size: 0.6rem; font-size: 0.8rem;">Resolved</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unresolved -->
+            <div class="col-4">
+                <div class="card border-0 shadow-sm modern-card h-70">
+                    <div
+                        class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
+                        <div class="rounded p-1 p-lg-2 bg-danger bg-opacity-10 text-danger d-flex align-items-center justify-content-center mb-1 mb-lg-0"
+                            style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
+                            <i class="bi bi-exclamation-circle fs-6 fs-lg-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">{{ $unresolvedReports ?? 0 }}</h5>
+                            <small class="text-muted d-block text-nowrap"
+                                style="font-size: 0.6rem; font-size: 0.8rem;">Unresolved</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="card border-0 shadow-sm modern-card mb-4">
+            <div class="card-body p-3">
+                <form action="#" method="GET" class="d-flex flex-wrap gap-3 align-items-center">
+                    <!-- Search Input -->
+                    <div class="position-relative flex-grow-1" style="min-width: 200px;">
+                        <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                        <input type="text" id="searchReports" class="form-control ps-5"
+                            placeholder="Search by ID, subject, or reporter...">
+                    </div>
+
+                    <!-- Filter Dropdown -->
+                    <div class="d-flex align-items-center gap-2" style="min-width: 160px;">
+                        <select class="form-select form-select-custom filter-select">
                             <option value="all">All Status</option>
                             <option value="unresolved">Unresolved</option>
                             <option value="resolved">Resolved</option>
-                          </select>
-                        </div>
-                      </div>
+                        </select>
                     </div>
+                </form>
+            </div>
+        </div>
 
-                    <!-- Reports Cards -->
-                    <div class="reports-list">
-                      @php
-    $reports = [
-        ['id' => '001', 'title' => 'Broken light fixture', 'desc' => 'Light not working in classroom', 'reporter' => 'Mark Jhon', 'location' => 'Academic Bldg, Room 101', 'date' => 'Nov 18, 2025', 'appliance' => 'Lights', 'icon' => 'lightbulb', 'status' => 'unresolved'],
-        ['id' => '002', 'title' => 'AC not cooling properly', 'desc' => 'Temperature control malfunction', 'reporter' => 'Jacob Graham', 'location' => 'Science Bldg, Room 205', 'date' => 'Nov 15, 2025', 'appliance' => 'Aircon', 'icon' => 'snow', 'status' => 'resolved'],
-        ['id' => '003', 'title' => 'Ceiling fan malfunction', 'desc' => 'Fan not turning on', 'reporter' => 'John Loide Cruz', 'location' => 'NTED Bldg, Room 103', 'date' => 'Nov 10, 2025', 'appliance' => 'Fan', 'icon' => 'fan', 'status' => 'resolved'],
-        ['id' => '004', 'title' => 'Display not showing', 'desc' => 'TV screen remains black when turned on', 'reporter' => 'Sarah Williams', 'location' => 'IC Bldg, Room 302', 'date' => 'Nov 19, 2025', 'appliance' => 'TV', 'icon' => 'tv', 'status' => 'unresolved']
-    ];
-                      @endphp
+        <!-- Reports List -->
+        <div class="card border-0 shadow-sm modern-card bg-md-white">
+            <div class="card-body p-0">
 
-                      @foreach($reports as $report)
-                      <div class="report-card">
-                        <div class="report-card-header">
-                          <div class="d-flex align-items-center gap-3 flex-wrap">
-                            <span class="report-id-badge">#{{ $report['id'] }}</span>
-                            <div class="appliance-badge appliance-{{ strtolower($report['appliance']) }}">
-                              <i class="bi bi-{{ $report['icon'] }}"></i> {{ $report['appliance'] }}
-                            </div>
-                            <span class="status-badge status-{{ $report['status'] }}">{{ ucfirst($report['status']) }}</span>
-                          </div>
-                          <button class="btn btn-sm btn-outline-success action-btn rounded-3" type="button" data-bs-toggle="modal" data-bs-target="#viewReport">
-                            <i class="bi bi-eye"></i> View Details
-                          </button>
-                        </div>
-                        <div class="report-card-body">
-                          <h6 class="report-card-title">{{ $report['title'] }}</h6>
-                          <p class="report-card-desc">{{ $report['desc'] }}</p>
-                          <div class="report-card-meta">
-                            <div class="meta-item">
-                              <i class="bi bi-person-circle"></i>
-                              <span>{{ $report['reporter'] }}</span>
-                            </div>
-                            <div class="meta-item">
-                              <i class="bi bi-geo-alt-fill"></i>
-                              <span>{{ $report['location'] }}</span>
-                            </div>
-                            <div class="meta-item">
-                              <i class="bi bi-calendar3"></i>
-                              <span>{{ $report['date'] }}</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      @endforeach
-                    </div>
-
-                    <!-- Pagination -->
-                    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
-                      <div class="text-muted small">Showing 1 - 4 of 4 reports</div>
-                      <nav>
-                        <ul class="pagination pagination-sm mb-0">
-                          <li class="page-item disabled">
-                            <a class="page-link" href="#" tabindex="-1"><i class="bi bi-chevron-left"></i></a>
-                          </li>
-                          <li class="page-item active"><a class="page-link" href="#">1</a></li>
-                          <li class="page-item disabled">
-                            <a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a>
-                          </li>
-                        </ul>
-                      </nav>
-                    </div>
-                  </div>
+                <!-- Desktop Table Header -->
+                <div class="d-none d-md-flex bg-light border-bottom p-3 fw-bold text-muted small text-uppercase">
+                    <div style="width: 80px;">ID</div>
+                    <div class="flex-grow-1 px-3">Issue Details</div>
+                    <div style="width: 180px;">Location</div>
+                    <div class="text-end" style="width: 120px;">Status</div>
+                    <div style="width: 50px;"></div>
                 </div>
-            </div> <!-- End of Card Section -->
+
+                <div class="reports-list">
+                    @php
+// Example Data (Replace with real data)
+$reports = [
+    ['id' => '001', 'title' => 'Broken light fixture', 'desc' => 'Light not working', 'reporter' => 'Mark Jhon', 'location' => 'Academic Bldg, Room 101', 'date' => 'Nov 18, 2025', 'status' => 'unresolved'],
+    ['id' => '002', 'title' => 'AC not cooling properly', 'desc' => 'Temperature issue', 'reporter' => 'Jacob Graham', 'location' => 'Science Bldg, Room 205', 'date' => 'Nov 15, 2025', 'status' => 'resolved'],
+];
+                    @endphp
+
+                    @forelse($reports as $report)
+
+                        <!-- DESKTOP VIEW (Table Row) -->
+                        <div class="d-none d-md-flex align-items-center border-bottom p-3 hover-bg-light transition-base">
+                            <div style="width: 80px;" class="text-muted small font-monospace">#{{ $report['id'] }}</div>
+                            <div class="flex-grow-1 px-3">
+                                <div class="fw-bold text-dark">{{ $report['title'] }}</div>
+                                <div class="small text-muted"><i class="bi bi-person me-1"></i> {{ $report['reporter'] }} &bull;
+                                    {{ $report['date'] }}</div>
+                            </div>
+                            <div style="width: 180px;" class="small text-muted"><i class="bi bi-geo-alt me-1"></i>
+                                {{ $report['location'] }}</div>
+                            <div class="text-end" style="width: 120px;">
+                                <span
+                                    class="badge bg-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} bg-opacity-10 text-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} border border-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} px-3 py-2 rounded-pill">
+                                    {{ ucfirst($report['status']) }}
+                                </span>
+                            </div>
+                            <div class="text-end ms-3" style="width: 50px;">
+                                <button class="btn btn-sm btn-light border-0 text-muted view-report-btn" type="button"
+                                    data-bs-toggle="modal" data-bs-target="#viewReportModal" data-id="{{ $report['id'] }}"
+                                    data-title="{{ $report['title'] }}" data-desc="{{ $report['desc'] }}"
+                                    data-reporter="{{ $report['reporter'] }}" data-location="{{ $report['location'] }}"
+                                    data-date="{{ $report['date'] }}" data-status="{{ $report['status'] }}">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- MOBILE VIEW (Card Style) -->
+                        <div class="d-md-none card border-0 shadow-sm mb-3 rounded-3">
+                            <div class="card-body p-3">
+                                <!-- Top Row: ID & Action -->
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="text-muted small font-monospace">#{{ $report['id'] }}</span>
+
+                                    <!-- Wired Up Button -->
+                                    <button
+                                        class="btn btn-sm btn-light bg-light border-0 rounded-2 text-secondary view-report-btn"
+                                        type="button" data-bs-toggle="modal" data-bs-target="#viewReportModal"
+                                        data-id="{{ $report['id'] }}" data-title="{{ $report['title'] }}"
+                                        data-desc="{{ $report['desc'] }}" data-reporter="{{ $report['reporter'] }}"
+                                        data-location="{{ $report['location'] }}" data-date="{{ $report['date'] }}"
+                                        data-status="{{ $report['status'] }}" style="width: 32px; height: 32px;">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Title -->
+                                <h6 class="fw-bold text-dark mb-2">{{ $report['title'] }}</h6>
+
+                                <!-- Meta Info -->
+                                <div class="d-flex flex-wrap gap-3 mb-3 text-muted small">
+                                    <div class="d-flex align-items-center gap-1">
+                                        <i class="bi bi-person"></i> {{ $report['reporter'] }}
+                                    </div>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <i class="bi bi-calendar3"></i> {{ $report['date'] }}
+                                    </div>
+                                </div>
+
+                                <!-- Location -->
+                                <div class="mb-3 text-muted small d-flex align-items-start gap-2">
+                                    <i class="bi bi-geo-alt mt-1"></i>
+                                    <span>{{ $report['location'] }}</span>
+                                </div>
+
+                                <!-- Status Badge -->
+                                <div>
+                                    <span
+                                        class="badge bg-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} bg-opacity-10 text-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} border border-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} px-3 py-2 rounded-pill fw-normal">
+                                        {{ ucfirst($report['status']) }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                    @empty
+                        <div class="text-center py-5">
+                            <h6 class="text-muted">No reports found.</h6>
+                        </div>
+                    @endforelse
+                </div>
+
+                <!-- Pagination -->
+                <div class="p-3 border-top d-none d-md-block"> <!-- Hide pagination container on mobile if empty -->
+                    <!-- {{-- $reports->links() --}} -->
+                </div>
+            </div>
+        </div>
+
+    </div>
 @endsection
 
 @section('scripts')
     @include('partials.modals.reportModal.addReport')
+    @include('partials.modals.accountModal.logoutWarning')
     @include('partials.modals.viewReport')
 @endsection

@@ -3,141 +3,136 @@
 @section('title', 'Schedule - Smart Campus Energy System')
 
 @section('styles')
-    <link rel="stylesheet" href="{{ asset('css/control.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/schedule.css') }}">
 @endsection
 
 @section('content')
-    <div class="card-section active" id="controlPanel">
-        <!-- Control Panel Header -->
-        <div class="control-panel-header">
+    <div class="card-section active" id="schedulePanel">
+
+        <!-- Header (Locked Design) -->
+        <div class="control-panel-header mb-4">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
                 <div>
                     <h4 class="page-title mb-1">Schedule Panel</h4>
-                    <p class="page-subtitle mb-0">Monitor and manage all schedules across buildings</p>
+                    <p class="page-subtitle mb-0">Monitor and manage class schedules across buildings</p>
                 </div>
+
                 @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                <button type="button" class="btn btn-success btn-add-appliance" data-bs-toggle="button"
-                    data-bs-target="#addSchedule">
-                    <i class="bi bi-plus-circle me-2"></i>Add Schedule
-                </button>
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addScheduleModal">
+                        <i class="bi bi-plus-circle me-2"></i>Add Schedule
+                    </button>
                 @endif
             </div>
         </div>
 
-        <div id="addSchedule">
-            <!-- Class Schedule Card -->
-            @if (auth()->user()->hasRole(['Admin']))
-            <div class="card border-0 shadow-sm modern-card mt-4">
-                <div class="card-body p-4">
-                    <div class="section-header mb-4">
-                        <div class="d-flex align-items-center gap-2">
-                            <div class="section-icon bg-primary-subtle">
-                                <i class="bi bi-calendar-check text-primary"></i>
-                            </div>
-                            <div>
-                                <h6 class="section-title mb-0">Class Schedule</h6>
-                                <p class="section-subtitle mb-0">Add and manage class schedules</p>
-                            </div>
+        <!-- Controls / Filter Bar (Responsive Flex) -->
+        <div class="card border-0 shadow-sm modern-card mb-4">
+            <div class="card-body p-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+                    <!-- Date Navigation -->
+                    <div
+                        class="d-flex align-items-center gap-2 flex-grow-1 justify-content-center justify-content-md-start">
+                        <button class="btn btn-light border btn-sm"><i class="bi bi-chevron-left"></i></button>
+                        <div class="fw-bold mx-2 text-dark text-center" style="min-width: 140px; font-size: 0.95rem;">
+                            {{ now()->format('D, M d, Y') }}
                         </div>
+                        <button class="btn btn-light border btn-sm"><i class="bi bi-chevron-right"></i></button>
+                        <button class="btn btn-light border btn-sm ms-1 d-none d-sm-inline-block">Today</button>
                     </div>
 
-                    <form class="modern-form" action="">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="courseCode" class="form-label">Course Code</label>
-                                <input type="text" class="form-control" id="courseCode"
-                                    placeholder="e.g., CS101">
-                            </div>
-                            <div class="col-md-6">
-                                <label for="instructorName" class="form-label">Instructor Name</label>
-                                <input type="text" class="form-control" id="instructorName"
-                                    placeholder="e.g., Dr. Smith">
-                            </div>
-                            <div class="col-md-6">
-                                <label for="buildingName" class="form-label">Building</label>
-                                <input type="text" class="form-control" id="buildingName"
-                                    placeholder="e.g., Academic Building">
-                            </div>
-                            <div class="col-md-6">
-                                <label for="classroom" class="form-label">Classroom</label>
-                                <input type="text" class="form-control" id="classroom"
-                                    placeholder="e.g., Room 101">
-                            </div>
+                    <!-- Filter (Compact) -->
+                    <div class="d-flex align-items-center gap-2 flex-grow-1 justify-content-center justify-content-md-end">
+                        <label class="text-muted small fw-semibold mb-0 text-nowrap">Building:</label>
+                        <select class="form-select form-select-custom form-select-sm"
+                            style="width: 160px; min-width: 140px;">
+                            <option value="all">All Buildings</option>
+                            <option value="1">Academic Bldg</option>
+                            <option value="2">Science Comp</option>
+                        </select>
+                    </div>
 
-                            <div class="col-12">
-                                <label class="form-label mb-2 ">Schedule Days</label>
-                                <div class="day-selector d-flex gap-3">
-                                    <div class="form-check day-check">
-                                        <input class="form-check-input" type="checkbox" value="Sunday"
-                                            id="daySun">
-                                        <label class="form-check-label" for="daySun">Sun</label>
-                                    </div>
-                                    <div class="form-check day-check">
-                                        <input class="form-check-input" type="checkbox" value="Monday"
-                                            id="dayMon">
-                                        <label class="form-check-label" for="dayMon">Mon</label>
-                                    </div>
-                                    <div class="form-check day-check">
-                                        <input class="form-check-input" type="checkbox" value="Tuesday"
-                                            id="dayTue">
-                                        <label class="form-check-label" for="dayTue">Tue</label>
-                                    </div>
-                                    <div class="form-check day-check">
-                                        <input class="form-check-input" type="checkbox" value="Wednesday"
-                                            id="dayWed">
-                                        <label class="form-check-label" for="dayWed">Wed</label>
-                                    </div>
-                                    <div class="form-check day-check">
-                                        <input class="form-check-input" type="checkbox" value="Thursday"
-                                            id="dayThu">
-                                        <label class="form-check-label" for="dayThu">Thu</label>
-                                    </div>
-                                    <div class="form-check day-check">
-                                        <input class="form-check-input" type="checkbox" value="Friday"
-                                            id="dayFri">
-                                        <label class="form-check-label" for="dayFri">Fri</label>
-                                    </div>
-                                    <div class="form-check day-check">
-                                        <input class="form-check-input" type="checkbox" value="Saturday"
-                                            id="daySat">
-                                        <label class="form-check-label" for="daySat">Sat</label>
-                                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule List (Flat Design) -->
+        <div class="card border-0 shadow-sm modern-card">
+            <div class="card-body p-0">
+
+                <!-- Table Header (Hidden on Mobile) -->
+                <div class="d-none d-md-flex bg-light border-bottom p-3 fw-bold text-muted small text-uppercase">
+                    <div style="width: 140px;">Time</div>
+                    <div class="flex-grow-1 px-3">Class Information</div>
+                    <div style="width: 120px;" class="text-end">Status</div>
+                    <div style="width: 50px;"></div>
+                </div>
+
+                <!-- Schedule Items Loop -->
+                <div class="schedule-list">
+                    @forelse ($schedules ?? [] as $schedule)
+                        <div
+                            class="d-flex flex-column flex-md-row align-items-center border-bottom p-3 hover-bg-light transition-base position-relative">
+
+                            <!-- Time Column -->
+                            <div style="width: 140px;" class="text-center text-md-start mb-2 mb-md-0 w-100">
+                                <div class="fw-bold text-dark fs-6">
+                                    {{ \Carbon\Carbon::parse($schedule->start_time)->format('H:i') }} -
+                                    {{ \Carbon\Carbon::parse($schedule->end_time)->format('H:i') }}</div>
+                                <div class="small text-muted">
+                                    {{ \Carbon\Carbon::parse($schedule->start_time)->diffInHours(\Carbon\Carbon::parse($schedule->end_time)) }}h
+                                    Duration
                                 </div>
                             </div>
 
-                            <div class="col-md-6">
-                                <label for="startTime" class="form-label">Start Time</label>
-                                <input type="time" class="form-control" id="startTime">
+                            <!-- Info Column -->
+                            <div class="flex-grow-1 px-md-3 text-center text-md-start mb-2 mb-md-0 w-100">
+                                <div class="fw-bold text-success mb-1">{{ $schedule->course_code ?? 'CS101' }} -
+                                    {{ $schedule->course_name ?? 'Unknown Course' }}</div>
+                                <div
+                                    class="small text-muted d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                                    <span><i class="bi bi-person me-1"></i> {{ $schedule->instructor ?? 'TBA' }}</span>
+                                    <span><i class="bi bi-geo-alt me-1"></i> {{ $schedule->building ?? 'Building' }} &bull;
+                                        {{ $schedule->room ?? 'Room' }}</span>
+                                </div>
                             </div>
-                            <div class="col-md-6">
-                                <label for="endTime" class="form-label">End Time</label>
-                                <input type="time" class="form-control" id="endTime">
+
+                            <!-- Status Column -->
+                            <div class="text-end w-100" style="width: 120px;">
+                                <span
+                                    class="badge bg-success bg-opacity-10 text-success border border-success px-3 py-2 rounded-pill fw-semibold">
+                                    ONGOING
+                                </span>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="text-end ms-3 position-absolute-mobile" style="width: 50px;">
+                                <button class="btn btn-sm btn-link text-muted"><i
+                                        class="bi bi-three-dots-vertical"></i></button>
                             </div>
                         </div>
-
-                        <div class="mt-4">
-                            <button type="button" class="btn btn-success">
-                                <i class="bi bi-check-circle me-1"></i>Save Schedule
-                            </button>
+                    @empty
+                        <!-- Empty State -->
+                        <div class="col-12 text-center w-100">
+                            <div class="py-5">
+                                <div class="mx-auto mb-3"
+                                    style="width: 64px; height: 64px; background: #f8fafc; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-calendar-x text-muted opacity-50 fs-3"></i>
+                                </div>
+                                <h6 class="text-muted mb-0">No schedules found for this date.</h6>
+                            </div>
                         </div>
-                    </form>
+                    @endforelse
                 </div>
-            </div>
-            @endif
-        </div>
 
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
-            @foreach ( $schedules as $schedule)
-            @endforeach
-            <div class="col">
-                <div class="schedule-card">
-
-                </div>
             </div>
         </div>
-    </div> <!-- End of Card Section -->
+
+    </div>
+
 @endsection
 
 @section('scripts')
-
+    @include('partials.modals.scheduleModals.addSchedule')
+    @include('partials.modals.accountModal.logoutWarning')
 @endsection

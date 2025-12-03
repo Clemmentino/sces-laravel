@@ -16,12 +16,6 @@
                     <p class="page-subtitle mb-0 text-muted" style="font-size: 14px;">Manage your account details and
                         preferences</p>
                 </div>
-                <!-- Logout Button -->
-                <div>
-                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#logoutModal">
-                        <i class="bi bi-box-arrow-right me-2"></i>Log Out
-                    </button>
-                </div>
             </div>
         </div>
 
@@ -159,7 +153,7 @@
 @endsection
 
 @section('scripts')
+    @include('partials.modals.accountModal.logoutWarning')
     @include('partials.modals.accountModal.editInfoAccount')
     @include('partials.modals.accountModal.editProfileAccount')
-    @include('partials.modals.accountModal.logoutWarning')
 @endsection

@@ -1,259 +1,41 @@
 /* ========================================
-   CONTROL PANEL - PROFESSIONAL FLAT THEME
+   CONTROL PANEL STYLES (LOCKED DESIGN)
    ======================================== */
-
-/* --- Header & Layout --- */
-.control-panel-header {
-    padding: 1.5rem 0;
-    margin-bottom: 1rem;
-}
-
-/* --- Buttons --- */
-.btn-add-appliance {
-    background-color: #176627;
-    border: 1px solid #176627;
-    color: #ffffff;
-    border-radius: 6px;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.775rem;
-}
-
-.btn-add-appliance:hover {
-    background-color: #145c22;
-    border-color: #145c22;
-    color: #ffffff;
-}
-
-/* --- Cards (Flat, No Hover Movement) --- */
-.modern-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    box-shadow: none;
-}
 
 .appliance-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    height: 100%;
-    position: relative;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Ensure NO hover effects on cards */
 .appliance-card:hover {
-    border-color: #e2e8f0;
-    transform: none;
-    box-shadow: none;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+    border-color: #cbd5e1 !important;
 }
 
-/* --- Card Header --- */
-.appliance-header {
-    padding: 1rem;
-    border-bottom: 1px solid #f1f5f9;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    background: #ffffff;
-    border-radius: 8px 8px 0 0;
-}
 
-.appliance-icon {
-    width: 40px;
-    height: 40px;
-    background: #f1f5f9;
-    /* Neutral gray background */
-    color: #176627;
-    /* Forest green icon */
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    border: 1px solid #e2e8f0;
-}
-
-.appliance-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #1e293b;
-    margin: 0;
-}
-
-/* --- Card Body --- */
-.appliance-body {
-    padding: 1rem;
-}
-
-/* --- Status Badges (Professional, No Pastels) --- */
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border: 1px solid transparent;
-}
-
-/* Dot indicator */
-.status-badge::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    display: block;
-}
-
-/* Active: Dark Green Text, Light Border */
-.status-active {
-    background: #ffffff;
-    color: #176627;
-    border-color: #176627;
-}
-
-.status-active::before {
+.form-check-input:checked {
     background-color: #176627;
-}
-
-/* Inactive: Slate Gray */
-.status-inactive {
-    background: #ffffff;
-    color: #64748b;
-    border-color: #cbd5e1;
-}
-
-.status-inactive::before {
-    background-color: #94a3b8;
-}
-
-/* Maintenance: Dark Amber */
-.status-maintenance {
-    background: #ffffff;
-    color: #b45309;
-    border-color: #b45309;
-}
-
-.status-maintenance::before {
-    background-color: #b45309;
-}
-
-/* --- Info Rows --- */
-.appliance-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid #f1f5f9;
-}
-
-.info-row {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.85rem;
-    color: #475569;
-}
-
-.info-icon {
-    color: #94a3b8;
-    font-size: 1rem;
-    width: 16px;
-    text-align: center;
-}
-
-/* --- Switches (Modern Toggle) --- */
-.appliance-switch .form-check-input {
-    width: 36px;
-    height: 20px;
-    margin-top: 0;
-    background-color: #cbd5e1;
-    border: none;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
-    cursor: pointer;
-}
-
-.appliance-switch .form-check-input:checked {
-    background-color: #176627;
-    /* Forest Green */
     border-color: #176627;
 }
 
-.appliance-switch .form-check-input:focus {
-    box-shadow: none;
-    /* No focus ring */
+.form-check-input:focus {
+    border-color: #2d5a3d;
+    box-shadow: 0 0 0 0.25rem rgba(45, 90, 61, 0.25);
 }
 
-/* --- Search & Forms --- */
-.search-input {
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding-left: 2.5rem;
-    height: 40px;
-    font-size: 0.9rem;
-    color: #1e293b;
-}
 
-.search-input:focus {
-    border-color: #176627;
-    box-shadow: none;
-}
+@media (max-width: 767.98px) {
+    form.d-flex {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
 
-.search-icon {
-    color: #64748b;
-    left: 0.875rem;
-}
-
-/* --- Section Headers --- */
-.section-header {
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.section-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 0.25rem;
-}
-
-.section-subtitle {
-    color: #64748b;
-    font-size: 0.875rem;
-}
-
-/* --- Control Action Buttons --- */
-.control-actions .btn {
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 0.85rem;
-    padding: 0.5rem 1rem;
-    box-shadow: none;
-}
-
-.btn-outline-success {
-    color: #176627;
-    border-color: #176627;
-}
-
-.btn-outline-success:hover {
-    background-color: #176627;
-    color: #fff;
-}
-
-.btn-outline-danger {
-    color: #ef4444;
-    border-color: #ef4444;
-}
-
-.btn-outline-danger:hover {
-    background-color: #ef4444;
-    color: #fff;
+    form.d-flex .position-relative,
+    form.d-flex select,
+    form.d-flex button {
+        width: 100% !important;
+    }
 }
