@@ -126,7 +126,6 @@
                 </div>
 
             </div>
-            @endif
         </div>
 
     </div>
@@ -138,4 +137,3 @@
 @section('scripts')
     <!-- Add scripts if needed -->
 @endsection
-    
