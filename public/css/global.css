@@ -1,4 +1,4 @@
-/* ===== ROOT VARIABLES ===== */
+
 :root {
     --bs-primary: #176627 !important;
     --bs-primary-rgb: 23, 102, 39 !important;
@@ -23,7 +23,7 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
-/* ===== MAIN CONTENT ===== */
+
 .main-content {
     flex: 1;
     padding: 25px 30px;
@@ -35,7 +35,7 @@ body {
     }
 }
 
-/* ===== CARD STYLING ===== */
+
 .card-section {
     display: none;
     animation: fadeIn 0.3s ease;
@@ -60,12 +60,12 @@ body {
     }
 }
 
-/* ===== BUTTONS ===== */
+
 .btn-success {
     background-color: var(--bs-primary) !important;
     border-color: var(--bs-primary) !important;
     color: var(--white);
-    padding: 8px 20px;
+    padding: 11px 20px;
     border-radius: 10px;
     border: none;
     cursor: pointer;
@@ -102,7 +102,7 @@ body {
     color: #fff;
 }
 
-/* ===== ANIMATIONS ===== */
+
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -115,7 +115,7 @@ body {
     }
 }
 
-/* ===== FILTER BAR ===== */
+
 .filter-bar {
     transition: box-shadow 0.3s ease;
 }
@@ -150,7 +150,7 @@ body {
     box-shadow: 0 0 0 0.2rem rgba(23, 102, 39, 0.1);
 }
 
-/* ===== PAGE HEADER ===== */
+
 .page-title {
     font-size: 1.5rem;
     font-weight: 600;
@@ -164,7 +164,7 @@ body {
     color: #6c757d;
 }
 
-/* ===== STATISTICS CARDS ===== */
+
 .stat-card {
     background: #fff;
     border-radius: 8px;
@@ -237,7 +237,7 @@ body {
     margin-top: 0.5rem;
 }
 
-/* ===== MODALS ===== */
+
 .modern-modal .modal-header {
     border-bottom: 1px solid #e9ecef;
     padding: 1.5rem;
@@ -263,7 +263,7 @@ body {
     padding: 1rem 1.5rem;
 }
 
-/* ===== FORMS ===== */
+
 .modern-form .form-label {
     font-size: 0.8125rem;
     font-weight: 600;
@@ -337,7 +337,7 @@ body {
     opacity: 0.6;
 }
 
-/* ===== INFO DISPLAYS ===== */
+
 .info-display {
     padding: 0.625rem 0.875rem;
     background: #f8f9fa;
@@ -362,7 +362,7 @@ body {
     margin-bottom: 1rem;
 }
 
-/* ===== SEARCH BOX ===== */
+
 .search-box {
     position: relative;
 }
@@ -394,7 +394,7 @@ body {
     box-shadow: 0 0 0 0.2rem rgba(45, 90, 61, 0.1);
 }
 
-/* ===== PAGINATION ===== */
+
 .pagination .page-link {
     color: #2d5a3d;
     border-color: #dee2e6;
@@ -425,14 +425,14 @@ body {
     border-color: #dee2e6;
 }
 
-/* ===== GENERIC UTILITIES ===== */
+
 .section-title {
     font-size: 0.9375rem;
     font-weight: 600;
     color: #1a1a1a;
 }
 
-/* ===== FOOTER STYLES ===== */
+
 .footer-card-top-radius {
     width: 99%;
     margin: 0 auto;
@@ -556,3 +556,4 @@ body {
 .footer-section a * {
     font-family: 'Poppins', sans-serif;
 }
+

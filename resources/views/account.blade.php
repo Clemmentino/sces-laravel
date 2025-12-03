@@ -15,15 +15,6 @@
                     <h4 class="page-title mb-1 fw-bold">Account Settings</h4>
                     <p class="page-subtitle mb-0 text-muted" style="font-size: 14px;">Manage your account details and preferences</p>
                 </div>
-                <!-- Logout Button -->
-                <div>
-                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                        @csrf
-                        <button type="submit" class="btn btn-outline-danger">
-                            <i class="bi bi-box-arrow-right me-2"></i>Log Out
-                        </button>
-                    </form>
-                </div>
             </div>
         </div>
 

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('roles', function (Blueprint $table) {
             $table->id('roleID');
-            $table->enum('role', ['Admin', 'Staff'])->default('Staff');
+            $table->enum('role', ['Super Admin', 'Admin', 'Staff', 'Technician'])->default('Staff');
 
             $table->timestamps();
         });

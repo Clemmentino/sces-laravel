@@ -22,7 +22,7 @@ canvas {
     background: #ffffff;
 }
 
-/* Centered total text inside the donut */
+
 .chart-total {
     position: absolute;
     top: 44%;
@@ -77,12 +77,12 @@ canvas {
     }
 }
 
-/* Device Status Container  */
+
 .device-status {
     margin-top: 1rem;
 }
 
-/* Device Status Title */
+
 .device-status h6 {
     font-size: 0.8125rem;
     font-weight: 700;
@@ -90,7 +90,7 @@ canvas {
     margin-bottom: 0.6rem;
 }
 
-/* Each device item (like .analysis-item) */
+
 .device-item {
     display: flex;
     justify-content: space-between;
@@ -126,5 +126,5 @@ canvas {
 
 .status-dot.offline {
     background-color: #dc3545;
-    /* offline red */
+
 }
