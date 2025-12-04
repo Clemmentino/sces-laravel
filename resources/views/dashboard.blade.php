@@ -27,8 +27,12 @@
             <div class="col-12 col-lg-6">
                 <line-chart-component></line-chart-component>
             </div>
-        </div> <!-- End of Row -->
-    </div> <!-- End of Dashboard App -->
+        </div>
+        <!-- End of Row -->
+        <!--
+        <div class="card-body">
+            <calendar-widget></calendar-widget>
+        </div>  End of Dashboard App -->
 @endsection
 
 @section('scripts')
