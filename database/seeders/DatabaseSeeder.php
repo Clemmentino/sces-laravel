@@ -13,8 +13,8 @@ class DatabaseSeeder extends Seeder
             ClassroomSeeder::class,       // NEW - Run second
             RoleSeeder::class,
             UserSeeder::class,
-            RandomUser::class,
-            ApplianceSeeder::class,
+            // RandomUser::class,
+            // ApplianceSeeder::class,
             EnergyConsumptionSeeder::class,
         ]);
     }

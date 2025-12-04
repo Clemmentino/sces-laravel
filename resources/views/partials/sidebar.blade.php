@@ -93,10 +93,10 @@
         <div class="user-profile">
             <a href="{{ route('account') }}" class="profile-link {{ request()->routeIs('account') ? 'active' : '' }}">
                 <div class="avatar">
-                    <span>{{ substr(Auth::user()->firstname ?? 'U', 0, 1) }}</span>
+                    <span>{{ substr(Auth::user()->first_name ?? 'U', 0, 1) }}</span>
                 </div>
                 <div class="user-info">
-                    <span class="user-name">{{ Auth::user()->firstname ?? 'User' }}</span>
+                    <span class="user-name">{{ Auth::user()->first_name ?? 'User' }}</span>
                     <span class="user-role">{{ Auth::user()->roleRelation->role ?? 'Guest' }}</span>
                 </div>
             </a>

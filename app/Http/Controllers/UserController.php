@@ -137,7 +137,7 @@ class UserController extends Controller
     public function destroy($user)
     {
         // 0. Authorize the action
-        if (Auth::user()->roleRelation->role !== 'Super Admin') {
+        if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to delete users.');
         }
 

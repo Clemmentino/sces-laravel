@@ -65,9 +65,11 @@ Route::middleware('auth')->group(function () {
         });
         Route::controller(ApplianceController::class)->group(function () {
             Route::get('/control', 'index')->name('control.index');
+            Route::get('/control/{buildingID}/{buildingName}','show')->name('control.show');
             Route::post('/control/store', 'store')->name('control.store');
-            Route::patch('/control/{roomID}', 'update')->name('control.update');
-            Route::delete('/control/{roomID}', 'destroy')->name('control.destroy');
+            Route::patch('/control/{appliance}', 'update')->name('control.update');
+            Route::delete('/control/{appliance}', 'destroy')->name('control.destroy');
+            Route::post('/control/toggle/{appliance}', 'toggle')->name('control.toggle');
         });
 
         Route::controller(ScheduleController::class)->group(function () {

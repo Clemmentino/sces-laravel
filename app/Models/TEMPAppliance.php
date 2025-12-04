@@ -4,8 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Appliance;
 
-class Appliance extends Model
+class TempAppliance extends Model
 {
     use HasFactory;
     protected $table ='appliances';

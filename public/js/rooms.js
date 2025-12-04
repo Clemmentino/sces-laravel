@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var roomID = button.getAttribute('data-id');
             var roomName = button.getAttribute('data-roomName');
             var roomNum = button.getAttribute('data-roomNum');
-            var roomFloor = button.getAttribute('data-roomFloor');
+            var roomFloor = button.getAttribute('data-floor');
 
             var modal = this;
             modal.querySelector('#roomID').value = roomID;

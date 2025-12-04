@@ -56,10 +56,14 @@
                             <div class="d-flex justify-content-between align-items-start mb-2">
                                 <!-- Building Name & ID -->
                                 <div>
-                                    <h6 class="fw-bold text-dark mb-1 text-truncate" style="max-width: 200px;"
-                                        title="{{ $building->building_Name }}">
-                                        {{ $building->building_Name }}
-                                    </h6>
+                                    <div class="d-flex">
+                                        <i class="bi bi-buildings-fill pe-2"></i>
+                                        <h6 class="fw-bold text-dark mb-1 text-truncate" style="max-width: 200px;"
+                                            title="{{ $building->building_Name }}">
+                                            {{ $building->building_Name }}
+                                        </h6>
+                                    </div>
+
                                     <span
                                         class="badge bg-light text-secondary border fw-normal font-monospace">#{{ $building->building_ID }}</span>
                                 </div>
@@ -71,7 +75,7 @@
                                         <i class="bi bi-three-dots-vertical"></i>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
-                                        @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
+                                        @if (auth()->user()->hasRole(['Admin','Staff']))
                                             <li>
                                                 <a class="dropdown-item"
                                                     href="{{ route('rooms.show', [$building->building_ID, $building->building_Name]) }}">
@@ -88,7 +92,7 @@
                                                 </button>
                                             </li>
                                         @endif
-                                        @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
+                                        @if (auth()->user()->hasRole([ 'Admin']))
                                             <li>
                                                 <hr class="dropdown-divider">
                                             </li>

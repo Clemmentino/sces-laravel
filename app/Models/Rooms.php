@@ -17,4 +17,13 @@ class Rooms extends Model
         'room_Num',
         'floor',
     ];
+    public function building()
+    {
+        return $this->belongsTo(Building::class, 'building_ID', 'building_ID');
+    }
+
+    public function appliances()
+    {
+        return $this->hasMany(Appliance::class, 'room_ID', 'room_ID');
+    }
 }
