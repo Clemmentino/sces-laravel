@@ -35,7 +35,7 @@
                             <i class="bi bi-file-earmark-text fs-6 fs-lg-4"></i>
                         </div>
                         <div>
-                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">{{ $totalReports ?? 0 }}</h5>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">{{ $reportCount ?? 0 }}</h5>
                             <small class="text-muted d-block text-nowrap"
                                 style="font-size: 0.6rem; font-size: 0.8rem;">Total Reports</small>
                         </div>
@@ -109,105 +109,23 @@
             <div class="card-body p-0">
 
                 <!-- Desktop Table Header -->
-                <div class="d-none d-md-flex bg-light border-bottom p-3 fw-bold text-muted small text-uppercase">
-                    <div style="width: 80px;">ID</div>
-                    <div class="flex-grow-1 px-3">Issue Details</div>
-                    <div style="width: 180px;">Location</div>
-                    <div class="text-end" style="width: 120px;">Status</div>
-                    <div style="width: 50px;"></div>
-                </div>
-
                 <div class="reports-list">
-                    @php
-// Example Data (Replace with real data)
-$reports = [
-    ['id' => '001', 'title' => 'Broken light fixture', 'desc' => 'Light not working', 'reporter' => 'Mark Jhon', 'location' => 'Academic Bldg, Room 101', 'date' => 'Nov 18, 2025', 'status' => 'unresolved'],
-    ['id' => '002', 'title' => 'AC not cooling properly', 'desc' => 'Temperature issue', 'reporter' => 'Jacob Graham', 'location' => 'Science Bldg, Room 205', 'date' => 'Nov 15, 2025', 'status' => 'resolved'],
-];
-                    @endphp
-
                     @forelse($reports as $report)
-
-                        <!-- DESKTOP VIEW (Table Row) -->
-                        <div class="d-none d-md-flex align-items-center border-bottom p-3 hover-bg-light transition-base">
-                            <div style="width: 80px;" class="text-muted small font-monospace">#{{ $report['id'] }}</div>
-                            <div class="flex-grow-1 px-3">
-                                <div class="fw-bold text-dark">{{ $report['title'] }}</div>
-                                <div class="small text-muted"><i class="bi bi-person me-1"></i> {{ $report['reporter'] }} &bull;
-                                    {{ $report['date'] }}</div>
-                            </div>
-                            <div style="width: 180px;" class="small text-muted"><i class="bi bi-geo-alt me-1"></i>
-                                {{ $report['location'] }}</div>
-                            <div class="text-end" style="width: 120px;">
-                                <span
-                                    class="badge bg-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} bg-opacity-10 text-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} border border-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} px-3 py-2 rounded-pill">
-                                    {{ ucfirst($report['status']) }}
-                                </span>
-                            </div>
-                            <div class="text-end ms-3" style="width: 50px;">
-                                <button class="btn btn-sm btn-light border-0 text-muted view-report-btn" type="button"
-                                    data-bs-toggle="modal" data-bs-target="#viewReportModal" data-id="{{ $report['id'] }}"
-                                    data-title="{{ $report['title'] }}" data-desc="{{ $report['desc'] }}"
-                                    data-reporter="{{ $report['reporter'] }}" data-location="{{ $report['location'] }}"
-                                    data-date="{{ $report['date'] }}" data-status="{{ $report['status'] }}">
-                                    <i class="bi bi-eye"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- MOBILE VIEW (Card Style) -->
-                        <div class="d-md-none card border-0 shadow-sm mb-3 rounded-3">
-                            <div class="card-body p-3">
-                                <!-- Top Row: ID & Action -->
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="text-muted small font-monospace">#{{ $report['id'] }}</span>
-
-                                    <!-- Wired Up Button -->
-                                    <button
-                                        class="btn btn-sm btn-light bg-light border-0 rounded-2 text-secondary view-report-btn"
-                                        type="button" data-bs-toggle="modal" data-bs-target="#viewReportModal"
-                                        data-id="{{ $report['id'] }}" data-title="{{ $report['title'] }}"
-                                        data-desc="{{ $report['desc'] }}" data-reporter="{{ $report['reporter'] }}"
-                                        data-location="{{ $report['location'] }}" data-date="{{ $report['date'] }}"
-                                        data-status="{{ $report['status'] }}" style="width: 32px; height: 32px;">
-                                        <i class="bi bi-eye"></i>
-                                    </button>
-                                </div>
-
-                                <!-- Title -->
-                                <h6 class="fw-bold text-dark mb-2">{{ $report['title'] }}</h6>
-
-                                <!-- Meta Info -->
-                                <div class="d-flex flex-wrap gap-3 mb-3 text-muted small">
-                                    <div class="d-flex align-items-center gap-1">
-                                        <i class="bi bi-person"></i> {{ $report['reporter'] }}
-                                    </div>
-                                    <div class="d-flex align-items-center gap-1">
-                                        <i class="bi bi-calendar3"></i> {{ $report['date'] }}
-                                    </div>
-                                </div>
-
-                                <!-- Location -->
-                                <div class="mb-3 text-muted small d-flex align-items-start gap-2">
-                                    <i class="bi bi-geo-alt mt-1"></i>
-                                    <span>{{ $report['location'] }}</span>
-                                </div>
-
-                                <!-- Status Badge -->
-                                <div>
-                                    <span
-                                        class="badge bg-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} bg-opacity-10 text-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} border border-{{ $report['status'] == 'resolved' ? 'success' : 'danger' }} px-3 py-2 rounded-pill fw-normal">
-                                        {{ ucfirst($report['status']) }}
-                                    </span>
+                        <div class="card" style="width: 12rem;">
+                            <img src="{{ asset('storage/'.$report->image_path ) }}" class="card-img-top" alt="report image">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ $report->issue_Title }}</h5>
+                                <p class="card-text">{{ $report->building->building_Name ?? 'N/A' }}</p>
+                                <p class="card-text">{{ $report->room->room_Name ?? 'N/A' }}</p>
+                                <p><span class="badge bg-{{ $report->status == 'Resolved' ? 'success' : 'danger'}} text-light">{{ $report->status }}</span></p>
+                                <div class="d-flex justify-content-center mt-3">
+                                    <button class="btn btn-outline-success">learn more</button>
                                 </div>
                             </div>
                         </div>
-
                     @empty
-                        <div class="text-center py-5">
-                            <h6 class="text-muted">No reports found.</h6>
-                        </div>
                     @endforelse
+
                 </div>
 
                 <!-- Pagination -->

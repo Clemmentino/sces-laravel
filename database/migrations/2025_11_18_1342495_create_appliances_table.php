@@ -16,7 +16,8 @@ return new class extends Migration
             $table->string('appliance');
             $table->string('category');  // ADDED - No separate table neede
             $table->decimal('rated_watt', 8, 2);
-            $table->enum('status', ['Active', 'Inactive','Maintenance','Offline']);
+            $table->enum('status', ['OFF', 'ON','Maintenance','Offline']);
+            $table->timestamp('last_turned_on_at')->nullable();
             $table->timestamps();
         });
     }

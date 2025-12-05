@@ -12,9 +12,9 @@ class UserSeeder extends Seeder
     {
         // Super Admin user
         User::create([
-            'username' => 'superadmin',
-            'email' => 'superadmin@sces.edu',
-            'password' => Hash::make('superadmin123'),
+            'username' => 'admin',
+            'email' => 'admin@sces.edu',
+            'password' => Hash::make('admin123'),
             'role' => 1,
             'first_name' => 'Monch Walter',
             'last_name' => 'Quines',
@@ -25,10 +25,10 @@ class UserSeeder extends Seeder
 
         // Admin user
         User::create([
-            'username' => 'admin',
-            'email' => 'admin@sces.edu',
-            'password' => Hash::make('admin123'),
-            'role' => 2,
+            'username' => 'admin2',
+            'email' => 'admin2@sces.edu',
+            'password' => Hash::make('admin1232'),
+            'role' => 1,
             'first_name' => 'Clemm',
             'last_name' => 'Amoguis',
             'gender' => 'Male',
@@ -40,7 +40,7 @@ class UserSeeder extends Seeder
             'username' => 'staff',
             'email' => 'staff2@sces.edu',
             'password' => Hash::make('staff123'),
-            'role' => 3,
+            'role' => 2,
             'first_name' => 'Zaira Nicole',
             'last_name' => 'Galve',
             'gender' => 'Female',
@@ -52,7 +52,7 @@ class UserSeeder extends Seeder
             'username' => 'technician',
             'email' => 'technician@sces.edu',
             'password' => Hash::make('technician123'),
-            'role' => 4,
+            'role' => 3,
             'first_name' => 'Joy Anne',
             'last_name' => 'Osahita',
             'gender' => 'Female',

@@ -13,29 +13,23 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
+        
         DB::table('roles')->insert([
             'roleID' => 1,
-            'role' => 'Super Admin',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-
-        DB::table('roles')->insert([
-            'roleID' => 2,
             'role' => 'Admin',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
         DB::table('roles')->insert([
-            'roleID' => 3,
+            'roleID' => 2,
             'role' => 'Staff',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
         DB::table('roles')->insert([
-            'roleID' => 4,
+            'roleID' => 3,
             'role' => 'Technician',
             'created_at' => now(),
             'updated_at' => now(),

@@ -32,7 +32,7 @@ class RoomsController extends Controller
     public function store(Request $request)
     {
         // 0. Authorize the action
-        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+        if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to create users.');
         }
         $request->validate([
@@ -93,7 +93,7 @@ class RoomsController extends Controller
     public function update(Request $request, $roomID)
     {
         // 0. Authorize the action
-        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+        if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to update rooms.');
         }
         $request->validate([

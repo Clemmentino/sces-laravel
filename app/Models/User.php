@@ -55,7 +55,6 @@ class User extends Authenticatable
     }
     public function roleRelation()
     {
-
         return $this->belongsTo(Role::class, 'role', 'roleID');
     }
 

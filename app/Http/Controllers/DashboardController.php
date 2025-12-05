@@ -16,12 +16,12 @@ class DashboardController extends Controller
     public function getEnergyData()
     {
         // Group by appliance name (not category since it doesn't exist)
-        $appliances = Appliance::where('is_active', true)
+        $appliances = Appliance::where('category', '' )
             ->get()
-            ->groupBy('appliance')  // Changed from 'category' to 'appliance'
+            ->groupBy('category')  // Changed from 'category' to 'appliance'
             ->map(function ($items) {
                 return $items->sum(function ($item) {
-                    return $item->kwh_per_unit * $item->quantity;
+                    return $item->rated_watt ;
                 });
             });
 

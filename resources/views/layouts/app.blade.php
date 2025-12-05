@@ -45,16 +45,18 @@
             <i class="bi bi-list fs-2 text-success"></i> <!-- Large Hamburger Icon -->
         </button>
     </div>
+    <aside>
 
-    <!-- 2. Sidebar (Includes Mobile Drawer Logic) -->
-    @include('partials.sidebar')
+        <!-- 2. Sidebar (Includes Mobile Drawer Logic) -->
+        @include('partials.sidebar')
+    </aside>
 
     <!-- 3. Main Content -->
-    <div class="main-content" id="main-content">
+    <main class="main-content" id="main-content">
         <div class="container-fluid px-0"> <!-- Zero padding container for neatness -->
             @yield('content')
         </div>
-    </div>
+    </main>
 
     {{-- @include('partials.footer') --}}
     <!-- Scripts -->

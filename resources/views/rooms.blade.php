@@ -86,29 +86,27 @@
                                         <i class="bi bi-three-dots-vertical"></i>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
-                                        @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                                            <li>
-                                                <!-- Ensure appliances.show route exists or update this link -->
-                                                <a class="dropdown-item" href="#">
-                                                    <i class="bi bi-plug me-2 text-success"></i>Appliances
-                                                </a>
-                                            </li>
+                                        @if (auth()->user()->hasRole(['Admin']))
                                             <li>
                                                 <button class="dropdown-item" type="button" data-bs-toggle="modal"
-                                                    data-bs-target="#editRoom" data-id="{{ $room->room_ID }}"
-                                                    data-roomName="{{ $room->room_Name }}" data-floor="{{ $room->floor }}">
+                                                    data-bs-target="#editRoom"
+                                                    data-id="{{ $room->room_ID }}"
+                                                    data-roomName="{{ $room->room_Name }}"
+                                                    data-roomNum="{{ $room->room_Num }}"
+                                                    data-floor="{{ $room->floor }}">
                                                     <i class="bi bi-pencil me-2 text-muted"></i>Edit
                                                 </button>
                                             </li>
                                         @endif
-                                        @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
+                                        @if (auth()->user()->hasRole(['Admin']))
                                             <li>
                                                 <hr class="dropdown-divider">
                                             </li>
                                             <li>
                                                 <button class="dropdown-item text-danger delete-room-btn" type="button"
                                                     data-bs-toggle="modal" data-bs-target="#deleteRoomModal"
-                                                    data-id="{{ $room->room_ID }}" data-roomName="{{ $room->room_Name }}">
+                                                    data-id="{{ $room->room_ID }}"
+                                                    data-roomName="{{ $room->room_Name }}">
                                                     <i class="bi bi-trash me-2"></i>Delete
                                                 </button>
                                             </li>

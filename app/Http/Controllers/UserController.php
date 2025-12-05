@@ -53,7 +53,7 @@ class UserController extends Controller
     public function store(Request $request)
     {
         // 0. Authorize the action
-        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+        if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to create users.');
         }
 
@@ -107,7 +107,7 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
         // 0. Authorize the action
-        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+        if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to update users.');
         }
 
@@ -137,7 +137,7 @@ class UserController extends Controller
     public function destroy($user)
     {
         // 0. Authorize the action
-        if (Auth::user()->roleRelation->role !== 'Super Admin') {
+        if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to delete users.');
         }
 

@@ -21,7 +21,6 @@ class CheckRole
         if (!Auth::check()) {
             return redirect('login');
         }
-
         foreach ($roles as $role) {
             if ($request->user()->roleRelation->role === $role) {
                 return $next($request);
