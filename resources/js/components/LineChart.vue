@@ -1,6 +1,6 @@
 <template>
   <div class="line-graph-container p-3 p-md-4 shadow-sm rounded-4">
-    <h6 class="mb-1 fw-bold">Max vs Actual Demand</h6>
+    <h6 class="mb-1 font-size-graph fw-bold">Max vs Actual Demand</h6>
     <p class="mb-3 text-muted small">Comparison of peak demand against actual usage over time</p>
 
     <canvas ref="lineChartCanvas" style="max-width: 100%; height: auto;"></canvas>
@@ -139,7 +139,7 @@ function getChartOptions() {
     plugins: {
     legend: {
         labels: {
-        font: { size: 12, weight: '600' },
+        font: { size: 13, weight: '600' },
         color: '#333',
         usePointStyle: true,
         boxWidth: 8,
