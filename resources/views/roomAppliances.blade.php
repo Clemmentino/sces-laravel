@@ -50,89 +50,104 @@
         </div>
     </div>
 
-    <!-- Appliance Cards Layout -->
-    @forelse ($rooms as $room)
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-light d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">{{ $room->room_Name }}</h5>
-                <span class="badge bg-secondary">{{ $room->appliances->count() }} Appliances</span>
-            </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-hover table-sm mb-0">
-                        <thead>
-                            <tr>
-                                <th>Appliance</th>
-                                <th>Category</th>
-                                <th>Rated Watt</th>
-                                <th>Status</th>
-                                <th>Power</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($room->appliances as $appliance)
-                                <tr>
-                                    <td>{{ $appliance->appliance }}</td>
-                                    <td>{{ $appliance->category }}</td>
-                                    <td>{{ $appliance->rated_watt }}W</td>
-                                    <td>
-                                        <span id="status-badge-{{ $appliance->appliance_ID }}" class="badge bg-{{ $appliance->status == 'ON' ? 'success' : 'danger' }}">
-                                            {{ $appliance->status }}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <!-- Toggle Switch -->
-                                            <div class="form-check form-switch ps-5 ms-1 me-3">
-                                                <input class="form-check-input appliance-toggle-switch fs-5" type="checkbox" role="switch"
-                                                    id="switch_{{ $appliance->appliance_ID }}"
-                                                    data-id="{{ $appliance->appliance_ID }}"
-                                                    {{ $appliance->status =='ON' ? 'checked' : ''}}
-                                                    >
-                                            </div>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center">
-
-                                            <!-- Action Buttons -->
-                                            <div class="btn-group">
-                                                <button class="btn btn-sm btn-outline-success edit-appliance-btn"
-                                                    data-bs-toggle="modal" data-bs-target="#editApplianceModal"
-                                                    data-id="{{ $appliance->appliance_ID }}"
-                                                    data-name="{{ $appliance->appliance }}"
-                                                    data-category="{{ $appliance->category }}"
-                                                    data-watt="{{ $appliance->rated_watt }}">
-                                                    Edit
-                                                </button>
-                                                <button class="btn btn-sm btn-outline-danger delete-appliance-btn"
-                                                    data-bs-toggle="modal" data-bs-target="#deleteApplianceModal"
-                                                    data-id="{{ $appliance->appliance_ID }}"
-                                                    data-name="{{ $appliance->appliance }}">
-                                                    Delete
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="6" class="text-center text-muted py-3">
-                                        No appliances found in this room.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+    <!-- Appliance Accordion Layout -->
+    <div class="accordion" id="roomsAccordion">
+        @forelse ($rooms as $room)
+            <div class="accordion-item mb-3 border-0 shadow-sm">
+                <h2 class="accordion-header" id="heading{{ $room->room_ID }}">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapse{{ $room->room_ID }}" aria-expanded="false"
+                        aria-controls="collapse{{ $room->room_ID }}">
+                        <div class="d-flex justify-content-between w-100 align-items-center pe-3">
+                            <span class="fw-bold">{{ $room->room_Name }}</span>
+                            <span class="badge bg-secondary">{{ $room->appliances->count() }} Appliances</span>
+                        </div>
+                    </button>
+                </h2>
+                <div id="collapse{{ $room->room_ID }}" class="accordion-collapse collapse"
+                    aria-labelledby="heading{{ $room->room_ID }}" data-bs-parent="#roomsAccordion">
+                    <div class="accordion-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Appliance</th>
+                                        <th>Category</th>
+                                        <th>Rated Watt</th>
+                                        <th>Status</th>
+                                        <th>Power</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($room->appliances as $appliance)
+                                        <tr>
+                                            <td data-label="Appliance">{{ $appliance->appliance }}</td>
+                                            <td data-label="Category">{{ $appliance->category }}</td>
+                                            <td data-label="Rated Watt">{{ $appliance->rated_watt }}W</td>
+                                            <td data-label="Status">
+                                                <span id="status-badge-{{ $appliance->appliance_ID }}"
+                                                    class="badge bg-{{ $appliance->status == 'ON' ? 'success' : 'danger' }}">
+                                                    {{ $appliance->status }}
+                                                </span>
+                                            </td>
+                                            <td data-label="Power">
+                                                <!-- Toggle Switch -->
+                                                <div class="form-check form-switch ps-5 ms-1 me-3">
+                                                    <input class="form-check-input appliance-toggle-switch fs-5"
+                                                        type="checkbox" role="switch"
+                                                        id="switch_{{ $appliance->appliance_ID }}"
+                                                        data-id="{{ $appliance->appliance_ID }}"
+                                                        {{ $appliance->status == 'ON' ? 'checked' : '' }}>
+                                                </div>
+                                            </td>
+                                            <td data-label="Actions">
+                                                <div class="d-flex align-items-center">
+                                                    <!-- Action Buttons -->
+                                                    <div class="btn-group">
+                                                        <button
+                                                            class="btn btn-sm btn-outline-success edit-appliance-btn"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#editApplianceModal"
+                                                            data-id="{{ $appliance->appliance_ID }}"
+                                                            data-name="{{ $appliance->appliance }}"
+                                                            data-category="{{ $appliance->category }}"
+                                                            data-watt="{{ $appliance->rated_watt }}">
+                                                            Edit
+                                                        </button>
+                                                        <button
+                                                            class="btn btn-sm btn-outline-danger delete-appliance-btn"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#deleteApplianceModal"
+                                                            data-id="{{ $appliance->appliance_ID }}"
+                                                            data-name="{{ $appliance->appliance }}">
+                                                            Delete
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="6" class="text-center text-muted py-3">
+                                                No appliances found in this room.
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    @empty
-        <div class="card shadow-sm">
-            <div class="card-body text-center py-5">
-                <h6 class="text-muted mb-0">No rooms found in this building.</h6>
+        @empty
+            <div class="card shadow-sm">
+                <div class="card-body text-center py-5">
+                    <h6 class="text-muted mb-0">No rooms found in this building.</h6>
+                </div>
             </div>
-        </div>
-    @endforelse
+        @endforelse
+    </div>
 @endsection
 
 @section('scripts')

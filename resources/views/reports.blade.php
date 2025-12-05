@@ -110,39 +110,11 @@
 
                 <!-- Desktop Table Header -->
                 <div class="reports-list">
-                    <div class="table-responsive">
-                        <table class="table table-hover table-sm">
-                            <thead>
-                                <th>Header</th>
-                                <th>Building</th>
-                                <th>Room</th>
-                                <th>Reporter</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </thead>
-                            <tbody>
-                                @forelse($reports as $report)
-                                        <tr>
-                                            <td>{{ $report->issue_Title }}</td>
-                                            <td>{{ $report->building->building_Name ?? 'N/A' }}</td>
-                                            <td>{{ $report->room->room_Name ?? 'N/A' }}</td>
-                                            <td>{{ ($report->user->first_name ?? '') . ' '}}</td>
-                                            <td><span class="badge bg-{{ $report->status == 'Resolved' ? 'success' : 'danger'}} text-light">{{ $report->status }}</span></td>
-                                            <td>
-                                                <button class="btn btn-sm btn-outline-success">More</button>
-                                                <button class="btn btn-sm btn-outline-danger">Delete</button>
-                                            </td>
-                                        </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="6" class="text-center py-5">
-                                            <h6 class="text-muted">No reports found.</h6>
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
+                    @forelse($reports as $report)
+                            
+                    @empty
+
+                    @endforelse
 
                 </div>
 
