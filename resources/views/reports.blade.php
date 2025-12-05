@@ -223,5 +223,5 @@ $reports = [
 @section('scripts')
     @include('partials.modals.reportModal.addReport')
     @include('partials.modals.accountModal.logoutWarning')
-    @include('partials.modals.viewReport')
+    @include('partials.modals.reportModal.viewReport')
 @endsection

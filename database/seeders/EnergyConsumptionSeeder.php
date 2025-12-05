@@ -12,23 +12,58 @@ class EnergyConsumptionSeeder extends Seeder
     {
         $today = Carbon::today();
 
-        // Simple pattern: 6 AM to 10 PM
+        // Base profile for a typical school day (Davao Norte State College style)
+        // 6–9: slowly rising
+        // 10–15: high, hovering with small variations
+        // 16+: starts decreasing
+        // 20–22: lowest consumption
+        $baseProfile = [
+            6  => 20,  // early prep, few rooms
+            7  => 30,
+            8  => 45,
+            9  => 60,
+            10 => 80,  // big jump when classes + aircon fully on
+            11 => 85,
+            12 => 90,  // near peak
+            13 => 88,
+            14 => 86,
+            15 => 80,
+            16 => 70,  // 4 PM: aircons start mandatory shutdown
+            17 => 55,
+            18 => 45,
+            19 => 35,
+            20 => 25,  // night: only a few lights/loads
+            21 => 22,
+            22 => 20,
+        ];
+
         for ($hour = 6; $hour <= 22; $hour++) {
-            // Morning (6-9 AM): Low usage
-            if ($hour < 10) {
-                $kwh = rand(15, 35);
-            } elseif ($hour <= 15) {
-                // Peak (10 AM - 3 PM): High usage
-                $kwh = rand(65, 80);
+            $base = $baseProfile[$hour] ?? 20;
+
+            // Control how "wavy" each period is
+            if ($hour >= 10 && $hour <= 15) {
+                // Peak period: more small up/down movement
+                $variance = 8;
+            } elseif ($hour >= 6 && $hour <= 9) {
+                // Morning ramp-up: moderate noise
+                $variance = 5;
+            } elseif ($hour >= 16 && $hour <= 19) {
+                // Afternoon ramp-down: some variation
+                $variance = 6;
             } else {
-                // Evening (4-10 PM): Medium usage
-                $kwh = rand(35, 55);
+                // Early morning / late evening: more stable
+                $variance = 3;
             }
+
+            $min = max(5, $base - $variance);
+            $max = $base + $variance;
+
+            $kwh = rand($min, $max);
 
             EnergyConsumption::create([
                 'date' => $today,
                 'hour' => $hour,
-                'kwh' => $kwh
+                'kwh'  => $kwh,
             ]);
         }
     }
