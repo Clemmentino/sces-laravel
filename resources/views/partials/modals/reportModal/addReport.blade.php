@@ -4,63 +4,100 @@
         <div class="modal-content modern-modal">
             <div class="modal-header">
                 <div>
-                    <h5 class="modal-title mb-1">Create New Report</h5>
+                    <h5 class="modal-title mb-1" id="addReportLabel">Create New Report</h5>
                     <p class="modal-subtitle mb-0">Report a maintenance issue for campus facilities</p>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
+
             <div class="modal-body">
                 <form class="modern-form" id="addReportForm" method="POST" action="{{ route('reports.store') }}"
                     enctype="multipart/form-data">
-                    {!! csrf_field() !!}
+                    @csrf
+
+                    <input type="hidden" name="user_ID" value="{{ Auth::id() }}">
+
                     <div class="row g-3">
-                        <input type="hidden" name="user_ID" value="{{ Auth::id() }}">
+                        <!-- Issue Title -->
                         <div class="col-md-6">
-                            <label for="reportHeader" class="form-label">Issue Title <span
-                                    class="text-danger">*</span></label>
+                            <label for="reportHeader" class="form-label">
+                                Issue Title <span class="text-danger">*</span>
+                            </label>
                             <input type="text" class="form-control" id="reportHeader" name="issue_Title"
                                 placeholder="e.g., Broken light fixture" required>
                         </div>
+
+                        <!-- Appliance Type -->
                         <div class="col-md-6">
-                            <label for="reportAppliance" class="form-label">Appliance Type <span
-                                    class="text-danger">*</span></label>
+                            <label for="reportAppliance" class="form-label">
+                                Appliance Type <span class="text-danger">*</span>
+                            </label>
                             <select class="form-select" id="reportAppliance" name="appliance" required>
-                                <option value="" selected disabled>Select Appliance</option>
-                                <option value="Aircon">Air Conditioner</option>
+                                <option value="" selected disabled>Select appliance</option>
+                                <option value="Aircon">Air conditioner</option>
                                 <option value="Fan">Fan</option>
                                 <option value="Lights">Lights</option>
                                 <option value="TV">Television</option>
                             </select>
                         </div>
+
+                        <!-- Description -->
                         <div class="col-12">
-                            <label for="reportDescription" class="form-label">Issue Description <span
-                                    class="text-danger">*</span></label>
+                            <label for="reportDescription" class="form-label">
+                                Issue Description <span class="text-danger">*</span>
+                            </label>
                             <textarea class="form-control" id="reportDescription" name="issue_Description" rows="4"
                                 placeholder="Provide detailed information about the issue" required></textarea>
                         </div>
+
+                        <!-- Building -->
                         <div class="col-md-6">
-                            <label for="inputBuilding" class="form-label">Building <span
-                                    class="text-danger">*</span></label>
+                            <label for="inputBuilding" class="form-label">
+                                Building <span class="text-danger">*</span>
+                            </label>
                             <select class="form-select" id="inputBuilding" name="building" required>
-                                <option value="" selected disabled>Select Building</option>
+                                <option value="" selected disabled>Select building</option>
                                 @foreach ($buildings as $building)
                                     <option value="{{ $building->building_ID }}">{{ $building->building_Name }}</option>
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-6">
-                            <label for="inputRoom" class="form-label">Room</label>
+
+                        <!-- Room -->
+                        <div class="col-md-6">
+                            <label for="inputRoom" class="form-label">
+                                Room <span class="text-danger">*</span>
+                            </label>
                             <select class="form-select" id="inputRoom" name="room_ID" required>
-                                <option value="" selected disabled>Select Room</option>
+                                <option value="" selected disabled>Select room</option>
                             </select>
                         </div>
+
+                        <!-- Image upload + preview -->
                         <div class="col-md-6">
-                            <label for="reportFloor" class="form-label">Image <span class="text-danger">*</span></label>
-                            <input type="file" class="form-control" name="image" id="reportImage" required>
+                            <label for="reportImage" class="form-label">
+                                Image <span class="text-danger">*</span>
+                            </label>
+                            <input type="file" class="form-control" name="image" id="reportImage" accept="image/*"
+                                required>
+                            <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">
+                                Upload a clear photo of the issue (JPG, PNG, max ~2MB).
+                            </small>
                         </div>
-                    </div>
+
+                        <div class="col-md-6 d-flex align-items-end">
+                            <div id="imagePreview" class="w-100 info-section text-center py-3"
+                                style="min-height: 110px;">
+                                <div class="text-muted small">
+                                    <i class="bi bi-image mb-2 d-block fs-4"></i>
+                                    <span>Image preview will appear here after selecting a file.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div> <!-- /row -->
                 </form>
             </div>
+
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     <i class="bi bi-x-circle me-1"></i>Cancel
@@ -72,12 +109,16 @@
         </div>
     </div>
 </div>
+
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         const buildingSelect = document.getElementById('inputBuilding');
         const roomSelect = document.getElementById('inputRoom');
+        const imageInput = document.getElementById('reportImage');
+        const imagePreview = document.getElementById('imagePreview');
 
-        buildingSelect.addEventListener('change', function() {
+        // Dynamic rooms by building
+        buildingSelect.addEventListener('change', function () {
             const buildingId = this.value;
             roomSelect.innerHTML = '<option value="" selected disabled>Loading...</option>';
 
@@ -86,7 +127,7 @@
                     .then(response => response.json())
                     .then(data => {
                         roomSelect.innerHTML =
-                            '<option value="" selected disabled>Select Room</option>';
+                            '<option value="" selected disabled>Select room</option>';
                         data.forEach(room => {
                             const option = document.createElement('option');
                             option.value = room.room_ID;
@@ -100,8 +141,32 @@
                             '<option value="" selected disabled>Error loading rooms</option>';
                     });
             } else {
-                roomSelect.innerHTML = '<option value="" selected disabled>Select Room</option>';
+                roomSelect.innerHTML =
+                    '<option value="" selected disabled>Select room</option>';
             }
+        });
+
+        // Simple image preview
+        imageInput.addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (!file) {
+                imagePreview.innerHTML = `
+                <div class="text-muted small">
+                    <i class="bi bi-image mb-2 d-block fs-4"></i>
+                    <span>Image preview will appear here after selecting a file.</span>
+                </div>`;
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                imagePreview.innerHTML = `
+                <img src="${e.target.result}"
+                     alt="Report image preview"
+                     class="img-fluid rounded"
+                     style="max-height: 150px; object-fit: cover;">`;
+            };
+            reader.readAsDataURL(file);
         });
     });
 </script>
