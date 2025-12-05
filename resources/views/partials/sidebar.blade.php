@@ -36,7 +36,7 @@
 
                 @if(Auth::user()->hasRole(['Admin', 'Staff']))
                 <li>
-                    <a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports') ? 'active' : '' }}">
+                    <a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
                         <i class="bi bi-file-earmark-bar-graph-fill"></i>
                         <span class="link-text">Reports</span>
                     </a>
