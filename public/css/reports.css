@@ -19,7 +19,6 @@
     color: #1a1a1a;
 }
 
-
 .modern-modal .modal-header {
     border-bottom: 1px solid #e9ecef;
     padding: 1.5rem;
@@ -45,7 +44,6 @@
     padding: 1rem 1.5rem;
 }
 
-
 .modern-form .form-label {
     font-size: 0.8125rem;
     font-weight: 600;
@@ -69,7 +67,6 @@
     border-color: #2d5a3d;
     box-shadow: 0 0 0 0.2rem rgba(45, 90, 61, 0.1);
 }
-
 
 .info-display {
     padding: 0.625rem 0.875rem;
@@ -106,9 +103,247 @@
 }
 
 /* ========================================
-   NEW LIST VIEW STYLES (ADDED)
+   DESKTOP REPORT CARDS (IMAGE INSIDE)
    ======================================== */
 
+.report-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: all 0.25s ease;
+    overflow: hidden;
+}
+
+
+.report-card-inner {
+    padding: 1.15rem;
+}
+
+.report-image-container {
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f8f9fa;
+}
+
+.report-image {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.report-image-placeholder {
+    width: 100%;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #adb5bd;
+    font-size: 1.75rem;
+}
+
+.report-card-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.report-card-header {
+    margin-bottom: 0.5rem;
+}
+
+.report-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+.report-subtitle {
+    font-size: 0.8125rem;
+    color: #6c757d;
+    line-height: 1.3;
+}
+
+.report-id-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid rgba(23, 102, 39, 0.2);
+    background: rgba(23, 102, 39, 0.08);
+    font-size: 0.75rem;
+    color: rgb(23, 102, 39);
+    font-weight: 600;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-active {
+    background: rgba(23, 102, 39, 0.08);
+    color: rgb(23, 102, 39);
+    border: 1px solid rgba(23, 102, 39, 0.2);
+}
+
+.status-active::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: rgb(23, 102, 39);
+    display: inline-block;
+}
+
+.status-inactive {
+    background: rgba(220, 53, 69, 0.08);
+    color: #dc3545;
+    border: 1px solid rgba(220, 53, 69, 0.2);
+}
+
+.status-inactive::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #dc3545;
+    display: inline-block;
+}
+
+.report-card-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 1rem;
+}
+
+.report-card-meta .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8125rem;
+    color: #495057;
+}
+
+.report-card-meta .meta-item i {
+    font-size: 1rem;
+    color: #6c757d;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   MOBILE TABLE-LIST WITH COLLAPSE
+   ======================================== */
+
+.report-mobile-item {
+    border-bottom: 1px solid #e9ecef;
+    background: #fff;
+}
+
+.report-mobile-row {
+    display: flex;
+    padding: 1rem;
+    gap: 0.85rem;
+}
+
+.report-mobile-thumb {
+    width: 68px;
+    height: 68px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.report-mobile-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.report-mobile-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.report-mobile-toggle {
+    border: none;
+    background: transparent;
+    padding: 0;
+    text-align: left;
+    width: 100%;
+}
+
+.report-mobile-toggle:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.report-mobile-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+}
+
+.report-mobile-subtitle {
+    font-size: 0.8125rem;
+    color: #6c757d;
+    line-height: 1.2;
+}
+
+.report-mobile-details {
+    font-size: 0.8125rem;
+    padding: 0 0.15rem;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.detail-row:last-of-type {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: #6c757d;
+    font-size: 0.8125rem;
+}
+
+.detail-value {
+    font-weight: 500;
+    color: #495057;
+    font-size: 0.8125rem;
+    text-align: right;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.report-mobile-details .btn {
+    font-size: 0.8125rem;
+    padding: 0.45rem 0.75rem;
+}
+
+/* Generic helpers */
 
 .hover-bg-light:hover {
     background-color: #f8fafc !important;
@@ -118,16 +353,14 @@
     transition: background-color 0.2s ease;
 }
 
-
 .badge {
     font-weight: 500;
     letter-spacing: 0.3px;
 }
 
+/* Responsive tweaks */
 
 @media (max-width: 767.98px) {
-
-
     form.d-flex {
         flex-direction: column;
         align-items: stretch !important;
@@ -138,34 +371,7 @@
         width: 100% !important;
     }
 
-
-    .reports-list .d-flex.align-items-center {
-        align-items: flex-start !important;
-        gap: 0.5rem;
-    }
-
-
-    .d-none.d-md-flex {
-        display: none !important;
-    }
-
-
-    .reports-list .text-center,
-    .reports-list .text-end {
-        text-align: left !important;
-        width: 100% !important;
-    }
-
-
-    .reports-list .text-end.ms-3 {
-        position: absolute;
-        top: 1rem;
-        right: 1rem;
-        width: auto !important;
-    }
-
-
-    .reports-list>div {
-        position: relative;
+    .reports-header {
+        padding: 1rem 0;
     }
 }
