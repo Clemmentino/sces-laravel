@@ -119,7 +119,17 @@
                                 <p class="card-text">{{ $report->room->room_Name ?? 'N/A' }}</p>
                                 <p><span class="badge bg-{{ $report->status == 'Resolved' ? 'success' : 'danger'}} text-light">{{ $report->status }}</span></p>
                                 <div class="d-flex justify-content-center mt-3">
-                                    <button class="btn btn-outline-success">learn more</button>
+                                    <button class="btn btn-outline-success" data-bs-toggle="modal" 
+                                    data-bs-target="#viewReportModal"
+                                    data-id="{{ $report->reportID }}"
+                                    data-building="{{ $report->building->building_Name }}"
+                                    data-room="{{ $report->room->room_Name }}"
+                                    data-image="{{ $report->image_path }}"
+                                    data-description="{{ $report->issue_Description }}"
+                                    data-status="{{ $report->status}}"
+                                    data-appliance="{{ $report->appliance }}"
+
+                                    >learn more</button>
                                 </div>
                             </div>
                         </div>
@@ -140,6 +150,7 @@
 
 @section('scripts')
     @include('partials.modals.reportModal.addReport')
+    @include('partials.modals.reportModal.moreDetails')
     @include('partials.modals.accountModal.logoutWarning')
     @include('partials.modals.viewReport')
 @endsection

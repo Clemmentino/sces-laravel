@@ -1,5 +1,5 @@
 <!-- ADD REPORT MODAL -->
-<div class="modal fade" id="addReport" tabindex="-1" aria-labelledby="addReportLabel" aria-hidden="true">
+<div class="modal fade" id="viewReportModal" tabindex="-1" aria-labelledby="addReportLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
         <div class="modal-content modern-modal">
             <div class="modal-header">
@@ -10,27 +10,21 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form class="modern-form" id="addReportForm" method="POST" action="{{ route('reports.store') }}"
+                <form class="modern-form" id="addReportForm" method="POST" action=""
                     enctype="multipart/form-data">
-                    {!! csrf_field() !!}
+                    @csrf
+                    @method('PATCH')
                     <div class="row g-3">
-                        <input type="hidden" name="user_ID" value="{{ Auth::id() }}">
                         <div class="col-md-6">
                             <label for="reportHeader" class="form-label">Issue Title <span
                                     class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="reportHeader" name="issue_Title"
+                            <p class="form-control" id="reportHeader" name="issue_Title"
                                 placeholder="e.g., Broken light fixture" required>
                         </div>
                         <div class="col-md-6">
                             <label for="reportAppliance" class="form-label">Appliance Type <span
                                     class="text-danger">*</span></label>
-                            <select class="form-select" id="reportAppliance" name="appliance" required>
-                                <option value="" selected disabled>Select Appliance</option>
-                                <option value="Aircon">Air Conditioner</option>
-                                <option value="Fan">Fan</option>
-                                <option value="Lights">Lights</option>
-                                <option value="TV">Television</option>
-                            </select>
+                            
                         </div>
                         <div class="col-12">
                             <label for="reportDescription" class="form-label">Issue Description <span
