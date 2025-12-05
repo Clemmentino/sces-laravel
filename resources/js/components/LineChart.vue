@@ -1,11 +1,17 @@
 <template>
   <div class="line-graph-container p-3 p-md-4 shadow-sm rounded-4">
-    <h6 class="mb-1 fw-bold">Max vs Actual Demand</h6>
+    <h6 class="mb-1 font-size-graph fw-bold">Max vs Actual Demand</h6>
     <p class="mb-3 text-muted small">Comparison of peak demand against actual usage over time</p>
 
-    <canvas ref="lineChartCanvas" style="max-width: 100%; height: auto;"></canvas>
+    <!-- Loading Spinner -->
+    <div v-if="isLoading" class="chart-loader">
+      <div class="spinner"></div>
+      <span class="loading-text">Loading chart data...</span>
+    </div>
 
-    <div id="demandAnalysis" class="mt-3">
+    <canvas v-show="!isLoading" ref="lineChartCanvas" style="max-width: 100%; height: auto;"></canvas>
+
+    <div v-show="!isLoading" id="demandAnalysis" class="mt-3">
       <h6 class="fw-semibold">Demand Analysis</h6>
       <div class="analysis-item">
         <span class="analysis-label">Peak Time</span>
@@ -30,6 +36,7 @@ import axios from 'axios';
 
 const lineChartCanvas = ref(null);
 let chartInstance = null;
+const isLoading = ref(true);  // Added
 const analysis = ref({
   peakTime: '--',
   lowTime: '--',
@@ -90,6 +97,7 @@ function createChart() {
 }
 
 async function fetchData() {
+  isLoading.value = true;  // Added
   try {
     const response = await axios.get('/api/consumption-data');
     const data = response.data;
@@ -106,6 +114,8 @@ async function fetchData() {
     updateChart(hours, consumption);
   } catch (error) {
     console.error('Error fetching consumption data:', error);
+  } finally {
+    isLoading.value = false;  // Added
   }
 }
 
@@ -137,16 +147,16 @@ function getChartOptions() {
       }
     },
     plugins: {
-    legend: {
+      legend: {
         labels: {
-        font: { size: 12, weight: '600' },
-        color: '#333',
-        usePointStyle: true,
-        boxWidth: 8,
-        boxHeight: 8,
-        padding: 12
+          font: { size: 13, weight: '600' },
+          color: '#333',
+          usePointStyle: true,
+          boxWidth: 8,
+          boxHeight: 8,
+          padding: 12
         }
-    },
+      },
       tooltip: {
         backgroundColor: '#176627',
         padding: 12,
@@ -168,7 +178,7 @@ function getChartOptions() {
           color: '#666'
         }
       },
-        x: {
+      x: {
         grid: {
           display: false,
           drawBorder: false
@@ -184,3 +194,35 @@ function getChartOptions() {
   };
 }
 </script>
+
+<style scoped>
+.chart-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  gap: 12px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(34, 139, 34, 0.2);
+  border-top-color: #228B22;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  color: #666;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+</style>
