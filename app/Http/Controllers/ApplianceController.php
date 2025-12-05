@@ -133,7 +133,7 @@ class ApplianceController extends Controller
     public function toggle(Request $request, Appliance $appliance)
     {
         if (Auth::user()->roleRelation->role !== 'Admin' && Auth::user()->roleRelation->role !== 'Staff'){
-            return response()->back()->with('error', 'You are not authorized to toggle appliances.');
+            return redirect()->back()->with('error', 'You are not authorized to toggle appliances.');
         }
 
         // Toggle the appliance status
@@ -180,7 +180,7 @@ class ApplianceController extends Controller
     }
     public function destroy(Appliance $appliance)
     {
-        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+        if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to delete appliances.');
         }
 

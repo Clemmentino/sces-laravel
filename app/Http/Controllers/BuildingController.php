@@ -40,7 +40,7 @@ class BuildingController extends Controller
     public function store(Request $request)
     {
         // 0. Authorize the action
-        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+        if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to create users.');
         }
         $request->validate([
@@ -77,7 +77,7 @@ class BuildingController extends Controller
     public function update(Request $request, Building $building)
     {
         // 0. Authorize the action
-        if (Auth::user()->roleRelation->role !== 'Super Admin' && Auth::user()->roleRelation->role !== 'Admin') {
+        if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to update users.');
         }
 
@@ -101,7 +101,7 @@ class BuildingController extends Controller
     public function destroy( $building)
     {
         // 0. Authorize the action
-        if (Auth::user()->roleRelation->role !== 'Super Admin') {
+        if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to buildings.');
         }
 

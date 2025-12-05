@@ -69,7 +69,7 @@
                                 <th>Appliance</th>
                                 <th>Category</th>
                                 <th>Rated Watt</th>
-                                <th>Status</th>
+                                <th>Power</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -80,20 +80,21 @@
                                     <td>{{ $appliance->category }}</td>
                                     <td>{{ $appliance->rated_watt }}W</td>
                                     <td>
-                                        <span id="status-badge-{{ $appliance->status }}" class="badge bg-{{ $appliance->status == 'ON' ? 'success' : 'danger' }}">
-                                            {{ $appliance->status }}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            <!-- Toggle Switch -->
-                                            <div class="form-check form-switch me-3">
+                                        <!-- Toggle Switch -->
+                                            <div class="form-check form-switch ps-5 ms-1 me-3">
                                                 <input class="form-check-input appliance-toggle-switch fs-5" type="checkbox" role="switch"
                                                     id="switch_{{ $appliance->appliance_ID }}"
                                                     data-id="{{ $appliance->appliance_ID }}"
                                                     {{ $appliance->status =='ON' ? 'checked' : ''}}
                                                     >
                                             </div>
+                                        {{-- <span id="status-badge-{{ $appliance->status }}" class="badge bg-{{ $appliance->status == 'ON' ? 'success' : 'danger' }}">
+                                            {{ $appliance->status }}
+                                        </span> --}}
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
                                             <!-- Action Buttons -->
                                             <div class="btn-group">
                                                 <button class="btn btn-sm btn-outline-success edit-appliance-btn"

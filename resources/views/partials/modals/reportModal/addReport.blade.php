@@ -10,7 +10,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <form class="modern-form" method="POST" action="#">
+        <form class="modern-form" method="POST" action="#" enctype="multipart/form-data">
           @csrf
           <div class="row g-3">
             <div class="col-md-6">
@@ -48,14 +48,8 @@
               <input type="text" class="form-control" id="reportRoom" name="room" placeholder="e.g., Room 101" required>
             </div>
             <div class="col-md-6">
-              <label for="reportFloor" class="form-label">Floor <span class="text-danger">*</span></label>
-              <select class="form-select" id="reportFloor" name="floor" required>
-                <option value="" selected disabled>Select Floor</option>
-                <option value="Ground Floor">Ground Floor</option>
-                <option value="Second Floor">Second Floor</option>
-                <option value="Third Floor">Third Floor</option>
-                <option value="Fourth Floor">Fourth Floor</option>
-              </select>
+              <label for="reportFloor" class="form-label">Image <span class="text-danger">*</span></label>
+              <input type="file" class="form-control" name="image" id="reportImage" required>
             </div>
             
             <div class="col-12">

@@ -11,19 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Schema::create('reports', function (Blueprint $table) {
-        //     $table->id('reportID');
-        //     $table->string('issue_Title');
-        //     $table->text('issue_Description');
-        //     $table->
-        //     $table->foreignId('room_ID')->references('room_ID')->on('rooms');
-        //     $table->foreignId('user_ID')->references('user_ID')->on('users');
+        Schema::create('reports', function (Blueprint $table) {
+            $table->id('reportID');
+            $table->string('issue_Title');
+            $table->text('issue_Description');
+            $table->string('image_path');
+            $table->foreignId('room_ID')->references('room_ID')->on('rooms');
+            $table->foreignId('user_ID')->references('user_ID')->on('users');
 
 
 
-        //     $table->rememberToken();
-        //     $table->timestamps();
-        // });
+            $table->rememberToken();
+            $table->timestamps();
+        });
     }
 
     /**
