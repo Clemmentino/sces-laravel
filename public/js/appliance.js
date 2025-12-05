@@ -85,7 +85,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(data => {
                     if (data.success) {
                         console.log('Appliance status updated successfully.');
-
+                        const badge = document.getElementById(`status-badge-${applianceId}`);
+                        if (badge) {
+                            badge.textContent = data.new_status;
+                            if (data.new_status === 'ON') {
+                                badge.classList.remove('bg-danger');
+                                badge.classList.add('bg-success');
+                            } else {
+                                badge.classList.remove('bg-success');
+                                badge.classList.add('bg-danger');
+                            }
+                        }
                     } else {
                         console.log('Failed to update appliance status.');
                         this.checked = !isChecked;
