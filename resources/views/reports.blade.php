@@ -111,9 +111,19 @@
                 <!-- Desktop Table Header -->
                 <div class="reports-list">
                     @forelse($reports as $report)
-                            
+                        <div class="card" style="width: 12rem;">
+                            <img src="{{ asset('storage/'.$report->image_path ) }}" class="card-img-top" alt="report image">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ $report->issue_Title }}</h5>
+                                <p class="card-text">{{ $report->building->building_Name ?? 'N/A' }}</p>
+                                <p class="card-text">{{ $report->room->room_Name ?? 'N/A' }}</p>
+                                <p><span class="badge bg-{{ $report->status == 'Resolved' ? 'success' : 'danger'}} text-light">{{ $report->status }}</span></p>
+                                <div class="d-flex justify-content-center mt-3">
+                                    <button class="btn btn-outline-success">learn more</button>
+                                </div>
+                            </div>
+                        </div>
                     @empty
-
                     @endforelse
 
                 </div>
