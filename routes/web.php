@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BuildingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoomsController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\UserController;
@@ -71,10 +72,15 @@ Route::middleware('auth')->group(function () {
             Route::delete('/control/{appliance}', 'destroy')->name('control.destroy');
             Route::post('/control/toggle/{appliance}', 'toggle')->name('control.toggle');
         });
+        Route::controller(ReportController::class)->group(function () {
+            Route::get('/reports', 'index')->name('reports.index');
+            Route::post('/reports/store', 'store')->name('reports.store');
+        });
+
 
         Route::controller(ScheduleController::class)->group(function () {
             Route::get('/schedule', 'index')->name('schedule');
-
+            Route::post('/schedule/store', 'store')->name('schedule.store');
         });
     });
 });

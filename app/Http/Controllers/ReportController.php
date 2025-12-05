@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Report;
+use App\Models\Building;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ReportController extends Controller
 {
@@ -12,7 +14,15 @@ class ReportController extends Controller
      */
     public function index()
     {
-        //
+        $buildings = Building::all();
+        $reports = Report::with(['user', 'building', 'room'])->get();
+        $count = Report::count();
+
+        return view('reports', [
+            'buildings' => $buildings,
+            'reports' => $reports,
+            'reportCount' => $count,
+        ]);
     }
 
     /**
@@ -28,7 +38,31 @@ class ReportController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // if(Auth::user()->roleRelation->role !== 'Admin' || Auth::user()->roleRelation->role !== 'Staff'){
+        //     return redirect()->back()->with('error', 'You are not authorized to create reports.');
+        // }
+        $request->validate([
+            'user_ID' => 'required|exists:users,id',
+            'issue_Title' => 'required|string|max:255',
+            'issue_Description' => 'required|string',
+            'building' => 'required|exists:buildings,building_ID',
+            'room_ID' => 'required|exists:rooms,room_ID',
+            'image' => 'required|image|mimes:jpeg,jpg,png|max:2048',
+        ]);
+        $path = null;
+        if($request->hasFile('image')){
+            $path = $request->file('image')->store('reports','public');
+        }
+        Report::create([
+            'user_ID' => $request->user_ID,
+            'issue_Title' => $request->issue_Title,
+            'issue_Description' => $request->issue_Description,
+            'building_ID' => $request->building,
+            'room_ID' => $request->room_ID,
+            'image_path' => $path,
+            'status' => 'Pending',
+        ]);
+        return redirect()->back()->with('success', 'Report created successfully!');
     }
 
     /**

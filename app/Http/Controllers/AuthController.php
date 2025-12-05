@@ -29,8 +29,8 @@ class AuthController extends Controller
         $userRole = $user->roleRelation->role;
         // Role-based redirect
         return match($userRole) {
-            'Super Admin','Admin', 'Technician' => redirect()->route('dashboard'),
-            'Staff' => redirect()->route('reports'),
+            'Admin' => redirect()->route('dashboard'),
+            'Staff' => redirect()->route('dashboard'),
             default => redirect()->route('dashboard'),
         };
     }

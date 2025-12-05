@@ -24,7 +24,6 @@ class Appliance extends Model
     ];
     public function roomRelation()
     {
-
         return $this->belongsTo(Rooms::class, 'room_ID', 'room_ID');
     }
     public function building()

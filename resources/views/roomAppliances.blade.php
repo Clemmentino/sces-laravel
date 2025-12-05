@@ -23,11 +23,7 @@
                 <h4 class="page-title mb-0">Appliances: {{ $buildingName }}</h4>
                 <p class="page-subtitle mb-0">Manage appliances within this building's rooms</p>
             </div>
-            @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addAppliance">
-                    <i class="bi bi-plus-circle me-2"></i>Add Appliance
-                </button>
-            @endif
+            
         </div>
     </div>
 
@@ -69,6 +65,7 @@
                                 <th>Appliance</th>
                                 <th>Category</th>
                                 <th>Rated Watt</th>
+                                <th>Status</th>
                                 <th>Power</th>
                                 <th>Actions</th>
                             </tr>
@@ -80,6 +77,11 @@
                                     <td>{{ $appliance->category }}</td>
                                     <td>{{ $appliance->rated_watt }}W</td>
                                     <td>
+                                        <span id="status-badge-{{ $appliance->appliance_ID }}" class="badge bg-{{ $appliance->status == 'ON' ? 'success' : 'danger' }}">
+                                            {{ $appliance->status }}
+                                        </span>
+                                    </td>
+                                    <td>
                                         <!-- Toggle Switch -->
                                             <div class="form-check form-switch ps-5 ms-1 me-3">
                                                 <input class="form-check-input appliance-toggle-switch fs-5" type="checkbox" role="switch"
@@ -88,13 +90,10 @@
                                                     {{ $appliance->status =='ON' ? 'checked' : ''}}
                                                     >
                                             </div>
-                                        {{-- <span id="status-badge-{{ $appliance->status }}" class="badge bg-{{ $appliance->status == 'ON' ? 'success' : 'danger' }}">
-                                            {{ $appliance->status }}
-                                        </span> --}}
                                     </td>
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            
+
                                             <!-- Action Buttons -->
                                             <div class="btn-group">
                                                 <button class="btn btn-sm btn-outline-success edit-appliance-btn"
@@ -117,7 +116,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="text-center text-muted py-3">
+                                    <td colspan="6" class="text-center text-muted py-3">
                                         No appliances found in this room.
                                     </td>
                                 </tr>

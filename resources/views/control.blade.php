@@ -16,7 +16,11 @@
                     <h4 class="page-title mb-1">Control Panel</h4>
                     <p class="page-subtitle mb-0">Monitor and manage appliances across campus</p>
                 </div>
-
+                @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addAppliance">
+                    <i class="bi bi-plus-circle me-2"></i>Add Appliance
+                </button>
+            @endif
             </div>
         </div>
 
