@@ -13,15 +13,15 @@ class ApplianceSeeder extends Seeder
             // Air Conditioner - Cooling Category
             [
                 'room_ID' => 1,
-                'appliance' => 'Air Conditioner',
+                'model' => 'Air Conditioner',
                 'category' => 'Cooling',
                 'rated_watt' => 1.14,
-                'status' => 'Active'
+                'status' => 'ON'
             ],
 
 
         ];
 
-
+        DB::table('appliances')->insert($appliances);
     }
 }

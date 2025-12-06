@@ -41,6 +41,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/get-rooms/{buildingId}', [RoomsController::class, 'getRoomsByBuilding']);
+    Route::get('/get-appliances/{roomId}', [ApplianceController::class, 'getAppliancesByRoom']);
+    
 
     Route::middleware(['role:Admin,Staff'])->group(function () {
 
@@ -61,8 +63,8 @@ Route::middleware('auth')->group(function () {
         Route::controller(RoomsController::class)->group(function () {
             Route::get('/rooms/{buildingID}/{buildingName}', 'show')->name('rooms.show');
             Route::post('/rooms/store', 'store')->name('room.store');
-            Route::patch('/rooms/{roomID}', 'update')->name('room.update');
-            Route::delete('/rooms/{roomID}', 'destroy')->name('room.destroy');
+            Route::patch('/rooms/{room}', 'update')->name('room.update');
+            Route::delete('/rooms/{room}', 'destroy')->name('room.destroy');
         });
         Route::controller(ApplianceController::class)->group(function () {
             Route::get('/control', 'index')->name('control.index');
@@ -75,6 +77,7 @@ Route::middleware('auth')->group(function () {
         Route::controller(ReportController::class)->group(function () {
             Route::get('/reports', 'index')->name('reports.index');
             Route::post('/reports/store', 'store')->name('reports.store');
+            Route::patch('/report/{report}', 'update')->name('reports.update');
         });
 
 

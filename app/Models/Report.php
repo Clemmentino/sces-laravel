@@ -16,10 +16,19 @@ class Report extends Model
         'issue_Description',
         'image_path',
         'category',
-        'model',
+        'appliance_ID',
+        'appliance_Category',
         'room_ID',
         'user_ID',
-        'status'
+        'status',
+        
+        //snapshots
+        'building_Name',
+        'floor',
+        'room_Name',
+        
+        'appliance_Model',
+        'user_Name',
     ];
 
     public function user()
@@ -35,5 +44,9 @@ class Report extends Model
     public function room()
     {
         return $this->belongsTo(Rooms::class, 'room_ID', 'room_ID');
+    }
+    public function appliance()
+    {
+        return $this->belongsTo(Appliance::class, 'appliance_ID', 'appliance_ID');
     }
 }

@@ -44,14 +44,14 @@ class ApplianceController extends Controller
 
         $request->validate([
             'room_ID' => 'required|exists:rooms,room_ID',
-            'appliance' => 'required|string|max:255',
+            'model' => 'required|string|max:255',
             'category' => 'required|string|max:255',
             'rated_watt' => 'required|numeric',
         ]);
 
         Appliance::create([
             'room_ID' => $request->room_ID,
-            'appliance' => $request->appliance,
+            'model' => $request->model,
             'category' => $request->category,
             'rated_watt' => $request->rated_watt,
             'status' => 'OFF',
@@ -97,6 +97,12 @@ class ApplianceController extends Controller
         //
     }
 
+    //Gets appliances by room ID
+    public function getAppliancesByRoom($roomID){
+        $appliances = Appliance::where('room_ID', $roomID)->get();
+        return response()->json($appliances);
+    }
+
     /**
      * Update the specified resource in storage.
      */
@@ -107,13 +113,13 @@ class ApplianceController extends Controller
         }
 
         $request->validate([
-            'appliance' => 'required|string|max:255',
+            'model' => 'required|string|max:255',
             'category' => 'required|string|max:255',
             'rated_watt' => 'required|numeric',
         ]);
 
         $appliance->update([
-            'appliance' => $request->appliance,
+            'model' => $request->model,
             'category' => $request->category,
             'rated_watt' => $request->rated_watt,
         ]);
@@ -164,6 +170,9 @@ class ApplianceController extends Controller
                     'end_time' => $endTime,
                     'duration' => $durationInSeconds,
                     'energy_consumed_wh' => $energyConsumed,
+
+                    //model snapshot
+                    'snapshot_appliance_Model' => $appliance->model
                 ]);
 
             }

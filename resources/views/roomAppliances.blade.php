@@ -71,7 +71,7 @@
                             <table class="table table-hover table-sm mb-0">
                                 <thead>
                                     <tr>
-                                        <th>Appliance</th>
+                                        <th>Model</th>
                                         <th>Category</th>
                                         <th>Rated Watt</th>
                                         <th>Status</th>
@@ -82,7 +82,7 @@
                                 <tbody>
                                     @forelse ($room->appliances as $appliance)
                                         <tr>
-                                            <td data-label="Appliance">{{ $appliance->appliance }}</td>
+                                            <td data-label="Appliance">{{ $appliance->model }}</td>
                                             <td data-label="Category">{{ $appliance->category }}</td>
                                             <td data-label="Rated Watt">{{ $appliance->rated_watt }}W</td>
                                             <td data-label="Status">
@@ -104,13 +104,13 @@
                                             <td data-label="Actions">
                                                 <div class="d-flex align-items-center">
                                                     <!-- Action Buttons -->
-                                                    <div class="btn-group">
+                                                    <div class=>
                                                         <button
                                                             class="btn btn-sm btn-outline-success edit-appliance-btn"
                                                             data-bs-toggle="modal"
                                                             data-bs-target="#editApplianceModal"
                                                             data-id="{{ $appliance->appliance_ID }}"
-                                                            data-name="{{ $appliance->appliance }}"
+                                                            data-name="{{ $appliance->model }}"
                                                             data-category="{{ $appliance->category }}"
                                                             data-watt="{{ $appliance->rated_watt }}">
                                                             Edit
@@ -120,7 +120,7 @@
                                                             data-bs-toggle="modal"
                                                             data-bs-target="#deleteApplianceModal"
                                                             data-id="{{ $appliance->appliance_ID }}"
-                                                            data-name="{{ $appliance->appliance }}">
+                                                            data-name="{{ $appliance->model }}">
                                                             Delete
                                                         </button>
                                                     </div>
