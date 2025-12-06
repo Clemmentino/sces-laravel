@@ -45,8 +45,7 @@
                     <input type="text" name="search" class="form-control search-input ps-5"
                            placeholder="Search room name..." value="{{ $search ?? '' }}">
                 </div>
-                <button type="submit" class="btn btn-outline-success">
-                    <i class="bi bi-search me-1"></i>Search
+                <button type="submit" class="btn btn-outline-success">Search
                 </button>
             </form>
         </div>

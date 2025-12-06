@@ -13,6 +13,8 @@
     background: #fff;
     border: 1px solid #e9ecef;
     transition: all 0.2s ease;
+    z-index: 9999;
+    position: relative;
 }
 
 .back-button:hover {
