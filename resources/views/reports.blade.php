@@ -156,7 +156,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="d-flex align-items-center gap-2 mb-3">
+                                            <div class="d-flex align-items-center gap-2 mb-1">
                                                 <span class="report-id-badge">
                                                     #{{ $report->id }}
                                                 </span>
@@ -167,7 +167,7 @@
                                             </div>
                                         </header>
 
-                                        <div class="report-card-meta border-top">
+                                        <div class="report-card-meta border-top pt-2 mt-2 gap-3">
                                             <div class="meta-item">
                                                 <i class="bi bi-geo-alt"></i>
                                                 <span>{{ $report->room->room_Name ?? 'N/A' }}</span>
