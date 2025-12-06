@@ -7,22 +7,22 @@
 @endsection
 
 @section('content')
-    @php
-        $role = Auth::user()->role ?? null;
-        $user = Auth::user();
-    @endphp
+                @php
+    $role = Auth::user()->role ?? null;
+    $user = Auth::user();
+                @endphp
 
-    <div class="card-section active" id="reports">
-        {{-- Header --}}
-        <div class="reports-header">
-            @if($role === 'Staff')
-                <div class="welcome-banner mb-3">
-                    <h5 class="mb-1">Hello, {{ $user->first_name ?? 'User' }} 👋</h5>
-                    <p class="mb-0 text-muted small">
-                        Track and manage maintenance reports efficiently.
-                    </p>
-                </div>
-            @endif
+                <div class="card-section active" id="reports">
+                    {{-- Header --}}
+                    <div class="reports-header">
+                        @if($role === 'Staff')
+                            <div class="welcome-banner mb-3">
+                                <h5 class="mb-1">Hello, {{ $user->first_name ?? 'User' }} 👋</h5>
+                                <p class="mb-0 text-muted small">
+                                    Track and manage maintenance reports efficiently.
+                                </p>
+                            </div>
+                        @endif
 
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mt-2">
                 <div>
@@ -110,49 +110,85 @@
                                 placeholder="Search by ID, description, reporter, or appliance...">
                         </div>
                     </div>
-                    <div class="col-lg-4">
-                        <select class="form-select filter-select" id="statusFilter">
-                            <option value="all" selected>All Status</option>
-                            <option value="unresolved">Unresolved</option>
-                            <option value="resolved">Resolved</option>
-                        </select>
+
+                    {{-- Stats --}}
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4 col-sm-12">
+                            <div class="stat-card stat-primary">
+                                <div class="stat-icon">
+                                    <i class="bi bi-file-earmark-text-fill"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3 class="stat-number mb-0">{{ $totalReports ?? $reports->count() }}</h3>
+                                    <p class="stat-label mb-0">Total Reports</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="stat-card stat-success">
+                                <div class="stat-icon">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3 class="stat-number mb-0">{{ $resolvedReports ?? 0 }}</h3>
+                                    <p class="stat-label mb-0">Resolved</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="stat-card stat-danger">
+                                <div class="stat-icon">
+                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3 class="stat-number mb-0">{{ $unresolvedReports ?? 0 }}</h3>
+                                    <p class="stat-label mb-0">Unresolved</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </div>
 
-        {{-- Reports Grid/List (No outer card wrapper) --}}
-        <div class="reports-container">
-
-            {{-- Desktop: Grid of Cards --}}
-            <div class="d-none d-md-block">
-                <div class="row g-3">
-                    @forelse($reports as $report)
-                        <div class="col-12 col-lg-6 col-xl-4">
-                            <article class="report-card h-100">
-                                <div class="report-card-inner">
-
-                                    <div class="report-image-container">
-                                        @if(!empty($report->image_path))
-                                            <img src="{{ asset('storage/' . $report->image_path) }}" alt="Issue image"
-                                                class="report-image">
-                                        @else
-                                            <div class="report-image-placeholder">
-                                                <i class="bi bi-image"></i>
-                                            </div>
-                                        @endif
+                    {{-- Filters (In its own card) --}}
+                    <div class="card border-0 shadow-sm modern-card mb-4">
+                        <div class="card-body p-3 pb-2">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-lg-8">
+                                    <div class="search-box">
+                                        <i class="bi bi-search search-icon"></i>
+                                        <input type="text" id="searchReports" class="form-control search-input"
+                                            placeholder="Search by ID, description, reporter, or appliance...">
                                     </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <select class="form-select filter-select" id="statusFilter">
+                                        <option value="all" selected>All Status</option>
+                                        <option value="unresolved">Unresolved</option>
+                                        <option value="resolved">Resolved</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{-- Reports Grid/List (No outer card wrapper) --}}
+                    <div class="reports-container">
 
-                                    <div class="report-card-content">
-                                        <header class="report-card-header">
-                                            <div class="d-flex align-items-start justify-content-between mb-2">
-                                                <div class="flex-grow-1 me-2">
-                                                    <h6 class="report-title mb-1">
-                                                        {{ $report->issue_Title }}
-                                                    </h6>
-                                                    <p class="report-subtitle mb-0">
-                                                        {{ $report->building->building_Name ?? 'N/A' }}
-                                                    </p>
+                        {{-- Desktop: Grid of Cards --}}
+                        <div class="d-none d-md-block">
+                            <div class="row g-3">
+                                @forelse($reports as $report)
+                                    <div class="col-12 col-lg-6 col-xl-4">
+                                        <article class="report-card h-100">
+                                            <div class="report-card-inner">
+
+                                                <div class="report-image-container">
+                                                    @if(!empty($report->image_path))
+                                                        <img src="{{ asset('storage/' . $report->image_path) }}" alt="Issue image"
+                                                            class="report-image">
+                                                    @else
+                                                        <div class="report-image-placeholder">
+                                                            <i class="bi bi-image"></i>
+                                                        </div>
+                                                    @endif
                                                 </div>
                                                 <div class="dropdown">
                                                     <button class="btn btn-sm btn-light rounded-circle p-0" type="button"
@@ -312,29 +348,19 @@
                                             </button>
                                         </div>
                                     </div>
+                                    <h6 class="text-muted mb-0">No reports found.</h6>
                                 </div>
-                            </div>
+                            @endforelse
                         </div>
-                    </article>
-                @empty
-                    <div class="py-5 text-center">
-                        <div class="mx-auto mb-3"
-                            style="width:64px;height:64px;border-radius:50%;background:#f8fafc;display:flex;align-items:center;justify-content:center;">
-                            <i class="bi bi-clipboard-x text-muted fs-3"></i>
-                        </div>
-                        <h6 class="text-muted mb-0">No reports found.</h6>
                     </div>
-                @endforelse
-            </div>
-        </div>
 
-        {{-- Pagination --}}
-        <div class="mt-4 d-none d-md-block">
-            @if(method_exists($reports, 'links'))
-                {{ $reports->links() }}
-            @endif
-        </div>
-    </div>
+                    {{-- Pagination --}}
+                    <div class="mt-4 d-none d-md-block">
+                        @if(method_exists($reports, 'links'))
+                            {{ $reports->links() }}
+                        @endif
+                    </div>
+                </div>
 @endsection
 
 @section('scripts')
