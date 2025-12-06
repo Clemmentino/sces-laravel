@@ -1,0 +1,299 @@
+/* ========================================
+   APPLIANCES PAGE - UNIQUE STYLES ONLY
+   (Uses global.css for: .btn-success, .btn-outline-success,
+   .search-box, .search-input, .page-title, .page-subtitle,
+   .stat-card, .modern-form, .form-control, .form-select)
+   ======================================== */
+
+/* Back Button */
+.back-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    transition: all 0.2s ease;
+}
+
+.back-button:hover {
+    background: #f8f9fa;
+    transform: translateX(-2px);
+}
+
+.back-button i {
+    font-size: 1.125rem;
+    color: #495057;
+}
+
+/* Compact Search Override */
+.modern-card.mb-3 .card-body {
+    padding: 0.625rem 0.875rem !important;
+}
+
+.search-input.form-control-sm {
+    height: 36px;
+    font-size: 0.8125rem;
+    padding-left: 2rem;
+}
+
+/* Room Accordion Cards */
+.room-accordion-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+.room-accordion-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.room-accordion-header:hover {
+    background: linear-gradient(135deg, #f1f3f5 0%, #f8f9fa 100%);
+}
+
+.room-accordion-header[aria-expanded="true"] {
+    background: linear-gradient(135deg, #f1f3f5 0%, #f8f9fa 100%);
+    border-bottom-color: #e9ecef;
+}
+
+.room-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(23, 102, 39, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(23, 102, 39);
+    font-size: 1.125rem;
+    flex-shrink: 0;
+}
+
+.room-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.room-subtitle {
+    font-size: 0.8125rem;
+    color: #6c757d;
+}
+
+.appliance-count-badge {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 0.5rem;
+    border-radius: 8px;
+    background: rgba(23, 102, 39, 0.1);
+    border: 1px solid rgba(23, 102, 39, 0.2);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(23, 102, 39);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.collapse-icon {
+    font-size: 1.125rem;
+    color: #6c757d;
+    transition: transform 0.25s ease;
+}
+
+.room-accordion-header[aria-expanded="true"] .collapse-icon {
+    transform: rotate(180deg);
+}
+
+.room-accordion-body {
+    padding: 1.25rem;
+    background: #fff;
+}
+
+/* Appliances Table */
+.appliances-table-wrapper {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+}
+
+.appliances-table {
+    width: 100%;
+    margin-bottom: 0;
+    font-size: 0.875rem;
+}
+
+.appliances-table thead {
+    background: #f8f9fa;
+}
+
+.appliances-table thead th {
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    color: #495057;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.appliances-table tbody tr {
+    border-bottom: 1px solid #f1f3f5;
+    transition: background 0.15s ease;
+}
+
+.appliances-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.appliances-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.appliances-table tbody td {
+    padding: 0.875rem 1rem;
+    vertical-align: middle;
+    color: #495057;
+}
+
+.appliance-icon-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(23, 102, 39, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(23, 102, 39);
+    font-size: 0.9375rem;
+    flex-shrink: 0;
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background: #e9ecef;
+    color: #495057;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.watt-display {
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-on {
+    background: rgba(23, 102, 39, 0.08);
+    color: rgb(23, 102, 39);
+    border: 1px solid rgba(23, 102, 39, 0.2);
+}
+
+.status-on::before,
+.status-off::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-on::before {
+    background-color: rgb(23, 102, 39);
+}
+
+.status-off {
+    background: rgba(220, 53, 69, 0.08);
+    color: #dc3545;
+    border: 1px solid rgba(220, 53, 69, 0.2);
+}
+
+.status-off::before {
+    background-color: #dc3545;
+}
+
+/* Toggle Switch */
+.appliance-toggle-switch {
+    width: 2.5rem;
+    height: 1.25rem;
+    cursor: pointer;
+}
+
+.appliance-toggle-switch:checked {
+    background-color: #2d5a3d;
+    border-color: #2d5a3d;
+}
+
+.appliance-toggle-switch:focus {
+    box-shadow: 0 0 0 0.2rem rgba(45, 90, 61, 0.15);
+}
+
+/* Mobile Cards */
+.appliance-mobile-card {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 0.875rem;
+}
+
+.appliance-mobile-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 0.8125rem;
+}
+
+.detail-label {
+    color: #6c757d;
+}
+
+.detail-value {
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+/* Responsive */
+@media (max-width: 767.98px) {
+    .room-accordion-header {
+        padding: 0.875rem 1rem;
+    }
+
+    .room-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+
+    .room-accordion-body {
+        padding: 0.875rem;
+    }
+
+    .back-button {
+        width: 36px;
+        height: 36px;
+    }
+}
