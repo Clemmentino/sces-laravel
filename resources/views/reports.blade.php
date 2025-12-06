@@ -167,7 +167,7 @@
                                             </div>
                                         </header>
 
-                                        <div class="report-card-meta">
+                                        <div class="report-card-meta border-top">
                                             <div class="meta-item">
                                                 <i class="bi bi-geo-alt"></i>
                                                 <span>{{ $report->room->room_Name ?? 'N/A' }}</span>
