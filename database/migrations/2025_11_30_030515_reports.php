@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id('reportID');
             $table->string('issue_Title');
             $table->text('issue_Description');
+            $table->foreignId('appliance_ID')->references('appliance_ID')->on('appliances');
+            $table->string('category');
             $table->foreignId('building_ID')->references('building_ID')->on('buildings');
             $table->foreignId('room_ID')->references('room_ID')->on('rooms');
             $table->foreignId('user_ID')->references('id')->on('users');

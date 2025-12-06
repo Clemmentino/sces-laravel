@@ -44,8 +44,9 @@ class ReportController extends Controller
         $request->validate([
             'user_ID' => 'required|exists:users,id',
             'issue_Title' => 'required|string|max:255',
+            'category' => 'required|string',
+            'applianceModel' => 'required|string',
             'issue_Description' => 'required|string',
-            'building' => 'required|exists:buildings,building_ID',
             'room_ID' => 'required|exists:rooms,room_ID',
             'image' => 'required|image|mimes:jpeg,jpg,png|max:2048',
         ]);
@@ -57,7 +58,8 @@ class ReportController extends Controller
             'user_ID' => $request->user_ID,
             'issue_Title' => $request->issue_Title,
             'issue_Description' => $request->issue_Description,
-            'building_ID' => $request->building,
+            'category' => $request->category,
+            'model' => $request->applianceModel,
             'room_ID' => $request->room_ID,
             'image_path' => $path,
             'status' => 'Pending',

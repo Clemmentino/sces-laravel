@@ -26,21 +26,29 @@
                             <input type="text" class="form-control" id="reportHeader" name="issue_Title"
                                 placeholder="e.g., Broken light fixture" required>
                         </div>
-
+                        
                         <!-- Appliance Type -->
                         <div class="col-md-6">
-                            <label for="reportAppliance" class="form-label">
-                                Appliance Type <span class="text-danger">*</span>
-                            </label>
-                            <select class="form-select" id="reportAppliance" name="appliance" required>
-                                <option value="" selected disabled>Select appliance</option>
-                                <option value="Aircon">Air conditioner</option>
-                                <option value="Fan">Fan</option>
-                                <option value="Lights">Lights</option>
-                                <option value="TV">Television</option>
-                            </select>
+                          <label for="reportAppliance" class="form-label">
+                            Appliance Type <span class="text-danger">*</span>
+                          </label>
+                          <select class="form-select" id="reportAppliance" name="category" required>
+                            <option value="" selected disabled>Select appliance</option>
+                            <option value="Aircon">Air conditioner</option>
+                            <option value="Fan">Fan</option>
+                            <option value="Lights">Lights</option>
+                            <option value="TV">Television</option>
+                          </select>
                         </div>
-
+                        <!-- Issue Title -->
+                        <div class="col-md-6">
+                            <label for="reportHeader" class="form-label">
+                                Appliance model <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="applianceModel" name="applianceModel"
+                                placeholder="e.g., " required>
+                        </div>
+                        
                         <!-- Description -->
                         <div class="col-12">
                             <label for="reportDescription" class="form-label">

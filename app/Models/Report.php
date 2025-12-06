@@ -15,7 +15,8 @@ class Report extends Model
         'issue_Title',
         'issue_Description',
         'image_path',
-        'building_ID',
+        'category',
+        'model',
         'room_ID',
         'user_ID',
         'status'
@@ -28,7 +29,7 @@ class Report extends Model
 
     public function building()
     {
-        return $this->belongsTo(Building::class, 'building_ID', 'building_ID');
+        return $this->hasOneThrough(Building::class, Rooms::class, 'room_ID', 'building_ID', 'room_ID', 'building_ID');
     }
 
     public function room()
