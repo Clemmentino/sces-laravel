@@ -1,5 +1,5 @@
 <!-- Delete Appliance Modal -->
-<div class="modal fade" id="deleteApplianceModal" tabindex="-1" aria-labelledby="deleteApplianceModalLabel"
+<div class="modal fade" id="deleteReport" tabindex="-1" aria-labelledby="deleteReportModalLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content modern-modal border-0 shadow">
