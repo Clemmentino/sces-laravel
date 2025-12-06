@@ -39,41 +39,64 @@
             </div>
         </div>
 
-        {{-- Stats --}}
-        <div class="row g-3 mb-4">
-            <div class="col-md-4 col-sm-12">
-                <div class="stat-card stat-primary">
-                    <div class="stat-icon">
-                        <i class="bi bi-file-earmark-text-fill"></i>
-                    </div>
-                    <div class="stat-details">
-                        <h3 class="stat-number mb-0">{{ $totalReports ?? $reports->count() }}</h3>
-                        <p class="stat-label mb-0">Total Reports</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 col-sm-6">
-                <div class="stat-card stat-success">
-                    <div class="stat-icon">
-                        <i class="bi bi-check-circle-fill"></i>
-                    </div>
-                    <div class="stat-details">
-                        <h3 class="stat-number mb-0">{{ $resolvedReports ?? 0 }}</h3>
-                        <p class="stat-label mb-0">Resolved</p>
+        <!-- Stats Overview -->
+        <div class="row g-2 mb-2">
+
+            <!-- Card 1 -->
+            <div class="col-4">
+                <div class="card border-0 shadow-sm modern-card h-70">
+                    <div
+                        class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
+                        <!-- Icon -->
+                        <div class="rounded p-1 p-lg-2 bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center mb-1 mb-lg-0"
+                            style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
+                            <i class="bi bi-flag fs-6 fs-lg-4"></i>
+                        </div>
+                        <!-- Text -->
+                        <div>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">{{ $reports->count() }}</h5>
+                            <small class="text-muted d-block text-nowrap" style="font-size: 0.6rem; font-size: 0.8rem;">Total
+                                Report</small>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <div class="stat-card stat-danger">
-                    <div class="stat-icon">
-                        <i class="bi bi-exclamation-triangle-fill"></i>
-                    </div>
-                    <div class="stat-details">
-                        <h3 class="stat-number mb-0">{{ $unresolvedReports ?? 0 }}</h3>
-                        <p class="stat-label mb-0">Unresolved</p>
+
+            <!-- Card 2 -->
+            <div class="col-4">
+                <div class="card border-0 shadow-sm modern-card h-70">
+                    <div
+                        class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
+                        <div class="rounded p-1 p-lg-2 bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center mb-1 mb-lg-0"
+                            style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
+                            <i class="bi bi-flag-fill fs-6 fs-lg-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">2</h5>
+                            <small class="text-muted d-block text-nowrap" style="font-size: 0.6rem; font-size: 0.8rem;">Resolve</small>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Card 3 -->
+            <div class="col-4">
+                <div class="card border-0 shadow-sm modern-card h-70">
+                    <div
+                        class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
+                        <div class="rounded p-1 p-lg-2 bg-danger bg-opacity-10 text-danger d-flex align-items-center justify-content-center mb-1 mb-lg-0"
+                            style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
+                            <i class="bi bi-flag-fill fs-6 fs-lg-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">1</h5>
+                            <small class="text-muted d-block text-nowrap"
+                                style="font-size: 0.6rem; font-size: 0.8rem;">Unresolved</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
         {{-- Filters (In its own card) --}}
@@ -133,15 +156,16 @@
                                                 </div>
                                                 <div class="dropdown">
                                                     <button class="btn btn-sm btn-light rounded-circle p-0" type="button"
-                                                        style="width:32px;height:32px;" id="reportOptions{{ $report->id }}"
+                                                        style="width:32px;height:32px;" id="reportOptions{{ $report->reportID }}"
                                                         data-bs-toggle="dropdown" aria-expanded="false">
                                                         <i class="bi bi-three-dots-vertical"></i>
                                                     </button>
                                                     <ul class="dropdown-menu dropdown-menu-end"
-                                                        aria-labelledby="reportOptions{{ $report->id }}">
+                                                        aria-labelledby="reportOptions{{ $report->reportID }}">
                                                         <li>
                                                             <button type="button" class="dropdown-item" data-bs-toggle="modal"
-                                                                data-bs-target="#viewReport" data-id="{{ $report->id }}">
+                                                                data-bs-target="#viewReport"
+                                                                data-id="{{ $report->reportID }}">
                                                                 <i class="bi bi-eye me-2"></i>View details
                                                             </button>
                                                         </li>
@@ -158,7 +182,7 @@
 
                                             <div class="d-flex align-items-center gap-2 mb-3">
                                                 <span class="report-id-badge">
-                                                    #{{ $report->id }}
+                                                    #{{ $report->reportID }}
                                                 </span>
                                                 <span
                                                     class="status-badge {{ $report->status === 'Resolved' ? 'status-active' : 'status-inactive' }}">
@@ -249,7 +273,7 @@
                                     <div class="pt-3 mt-2 border-top">
                                         <div class="detail-row">
                                             <span class="detail-label">Report ID</span>
-                                            <span class="detail-value">#{{ $report->id }}</span>
+                                            <span class="detail-value">#{{ $report->reportID }}</span>
                                         </div>
                                         <div class="detail-row">
                                             <span class="detail-label">Room</span>

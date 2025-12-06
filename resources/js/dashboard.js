@@ -2,13 +2,11 @@ import './bootstrap';
 import { createApp } from 'vue';
 import PieChartComponent from './components/PieChart.vue';
 import LineChartComponent from './components/LineChart.vue';
-import CalendarWidget from './components/CalendarWidget.vue';
 
 const app = createApp({
     components: {
         PieChartComponent,
         LineChartComponent,
-        CalendarWidget
     },
     data() {
         return {
