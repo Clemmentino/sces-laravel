@@ -1,5 +1,5 @@
 <!-- Delete Appliance Modal -->
-<div class="modal fade" id="reportDeleteModal" tabindex="-1" aria-labelledby="deleteApplianceModalLabel"
+<div class="modal fade" id="deleteReport" tabindex="-1" aria-labelledby="deleteReportModalLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content modern-modal border-0 shadow">
@@ -18,9 +18,9 @@
                     </div>
                 </div>
 
-                <h5 class="fw-bold text-dark mb-1">Delete Report</h5>
+                <h5 class="fw-bold text-dark mb-1">Delete Appliance</h5>
                 <p class="text-muted small mb-1">
-                    Are you sure you want to delete this report?
+                    Are you sure you want to delete this appliance?
                 </p>
                 <p class="text-danger small mb-0">
                     This action cannot be undone.
@@ -29,7 +29,7 @@
                 <div class="mt-3">
                     <span class="badge bg-light text-dark border small px-3 py-2">
                         <i class="bi bi-plug me-1 text-muted"></i>
-                        <span id="deleteReportTitle">Selected report</span>
+                        <span id="deleteApplianceName">Selected appliance</span>
                     </span>
                 </div>
             </div>
@@ -40,10 +40,10 @@
                     Cancel
                 </button>
 
-                <form id="deleteReportForm" method="POST" class="d-inline" action="">
+                <form id="deleteApplianceForm" method="POST" class="d-inline">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" form="deleteReportForm" class="btn btn-danger px-4 rounded-3">
+                    <button type="submit" class="btn btn-danger px-4 rounded-3">
                         Delete
                     </button>
                 </form>

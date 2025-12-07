@@ -41,7 +41,6 @@
             <img src="{{ asset('images/SCES-solo.png') }}" alt="Logo" width="32" height="32">
             <span class="fw-bold text-dark">SCES</span>
         </a>
-        
         <button class="btn btn-light border-0" id="mobileSidebarTrigger">
             <i class="bi bi-list fs-2 text-success"></i> <!-- Large Hamburger Icon -->
         </button>
