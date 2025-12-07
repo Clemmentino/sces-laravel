@@ -38,6 +38,20 @@
                 </button>
             </div>
         </div>
+        <!-- Alerts -->
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i> {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
 
         <!-- Stats Overview -->
         <div class="row g-2 mb-2">
@@ -137,7 +151,7 @@
 
             {{-- Desktop: Grid of Cards --}}
             <div class="d-none d-md-block">
-                <div class="row g-3">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
                     @forelse($reports as $report)
                         <div class="col-12 col-lg-6 col-xl-4">
                             <article class="report-card h-100">

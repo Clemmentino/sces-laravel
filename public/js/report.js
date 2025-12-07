@@ -59,6 +59,13 @@ document.addEventListener('DOMContentLoaded', function () {
             form.action = `/report/destroy/${reportID}`; // Set form action URL
         });
     }
+    const statusFilter = document.getElementById('statusFilter');
+    if (statusFilter) {
+        statusFilter.addEventListener('change', function () {
+            var form = this.form;
+            form.submit();
+        });
+    }
 
     
 });

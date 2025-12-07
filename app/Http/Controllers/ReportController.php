@@ -40,7 +40,7 @@ class ReportController extends Controller
         $resolveCount = $resolve->count();
         $unresolve = Report::query()->where('status', 'Unresolved')->get();
         $unresolveCount = $unresolve->count();
-
+        
         return view('reports', [
             'buildings' => $buildings,
             'reports' => $reports,
@@ -72,6 +72,15 @@ class ReportController extends Controller
         $building = Building::find($request->building_ID);
         $room = Rooms::find($request->room_ID);
         $appliance = Appliance::find($request->appliance_ID);
+
+        $existingReport = Report::where('appliance_ID', $appliance->appliance_ID)
+        ->where('room_ID', $room->room_ID)
+        ->where('status', 'Unresolved')
+        ->first();
+
+        if ($existingReport) {
+            return redirect()->back()->with('error', 'An unresolved report for this appliance in this room already exists.');
+        }
 
         $request->validate([
             // 'user_ID' => 'required|exists:users,id',
