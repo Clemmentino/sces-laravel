@@ -8,7 +8,7 @@
 
 @section('content')
     <!-- 1. Back Button Row -->
-    <div class="mb-3 d-flex align-items-center">
+    <div class="mb-3 d-flex align-items-center" id="backbutton">
         <a href="{{ route('control.index') }}"
             class="btn btn-light border shadow-sm d-inline-flex align-items-center justify-content-center"
             style="width: 40px; height: 40px; border-radius: 8px;">

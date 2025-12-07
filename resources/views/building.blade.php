@@ -157,7 +157,6 @@
 @endsection
 
 @section('scripts')
-    @include('partials.modals.accountModal.logoutWarning')
     @include('partials.modals.buildingModals.addBuilding')
     @include('partials.modals.buildingModals.editBuilding')
     @include('partials.modals.buildingModals.deleteBuilding')

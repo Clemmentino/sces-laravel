@@ -134,5 +134,4 @@
 
 @section('scripts')
     @include('partials.modals.scheduleModals.addSchedule')
-    @include('partials.modals.accountModal.logoutWarning')
 @endsection

@@ -153,7 +153,7 @@
 @endsection
 
 @section('scripts')
-    @include('partials.modals.accountModal.logoutWarning')
+
     @include('partials.modals.accountModal.editInfoAccount')
     @include('partials.modals.accountModal.editProfileAccount')
 @endsection

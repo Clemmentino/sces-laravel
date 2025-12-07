@@ -118,7 +118,7 @@
 
 @section('scripts')
     @include('partials.modals.ControlPanelModals.addAppliance')
-    @include('partials.modals.accountModal.logoutWarning')
+
     <script>
         function toggleAppliance(id) {
             console.log('Toggling appliance ' + id);
