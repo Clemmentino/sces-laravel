@@ -1,5 +1,5 @@
 <!-- VIEW REPORT MODAL -->
-<div class="modal fade" id="viewReport" tabindex="-1" aria-labelledby="viewReportLabel" aria-hidden="true">
+<div class="modal fade" id="viewReportModal" tabindex="-1" aria-labelledby="viewReportLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
     <div class="modal-content modern-modal">
       <div class="modal-header">
@@ -10,9 +10,9 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <form class="modern-form" method="POST" action="#">
+        <form class="modern-form" id="updateReport" method="POST" action="">
           @csrf
-          @method('PUT')
+          @method('PATCH')
           
           <!-- Report Information -->
           <div class="info-section mb-4">
@@ -20,23 +20,36 @@
             <div class="row g-3">
               <div class="col-md-6">
                 <label class="form-label">Report ID</label>
-                <div class="info-display">#001</div>
+                <input type="text"class="form-control info-display" name="reportID" id="reportID" disabled>
               </div>
               <div class="col-md-6">
                 <label class="form-label">Date Reported</label>
-                <div class="info-display">October 13, 2025</div>
+                <input type="text" class="form-control info-display" name="created_at" id="reportCreated" disabled>
               </div>
               <div class="col-12">
                 <label class="form-label">Issue Title</label>
-                <div class="info-display">Broken light fixture</div>
+                <input type="text" class="form-control info-display" name="issue_Title" id="issueTitle" disabled>
               </div>
-              <div class="col-md-6">
+              <div class="col-md-12">
                 <label class="form-label">Reported By</label>
-                <div class="info-display"><i class="bi bi-person-circle me-2"></i>Mark Jhon</div>
+                <div class="input-group">
+                <i class="bi bi-person-circle input-group-text"></i>  
+                <input type="text" class="form-control info-display" name="reportedBy" id="reportedBy" disabled>
+                </div>
               </div>
               <div class="col-md-6">
                 <label class="form-label">Appliance</label>
-                <div class="info-display"><i class="bi bi-lightbulb me-2"></i>Lights</div>
+                <div class="input-group">
+                  <i class="bi bi-lightbulb input-group-text"></i>
+                  <input type="text" class="form-control info-display" name="appliance" id="model" disabled>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Category</label>
+                <div class="input-group">
+                  <i class="bi bi-ui-checks-grid input-group-text"></i>
+                  <input type="text" class="form-control info-display" name="applianceCategory" id="applianceCategory" disabled>
+                </div>
               </div>
             </div>
           </div>
@@ -45,17 +58,17 @@
           <div class="info-section mb-4">
             <h6 class="info-section-title">Location Details</h6>
             <div class="row g-3">
-              <div class="col-md-4">
+              <div class="col-12">
                 <label class="form-label">Building</label>
-                <div class="info-display">Academic Building</div>
+                <input type="text" class="form-control info-display" name="building" id="building" disabled>
               </div>
-              <div class="col-md-4">
+              <div class="col-md-6">
                 <label class="form-label">Floor</label>
-                <div class="info-display">Ground Floor</div>
+                <input type="text" class="form-control info-display" name="floor" id="roomFloor" disabled>
               </div>
-              <div class="col-md-4">
+              <div class="col-md-6">
                 <label class="form-label">Room</label>
-                <div class="info-display">Room 101</div>
+                <input type="text" class="form-control info-display" name="room" id="room" disabled>
               </div>
             </div>
           </div>
@@ -63,9 +76,7 @@
           <!-- Issue Description -->
           <div class="mb-4">
             <label class="form-label">Issue Description</label>
-            <div class="description-box">
-              The lights in the classroom are not working properly. Multiple bulbs are flickering and some are completely dead.
-            </div>
+            <textarea type="text-area" class="form-control info-display" name="description" id="description" disabled></textarea>
           </div>
 
           <!-- Status Update -->
@@ -73,14 +84,11 @@
             <div class="col-12">
               <label for="reportStatus" class="form-label">Update Status <span class="text-danger">*</span></label>
               <select class="form-select" id="reportStatus" name="status">
-                <option value="unresolved" selected>Unresolved</option>
-                <option value="resolved">Resolved</option>
+                <option value="Unresolved" selected>Unresolved</option>
+                <option value="Resolved">Resolved</option>
               </select>
             </div>
-            <div class="col-12">
-              <label for="notes" class="form-label">Resolution Notes (Optional)</label>
-              <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Add notes about the resolution or repair work done..."></textarea>
-            </div>
+            
           </div>
         </form>
       </div>
@@ -88,7 +96,7 @@
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
           <i class="bi bi-x-circle me-1"></i>Close
         </button>
-        <button type="submit" class="btn btn-success">
+        <button type="submit" form="updateReport" class="btn btn-success">
           <i class="bi bi-check-circle me-1"></i>Update Report
         </button>
       </div>

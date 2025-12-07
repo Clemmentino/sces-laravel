@@ -35,7 +35,7 @@
         <!-- Search Bar (Compact) -->
         <div class="card border-0 shadow-sm modern-card mb-4">
             <div class="card-body p-3">
-                <form action="{{ route('buildings.index') }}" method="GET" class="d-flex gap-3">
+                <form action="{{ route('buildings.index') }}" method="GET" class="d-flex gap-2">
                     <div class="position-relative flex-grow-1">
                         <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
                         <input type="text" name="search" class="form-control ps-5" placeholder="Search..."
@@ -157,7 +157,6 @@
 @endsection
 
 @section('scripts')
-    @include('partials.modals.accountModal.logoutWarning')
     @include('partials.modals.buildingModals.addBuilding')
     @include('partials.modals.buildingModals.editBuilding')
     @include('partials.modals.buildingModals.deleteBuilding')

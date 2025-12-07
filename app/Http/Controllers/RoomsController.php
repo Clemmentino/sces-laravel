@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Building;
 use App\Models\Rooms;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 use Illuminate\Support\Facades\Log;
 
@@ -35,9 +37,30 @@ class RoomsController extends Controller
         if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to create users.');
         }
+
+        $building = Building::findOrFail($request->buildingID);
+
+        if ($request->addRoomFloor > $building->total_Floors) {
+            return redirect()->back()->with('error', 'The floor number cannot exceed the total number of floors in the building.');
+        }
+        
+        
+        $roomCount = Rooms::where('building_ID', $request->buildingID)->count();
+
+        if ($roomCount >= $building->total_Rooms) {
+            return redirect()->back()->with('error', 'The room limit for this building has been reached.');
+        }
+
         $request->validate([
             'buildingID' => 'required',
-            'addRoomName' => 'required|string|max:255',
+            'addRoomName' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('rooms', 'room_Name')->where(function ($query) use ($request) {
+                    return $query->where('building_ID', $request->buildingID);
+                }),
+            ],
             'addRoomNumber'=>'required|integer',
             'addRoomFloor'=>'required|integer',
         ]);
@@ -90,22 +113,36 @@ class RoomsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $roomID)
+    public function update(Request $request,Rooms $room)
     {
         // 0. Authorize the action
         if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to update rooms.');
         }
+
+        $building = Building::findOrFail($room->building_ID);
+
+        if ($request->editFloor > $building->total_Floors) {
+            return redirect()->back()->with('error', 'The floor number cannot exceed the total number of floors in the building.');
+        }
+        
         $request->validate([
-            'editRoomName' => 'required|string|max:255',
+            'editRoomName' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('rooms', 'room_Name')->ignore($room->room_ID, 'room_ID')->where(function ($query) use ($room) {
+                    return $query->where('building_ID', $room->building_ID);
+                }),
+            ],
             'editRoomNum'=>'required|integer',
             'editFloor'=>'required|integer',
         ]);
-        $room = Rooms::find($roomID);
-        $room->room_Name = $request->editRoomName;
-        $room->room_Num = $request->editRoomNum;
-        $room->floor = $request->editFloor;
-        $room->save();
+        $room->update([
+            'room_Name' => $request->editRoomName,
+            'room_Num' => $request->editRoomNum,
+            'floor' => $request->editFloor,
+        ]);
 
         // 3. Redirect back with success
         return redirect()->back()->with('success', 'Room updated successfully!');
@@ -120,14 +157,13 @@ class RoomsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($roomID)
+    public function destroy($room)
     {
         // 0. Authorize the action
         if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to delete rooms.');
         }
-        $room = Rooms::find($roomID);
-        $room->delete();
+        Rooms::destroy($room);
 
         // 3. Redirect back with success
         return redirect()->back()->with('success', 'Room deleted successfully!');

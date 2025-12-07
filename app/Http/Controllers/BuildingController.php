@@ -44,7 +44,7 @@ class BuildingController extends Controller
             return redirect()->back()->with('error', 'You are not authorized to create users.');
         }
         $request->validate([
-            'addBuildingName' => 'required|string|max:255',
+            'addBuildingName' => 'required|string|max:255|unique:buildings,building_Name',
             'addBuildingFloors'=>'required|integer',
             'addBuildingRooms'=>'required|integer',
         ]);

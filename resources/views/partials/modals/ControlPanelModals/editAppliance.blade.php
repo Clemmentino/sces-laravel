@@ -24,7 +24,7 @@
                             <label for="editApplianceName" class="form-label">
                                 Appliance Model <span class="text-danger">*</span>
                             </label>
-                            <input type="text" class="form-control" id="editApplianceName" name="appliance" required>
+                            <input type="text" class="form-control" id="editApplianceName" name="model" required>
                         </div>
 
                         <!-- Category -->

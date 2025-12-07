@@ -109,5 +109,6 @@
 
 {{-- Mobile Overlay --}}
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
+@include('partials.modals.accountModal.logoutWarning')
 
 

@@ -26,19 +26,6 @@
     box-shadow: 0 0 0 0.25rem rgba(45, 90, 61, 0.25);
 }
 
-.btn-outline-success {
-    color: #2d5a3d;
-    border-color: #2d5a3d;
-    padding: 7px 21px;
-    font-size: 0.875rem;
-}
-
-.btn-outline-success:hover {
-    background-color: #2d5a3d;
-    border-color: #2d5a3d;
-    color: #fff;
-}
-
 
 @media (max-width: 767.98px) {
     form.d-flex {

@@ -9,7 +9,7 @@
             </div>
 
             <div class="modal-body">
-                <form method="POST" id="editRoomForm" class="modern-form">
+                <form action="" method="POST" id="editRoomForm" class="modern-form">
                     @csrf
                     @method('PATCH')
 
