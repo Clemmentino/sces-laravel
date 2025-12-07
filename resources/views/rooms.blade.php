@@ -10,7 +10,7 @@
     <div class="card-section active" id="roomsPanel">
 
         <!-- 1. Back Button Row (Isolated at the very top) -->
-        <div class="mb-3 d-flex align-items-center" id="backbutton">
+        <div class="mb-3 d-flex align-items-center">
             <a href="{{ route('buildings.index') }}"
                class="btn btn-light border shadow-sm d-inline-flex align-items-center justify-content-center"
                style="width: 40px; height: 40px; border-radius: 8px; z-index: 1050; position: relative;">
@@ -152,7 +152,7 @@
 @endsection
 
 @section('scripts')
-
+    @include('partials.modals.accountModal.logoutWarning')
     @include('partials.modals.buildingModals.registerRooms')
     @include('partials.modals.buildingModals.editrooms')
     @include('partials.modals.buildingModals.deleteRoom')

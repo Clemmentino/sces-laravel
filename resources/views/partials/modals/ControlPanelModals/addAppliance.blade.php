@@ -46,7 +46,7 @@
                             <label for="applianceModel" class="form-label">
                                 Appliance Model <span class="text-danger">*</span>
                             </label>
-                            <input type="text" class="form-control" id="applianceModel" name="model"
+                            <input type="text" class="form-control" id="applianceModel" name="appliance"
                                 placeholder="e.g., Samsung AC‑2000" required>
                         </div>
 

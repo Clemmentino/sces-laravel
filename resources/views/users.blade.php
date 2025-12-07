@@ -227,5 +227,6 @@
     @include('partials.modals.usersModal.addUser')
     @include('partials.modals.usersModal.editUser')
     @include('partials.modals.usersModal.deleteUser')
+    @include('partials.modals.accountModal.logoutWarning')
     <script src="{{ asset('js/users.js') }}" defer></script>
 @endsection

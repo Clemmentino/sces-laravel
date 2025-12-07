@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('rooms', function (Blueprint $table) {
             $table->id('room_ID');
-            $table->foreignId('building_ID')->references('building_ID')->on('buildings')->constrained('buildings')->cascadeOnDelete();
+            $table->foreignId('building_ID')->references('building_ID')->on('buildings');
             $table->string('room_Name');
             $table->integer('room_Num');
             $table->integer('floor');

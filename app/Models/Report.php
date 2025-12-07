@@ -9,26 +9,17 @@ class Report extends Model
 {
     use HasFactory;
     protected $table = 'reports';
-    protected $primaryKey = 'reportID';
+    protected $primaryKey = 'report_ID';
 
     protected $fillable = [
         'issue_Title',
         'issue_Description',
         'image_path',
         'category',
-        'appliance_ID',
-        'appliance_Category',
+        'model',
         'room_ID',
         'user_ID',
-        'status',
-        
-        //snapshots
-        'building_Name',
-        'floor',
-        'room_Name',
-        
-        'appliance_Model',
-        'user_Name',
+        'status'
     ];
 
     public function user()
@@ -44,9 +35,5 @@ class Report extends Model
     public function room()
     {
         return $this->belongsTo(Rooms::class, 'room_ID', 'room_ID');
-    }
-    public function appliance()
-    {
-        return $this->belongsTo(Appliance::class, 'appliance_ID', 'appliance_ID');
     }
 }

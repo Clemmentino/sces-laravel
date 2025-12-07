@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Building;
 use App\Models\Rooms;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -91,7 +90,7 @@ class RoomsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request,Rooms $room)
+    public function update(Request $request, $roomID)
     {
         // 0. Authorize the action
         if (Auth::user()->roleRelation->role !== 'Admin') {
@@ -102,11 +101,11 @@ class RoomsController extends Controller
             'editRoomNum'=>'required|integer',
             'editFloor'=>'required|integer',
         ]);
-        $room->update([
-            'room_Name' => $request->editRoomName,
-            'room_Num' => $request->editRoomNum,
-            'floor' => $request->editFloor,
-        ]);
+        $room = Rooms::find($roomID);
+        $room->room_Name = $request->editRoomName;
+        $room->room_Num = $request->editRoomNum;
+        $room->floor = $request->editFloor;
+        $room->save();
 
         // 3. Redirect back with success
         return redirect()->back()->with('success', 'Room updated successfully!');
@@ -121,13 +120,14 @@ class RoomsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($room)
+    public function destroy($roomID)
     {
         // 0. Authorize the action
         if (Auth::user()->roleRelation->role !== 'Admin') {
             return redirect()->back()->with('error', 'You are not authorized to delete rooms.');
         }
-        Rooms::destroy($room);
+        $room = Rooms::find($roomID);
+        $room->delete();
 
         // 3. Redirect back with success
         return redirect()->back()->with('success', 'Room deleted successfully!');

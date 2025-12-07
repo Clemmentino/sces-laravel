@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-        
+
     // --- Edit Appliance Modal Logic ---
     var editModal = document.getElementById('editApplianceModal');
     if (editModal) {

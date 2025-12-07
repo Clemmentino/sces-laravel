@@ -16,12 +16,5 @@ class ApplianceUsageLog extends Model
         'end_time',
         'duration',
         'energy_consumed_wh',
-        'snapshot_appliance_Model'
-        
     ];
-
-    public function appliance()
-    {
-        return $this->belongsTo(Appliance::class, 'appliance_ID', 'appliance_ID');
-    }
 }

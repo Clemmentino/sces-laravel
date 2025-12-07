@@ -22,16 +22,6 @@ class Rooms extends Model
         return $this->belongsTo(Building::class, 'building_ID', 'building_ID');
     }
 
-    // protected static function boot()
-    // {
-    //     parent::boot();
-
-    //     static::deleting(function ($room) {
-    //         // Delete all related appliances when a room is deleted
-    //         $room->appliances()->delete();
-    //     });
-    // }
-
     public function appliances()
     {
         return $this->hasMany(Appliance::class, 'room_ID', 'room_ID');
