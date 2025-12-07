@@ -25,6 +25,7 @@
         "@fullcalendar/timegrid": "^6.1.19",
         "@fullcalendar/vue3": "^6.1.19",
         "chart.js": "^4.5.1",
+        "fullcalendar": "^6.1.19",
         "vue": "^3.5.24"
     }
 }

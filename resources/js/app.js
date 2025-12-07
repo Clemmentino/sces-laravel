@@ -3,6 +3,7 @@ import { createApp } from 'vue';
 import axios from 'axios';
 
 
+
 const app = createApp({
     data() {
         return {
@@ -49,5 +50,5 @@ const app = createApp({
     }
 });
 
-app.component('calendar-component', CalendarComponent);
+
 app.mount('#login-app');

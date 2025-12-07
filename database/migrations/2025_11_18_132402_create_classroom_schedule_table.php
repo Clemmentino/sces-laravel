@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('room_ID')->references('room_ID')->on('rooms')->constrained('rooms')->cascadeOnDelete();
             $table->string('course_Code');
             $table->string('instructor_Name');
-            $table->enum('day_of_week',['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
+            $table->json('days_of_week');
             $table->time('start_time');
             $table->time('end_time');
             $table->timestamps();

@@ -20,7 +20,7 @@
 
             <!-- Modal Body (Form) -->
             <div class="modal-body p-4">
-                <form class="modern-form" action="" method="POST">
+                <form class="modern-form" action="{{ route('schedule.store') }}" method="POST">
                     <!-- Add your route here -->
                     @csrf
                     <div class="row g-3">
@@ -39,17 +39,21 @@
                         <!-- Building & Room -->
                         <div class="col-md-6">
                             <label for="buildingName" class="form-label">Building</label>
-                            <select class="form-select form-select-custom" name="building_id" required>
-                                <option selected disabled value="">Select Building</option>
-                                <option value="1">Academic Building</option>
-                                <option value="2">Science Complex</option>
+                            <select class="form-select form-select-custom" id="buildingName" name="building_id" required>
+                                <option value="" selected disabled>Select building</option>
+                                @foreach ( $buildings as $building )
+                                    <option value="{{ $building->building_ID }}">{{ $building->building_Name }}</option>
+                                @endforeach
                                 <!-- Loop buildings here dynamically if needed -->
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label for="classroom" class="form-label">Classroom</label>
-                            <input type="text" class="form-control" name="room" id="classroom"
-                                placeholder="e.g., Room 101" required>
+                            <label for="inputRoom" class="form-label">
+                                Room <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="inputRoom" name="room_ID" required>
+                                <option value="" selected disabled>Select room</option>
+                            </select>
                         </div>
 
                         <!-- Schedule Days -->
@@ -58,7 +62,7 @@
                             <div class="day-selector d-flex flex-wrap gap-2">
                                 @foreach(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as $day)
                                     <div class="form-check day-check">
-                                        <input class="form-check-input" type="checkbox" name="days[]" value="{{ $day }}"
+                                        <input class="form-check-input" type="checkbox" name="days_of_week[]" value="{{ $day }}"
                                             id="day{{ $day }}">
                                         <label class="form-check-label" for="day{{ $day }}">{{ $day }}</label>
                                     </div>
@@ -90,3 +94,43 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const buildingSelect = document.getElementById('buildingName');
+        const roomSelect = document.getElementById('inputRoom');
+        const applianceSelect = document.getElementById('appliance_ID');
+        
+
+        // Dynamic rooms by building
+        buildingSelect.addEventListener('change', function() {
+            const buildingId = this.value;
+            roomSelect.innerHTML = '<option value="" selected disabled>Loading...</option>';
+
+            if (buildingId) {
+                fetch(`/get-rooms/${buildingId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        roomSelect.innerHTML =
+                            '<option value="" selected disabled>Select room</option>';
+                        data.forEach(room => {
+                            const option = document.createElement('option');
+                            option.value = room.room_ID;
+                            option.textContent = room.room_Name;
+                            roomSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Error fetching rooms:', error);
+                        roomSelect.innerHTML =
+                            '<option value="" selected disabled>Error loading rooms</option>';
+                    });
+            } else {
+                roomSelect.innerHTML =
+                    '<option value="" selected disabled>Select room</option>';
+            }
+        });
+        
+        
+    });
+</script>
