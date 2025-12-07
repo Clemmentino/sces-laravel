@@ -12,9 +12,9 @@ return new class extends Migration
             $table->id('appliance_ID');
             $table->foreignId('room_ID')
                   ->references('room_ID')
-                  ->on('rooms');
-            $table->string('appliance');
-            $table->string('category');  // ADDED - No separate table neede
+                  ->on('rooms')->constrained('rooms')->cascadeOnDelete();
+            $table->string('model');
+            $table->string('category');
             $table->decimal('rated_watt', 8, 2);
             $table->enum('status', ['OFF', 'ON','Maintenance','Offline']);
             $table->timestamp('last_turned_on_at')->nullable();

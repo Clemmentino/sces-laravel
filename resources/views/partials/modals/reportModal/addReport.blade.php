@@ -14,8 +14,8 @@
                 <form class="modern-form" id="addReportForm" method="POST" action="{{ route('reports.store') }}"
                     enctype="multipart/form-data">
                     @csrf
-
-                    <input type="hidden" name="user_ID" value="{{ Auth::id() }}">
+                   {!! csrf_field() !!}
+                    {{-- <input type="hidden" name="user_ID" value="{{ Auth::id() }}"> --}}
 
                     <div class="row g-3">
                         <!-- Issue Title -->
@@ -26,44 +26,12 @@
                             <input type="text" class="form-control" id="reportHeader" name="issue_Title"
                                 placeholder="e.g., Broken light fixture" required>
                         </div>
-                        
-                        <!-- Appliance Type -->
-                        <div class="col-md-6">
-                          <label for="reportAppliance" class="form-label">
-                            Appliance Type <span class="text-danger">*</span>
-                          </label>
-                          <select class="form-select" id="reportAppliance" name="category" required>
-                            <option value="" selected disabled>Select appliance</option>
-                            <option value="Aircon">Air conditioner</option>
-                            <option value="Fan">Fan</option>
-                            <option value="Lights">Lights</option>
-                            <option value="TV">Television</option>
-                          </select>
-                        </div>
-                        <!-- Issue Title -->
-                        <div class="col-md-6">
-                            <label for="reportHeader" class="form-label">
-                                Appliance model <span class="text-danger">*</span>
-                            </label>
-                            <input type="text" class="form-control" id="applianceModel" name="applianceModel"
-                                placeholder="e.g., " required>
-                        </div>
-                        
-                        <!-- Description -->
-                        <div class="col-12">
-                            <label for="reportDescription" class="form-label">
-                                Issue Description <span class="text-danger">*</span>
-                            </label>
-                            <textarea class="form-control" id="reportDescription" name="issue_Description" rows="4"
-                                placeholder="Provide detailed information about the issue" required></textarea>
-                        </div>
-
                         <!-- Building -->
                         <div class="col-md-6">
                             <label for="inputBuilding" class="form-label">
                                 Building <span class="text-danger">*</span>
                             </label>
-                            <select class="form-select" id="inputBuilding" name="building" required>
+                            <select class="form-select" id="inputBuilding" name="building_ID" required>
                                 <option value="" selected disabled>Select building</option>
                                 @foreach ($buildings as $building)
                                     <option value="{{ $building->building_ID }}">{{ $building->building_Name }}</option>
@@ -80,6 +48,26 @@
                                 <option value="" selected disabled>Select room</option>
                             </select>
                         </div>
+
+                        <!-- Appliance Type -->
+                        <div class="col-md-6">
+                            <label for="reportAppliance" class="form-label">
+                                Appliance Model <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="appliance_ID" name="appliance_ID" required>
+                                <option value="" selected disabled>Select appliance</option>
+                            </select>
+                        </div>
+                        <!-- Description -->
+                        <div class="col-12">
+                            <label for="reportDescription" class="form-label">
+                                Issue Description <span class="text-danger">*</span>
+                            </label>
+                            <textarea class="form-control" id="reportDescription" name="issue_Description" rows="4"
+                                placeholder="Provide detailed information about the issue" required></textarea>
+                        </div>
+
+
 
                         <!-- Image upload + preview -->
                         <div class="col-md-6">
@@ -119,14 +107,15 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         const buildingSelect = document.getElementById('inputBuilding');
         const roomSelect = document.getElementById('inputRoom');
+        const applianceSelect = document.getElementById('appliance_ID');
         const imageInput = document.getElementById('reportImage');
         const imagePreview = document.getElementById('imagePreview');
 
         // Dynamic rooms by building
-        buildingSelect.addEventListener('change', function () {
+        buildingSelect.addEventListener('change', function() {
             const buildingId = this.value;
             roomSelect.innerHTML = '<option value="" selected disabled>Loading...</option>';
 
@@ -153,9 +142,39 @@
                     '<option value="" selected disabled>Select room</option>';
             }
         });
+        
+        // Dynamic appliances by room
+        roomSelect.addEventListener('change', function() {
+          const roomId = this.value;
+          applianceSelect.innerHTML = '<option value="" selected disabled>Loading...</option>';
+
+          if (roomId) {
+            fetch(`/get-appliances/${roomId}`)
+              .then(response => response.json())
+              .then(data =>{
+                 applianceSelect.innerHTML =
+                 '<option value="" selected disabled>Select appliance</option>';
+                 data.forEach(appliance => {
+                   const option = document.createElement('option');
+                   option.value = appliance.appliance_ID;
+                   option.textContent = appliance.model;
+                   applianceSelect.appendChild(option);
+                 });
+              })
+              .catch(error => {
+                console.error('Error fetching appliances:', error);
+                applianceSelect.innerHTML =
+                  '<option value="" selected disabled>Error loading appliances</option>';
+              });
+          }else{
+
+            roomSelect.innerHTML =
+                '<option value="" selected disabled>Select room</option>';
+          }
+        });
 
         // Simple image preview
-        imageInput.addEventListener('change', function () {
+        imageInput.addEventListener('change', function() {
             const file = this.files && this.files[0];
             if (!file) {
                 imagePreview.innerHTML = `
@@ -167,7 +186,7 @@
             }
 
             const reader = new FileReader();
-            reader.onload = function (e) {
+            reader.onload = function(e) {
                 imagePreview.innerHTML = `
                 <img src="${e.target.result}"
                      alt="Report image preview"

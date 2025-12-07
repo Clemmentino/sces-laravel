@@ -7,10 +7,8 @@
 @endsection
 
 @section('content')
-<div class="card-section active" id="appliances">
-
-    {{-- Back Button --}}
-    <div class="mb-3">
+    <!-- 1. Back Button Row -->
+    <div class="mb-3 d-flex align-items-center" id="backbutton">
         <a href="{{ route('control.index') }}"
            class="btn btn-light border-0 shadow-sm d-inline-flex align-items-center justify-content-center back-button">
             <i class="bi bi-arrow-left"></i>
@@ -24,6 +22,11 @@
                 <h4 class="page-title mb-1">{{ $buildingName }}</h4>
                 <p class="page-subtitle mb-0">Manage appliances within this building's rooms</p>
             </div>
+            @if (auth()->user()->hasRole(['Admin']))
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addAppliance">
+                    <i class="bi bi-plus-circle me-2"></i>Add Appliance
+                </button>
+            @endif
         </div>
     </div>
 
@@ -45,8 +48,7 @@
                     <input type="text" name="search" class="form-control search-input ps-5"
                            placeholder="Search room name..." value="{{ $search ?? '' }}">
                 </div>
-                <button type="submit" class="btn btn-outline-success">Search
-                </button>
+                <button type="submit" class="btn btn-outline-success"><i class="bi bi-search me-1"></i>Search</button>
             </form>
         </div>
     </div>
@@ -78,77 +80,66 @@
                             </span>
                             <i class="bi bi-chevron-down collapse-icon"></i>
                         </div>
-                    </div>
-                </div>
-
-                {{-- Accordion Body --}}
-                <div id="collapse{{ $room->room_ID }}"
-                     class="collapse room-accordion-collapse">
-                    <div class="room-accordion-body">
-
-                        {{-- Desktop Table --}}
-                        <div class="d-none d-md-block">
-                            <div class="appliances-table-wrapper">
-                                <table class="appliances-table">
-                                    <thead>
+                    </button>
+                </h2>
+                <div id="collapse{{ $room->room_ID }}" class="accordion-collapse collapse"
+                    aria-labelledby="heading{{ $room->room_ID }}" data-bs-parent="#roomsAccordion">
+                    <div class="accordion-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Model</th>
+                                        <th>Category</th>
+                                        <th>Rated Watt</th>
+                                        <th>Status</th>
+                                        <th>Power</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($room->appliances as $appliance)
                                         <tr>
-                                            <th>Appliance</th>
-                                            <th>Category</th>
-                                            <th>Rated Watt</th>
-                                            <th>Status</th>
-                                            <th class="text-center">Power</th>
-                                            <th class="text-end">Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @forelse ($room->appliances as $appliance)
-                                            <tr>
-                                                <td>
-                                                    <div class="d-flex align-items-center gap-2">
-                                                        <div class="appliance-icon-small">
-                                                            <i class="bi bi-plug"></i>
-                                                        </div>
-                                                        <span class="fw-semibold">{{ $appliance->appliance }}</span>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span class="category-tag">{{ $appliance->category }}</span>
-                                                </td>
-                                                <td>
-                                                    <span class="watt-display">{{ $appliance->rated_watt }}W</span>
-                                                </td>
-                                                <td>
-                                                    <span id="status-badge-{{ $appliance->appliance_ID }}"
-                                                          class="status-badge {{ $appliance->status == 'ON' ? 'status-on' : 'status-off' }}">
-                                                        {{ $appliance->status }}
-                                                    </span>
-                                                </td>
-                                                <td class="text-center">
-                                                    <div class="form-check form-switch d-inline-block">
-                                                        <input class="form-check-input appliance-toggle-switch"
-                                                               type="checkbox" role="switch"
-                                                               id="switch_{{ $appliance->appliance_ID }}"
-                                                               data-id="{{ $appliance->appliance_ID }}"
-                                                               {{ $appliance->status == 'ON' ? 'checked' : '' }}>
-                                                    </div>
-                                                </td>
-                                                <td class="text-end">
-                                                    <div class="btn-group btn-group-sm">
-                                                        <button class="btn btn-outline-success edit-appliance-btn"
-                                                                data-bs-toggle="modal"
-                                                                data-bs-target="#editApplianceModal"
-                                                                data-id="{{ $appliance->appliance_ID }}"
-                                                                data-name="{{ $appliance->appliance }}"
-                                                                data-category="{{ $appliance->category }}"
-                                                                data-watt="{{ $appliance->rated_watt }}">
-                                                            <i class="bi bi-pencil"></i> Edit
+                                            <td data-label="Appliance">{{ $appliance->model }}</td>
+                                            <td data-label="Category">{{ $appliance->category }}</td>
+                                            <td data-label="Rated Watt">{{ $appliance->rated_watt }}W</td>
+                                            <td data-label="Status">
+                                                <span id="status-badge-{{ $appliance->appliance_ID }}"
+                                                    class="badge bg-{{ $appliance->status == 'ON' ? 'success' : 'danger' }}">
+                                                    {{ $appliance->status }}
+                                                </span>
+                                            </td>
+                                            <td data-label="Power">
+                                                <!-- Toggle Switch -->
+                                                <div class="form-check form-switch ps-5 ms-1 me-3">
+                                                    <input class="form-check-input appliance-toggle-switch fs-5"
+                                                        type="checkbox" role="switch"
+                                                        id="switch_{{ $appliance->appliance_ID }}"
+                                                        data-id="{{ $appliance->appliance_ID }}"
+                                                        {{ $appliance->status == 'ON' ? 'checked' : '' }}>
+                                                </div>
+                                            </td>
+                                            <td data-label="Actions">
+                                                <div class="d-flex align-items-center">
+                                                    <!-- Action Buttons -->
+                                                    <div class=>
+                                                        <button
+                                                            class="btn btn-sm btn-outline-success edit-appliance-btn"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#editApplianceModal"
+                                                            data-id="{{ $appliance->appliance_ID }}"
+                                                            data-name="{{ $appliance->model }}"
+                                                            data-category="{{ $appliance->category }}"
+                                                            data-watt="{{ $appliance->rated_watt }}">
+                                                            Edit
                                                         </button>
-                                                        <button class="btn btn-outline-danger delete-appliance-btn"
-                                                                data-bs-toggle="modal"
-                                                                data-bs-target="#deleteApplianceModal"
-                                                                data-id="{{ $appliance->appliance_ID }}"
-                                                                data-name="{{ $appliance->appliance }}">
-                                                            <i class="bi bi-trash"></i> Delete
+                                                        <button
+                                                            class="btn btn-sm btn-outline-danger delete-appliance-btn"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#deleteApplianceModal"
+                                                            data-id="{{ $appliance->appliance_ID }}"
+                                                            data-name="{{ $appliance->model }}">
+                                                            Delete
                                                         </button>
                                                     </div>
                                                 </td>
