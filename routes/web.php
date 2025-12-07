@@ -37,6 +37,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/consumption-data', [DashboardController::class, 'getConsumptionData']);
     });
 
+
     // Auth Routes
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
@@ -81,10 +82,11 @@ Route::middleware('auth')->group(function () {
             Route::delete('/report/destroy/{report}', 'destroy')->name('reports.destroy');
         });
 
-
+        Route::get('/schedule/events', [ScheduleController::class, 'getEvents'])->name('schedule.events');
         Route::controller(ScheduleController::class)->group(function () {
             Route::get('/schedule', 'index')->name('schedule');
             Route::post('/schedule/store', 'store')->name('schedule.store');
+            // Route::get('/schedule/list', 'list')->name('schedule.list');
         });
     });
 });
