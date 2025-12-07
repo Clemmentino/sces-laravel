@@ -7,10 +7,10 @@
 @endsection
 
 @section('content')
-    @php
-        $role = Auth::user()->role ?? null;
-        $user = Auth::user();
-    @endphp
+                @php
+    $role = Auth::user()->role ?? null;
+    $user = Auth::user();
+                @endphp
 
     <div class="card-section active" id="reports">
         {{-- Header --}}
@@ -60,8 +60,6 @@
                                 Report</small>
                         </div>
                     </div>
-                </div>
-            </div>
 
             <!-- Card 2 -->
             <div class="col-4">
@@ -77,18 +75,24 @@
                             <small class="text-muted d-block text-nowrap"
                                 style="font-size: 0.6rem; font-size: 0.8rem;">Resolve</small>
                         </div>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Card 3 -->
-            <div class="col-4">
-                <div class="card border-0 shadow-sm modern-card h-70">
-                    <div
-                        class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
-                        <div class="rounded p-1 p-lg-2 bg-danger bg-opacity-10 text-danger d-flex align-items-center justify-content-center mb-1 mb-lg-0"
-                            style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
-                            <i class="bi bi-flag-fill fs-6 fs-lg-4"></i>
+                        <!-- Card 2 -->
+                        <div class="col-4">
+                            <div class="card border-0 shadow-sm modern-card h-70">
+                                <div
+                                    class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
+                                    <div class="rounded p-1 p-lg-2 bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center mb-1 mb-lg-0"
+                                        style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
+                                        <i class="bi bi-check-circle-fill fs-6 fs-lg-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-bold mb-0 fs-6 fs-lg-4">{{ $resolvedReports ?? 0 }}</h5>
+                                        <small class="text-muted d-block text-nowrap"
+                                            style="font-size: 0.6rem; font-size: 0.8rem;">Resolved
+                                            </small>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div>
                             <h5 class="fw-bold mb-0 fs-6 fs-lg-4">{{ $unresolveCount }}</h5>
@@ -132,16 +136,61 @@
             </div>
         </div>
 
-        {{-- Reports Grid/List (No outer card wrapper) --}}
-        <div class="reports-container">
+                    {{-- Reports Grid/List (No outer card wrapper) --}}
+                    <div class="reports-container">
+                        {{-- Desktop: Grid of Cards --}}
+                        <div class="d-none d-md-block">
+                            <div class="row g-3">
+                                @forelse($reports as $report)
+                                    <div class="col-12 col-lg-6 col-xl-4">
+                                        <article class="report-card h-100">
+                                            <div class="report-card-inner">
+                                                <div class="report-image-container">
+                                                    @if(!empty($report->image_path))
+                                                        <img src="{{ asset('storage/' . $report->image_path) }}" alt="Issue image"
+                                                            class="report-image">
+                                                    @else
+                                                        <div class="report-image-placeholder">
+                                                            <i class="bi bi-image"></i>
+                                                        </div>
+                                                    @endif
+                                                </div>
 
-            {{-- Desktop: Grid of Cards --}}
-            <div class="d-none d-md-block">
-                <div class="row g-3">
-                    @forelse($reports as $report)
-                        <div class="col-12 col-lg-6 col-xl-4">
-                            <article class="report-card h-100">
-                                <div class="report-card-inner">
+                                                <div class="report-card-content">
+                                                    <header class="report-card-header">
+                                                        <div class="d-flex align-items-start justify-content-between mb-2">
+                                                            <div class="flex-grow-1 me-2">
+                                                                <h6 class="report-title mb-1">
+                                                                    {{ $report->issue_Title }}
+                                                                </h6>
+                                                                <p class="report-subtitle mb-0">
+                                                                    {{ $report->building->building_Name ?? 'N/A' }}
+                                                                </p>
+                                                            </div>
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-sm btn-light rounded-circle p-0" type="button"
+                                                                    style="width:32px;height:32px;" id="reportOptions{{ $report->id }}"
+                                                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                                                    <i class="bi bi-three-dots-vertical"></i>
+                                                                </button>
+                                                                <ul class="dropdown-menu dropdown-menu-end"
+                                                                    aria-labelledby="reportOptions{{ $report->id }}">
+                                                                    <li>
+                                                                        <button type="button" class="dropdown-item" data-bs-toggle="modal"
+                                                                            data-bs-target="#viewReport" data-id="{{ $report->id }}">
+                                                                            <i class="bi bi-eye me-2"></i>View details
+                                                                        </button>
+                                                                    </li>
+                                                                    <li>
+                                                                        <button type="button" class="dropdown-item text-danger"
+                                                                            data-bs-toggle="modal" data-bs-target="#deleteReport"
+                                                                            data-id="{{ $report->id }}">
+                                                                            <i class="bi bi-trash me-2"></i>Delete
+                                                                        </button>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
 
                                     <div class="report-image-container">
                                         @if (!empty($report->image_path))
@@ -236,20 +285,10 @@
                                                     {{ $report->created_at ? $report->created_at->format('M d, Y') : 'No date' }}
                                                 </span>
                                             </div>
+                                            <h6 class="text-muted mb-0">No reports found.</h6>
                                         </div>
                                     </div>
-
-                                </div>
-                            </article>
-                        </div>
-                    @empty
-                        <div class="col-12">
-                            <div class="py-5 text-center">
-                                <div class="mx-auto mb-3"
-                                    style="width:64px;height:64px;border-radius:50%;background:#f8fafc;display:flex;align-items:center;justify-content:center;">
-                                    <i class="bi bi-clipboard-x text-muted fs-3"></i>
-                                </div>
-                                <h6 class="text-muted mb-0">No reports found.</h6>
+                                @endforelse
                             </div>
                         </div>
                     @endforelse
@@ -291,8 +330,6 @@
                                             </span>
                                             <i class="bi bi-chevron-down text-muted small"></i>
                                         </div>
-                                    </div>
-                                </button>
 
                                 <div id="{{ $collapseId }}" class="collapse report-mobile-details">
                                     <div class="pt-3 mt-2 border-top">
@@ -336,19 +373,64 @@
                                                 data-id="{{ $report->id }}">
                                                 <i class="bi bi-trash me-1"></i>Delete
                                             </button>
+
+                                            <div id="{{ $collapseId }}" class="collapse report-mobile-details">
+                                                <div class="pt-3 mt-2 border-top">
+                                                    <div class="detail-row">
+                                                        <span class="detail-label">Report ID</span>
+                                                        <span class="detail-value">#{{ $report->id }}</span>
+                                                    </div>
+                                                    <div class="detail-row">
+                                                        <span class="detail-label">Room</span>
+                                                        <span class="detail-value">
+                                                            {{ $report->room->room_Name ?? 'N/A' }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="detail-row">
+                                                        <span class="detail-label">Appliance</span>
+                                                        <span class="detail-value">
+                                                            {{ $report->appliance ?? 'Appliance' }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="detail-row">
+                                                        <span class="detail-label">Reporter</span>
+                                                        <span class="detail-value">
+                                                            {{ trim(($report->user->first_name ?? '') . ' ' . ($report->user->last_name ?? '')) ?: 'Unknown' }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="detail-row">
+                                                        <span class="detail-label">Date</span>
+                                                        <span class="detail-value">
+                                                            {{ $report->created_at ? $report->created_at->format('M d, Y · h:i A') : 'No date' }}
+                                                        </span>
+                                                    </div>
+
+                                                    <div class="d-flex gap-2 mt-3">
+                                                        <button type="button" class="btn btn-sm btn-outline-success flex-fill"
+                                                            data-bs-toggle="modal" data-bs-target="#viewReport" data-id="{{ $report->id }}">
+                                                            <i class="bi bi-eye me-1"></i>View
+                                                        </button>
+                                                        <button type="button" class="btn btn-sm btn-outline-danger flex-fill"
+                                                            data-bs-toggle="modal" data-bs-target="#deleteReportModal"
+                                                            data-id="{{ $report->id }}">
+                                                            <i class="bi bi-trash me-1"></i>Delete
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
+                                </article>
+                            @empty
+                                <div class="py-5 text-center">
+                                    <div class="mx-auto mb-3"
+                                        style="width:64px;height:64px;border-radius:50%;background:#f8fafc;display:flex;align-items:center;justify-content:center;">
+                                        <i class="bi bi-clipboard-x text-muted fs-3"></i>
+                                    </div>
+                                    <h6 class="text-muted mb-0">No reports found.</h6>
                                 </div>
-                            </div>
+                            @endforelse
                         </div>
-                    </article>
-                @empty
-                    <div class="py-5 text-center">
-                        <div class="mx-auto mb-3"
-                            style="width:64px;height:64px;border-radius:50%;background:#f8fafc;display:flex;align-items:center;justify-content:center;">
-                            <i class="bi bi-clipboard-x text-muted fs-3"></i>
-                        </div>
-                        <h6 class="text-muted mb-0">No reports found.</h6>
                     </div>
                 @endforelse
             </div>
