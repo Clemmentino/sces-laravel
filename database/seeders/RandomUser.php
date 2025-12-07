@@ -14,7 +14,7 @@ class RandomUser extends Seeder
      */
     public function run(): void
     {
-        for ($i = 0; $i < 50; $i++) {
+        for ($i = 0; $i < 20; $i++) {
             DB::table('users')->insert([
                 'username' => Str::random(8),
                 'email' => Str::random(10).'@example.com',

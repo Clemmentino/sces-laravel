@@ -159,3 +159,11 @@
         width: 100% !important;
     }
 }
+
+.hover-bg-light:hover {
+    background-color: #f8f9fa;
+}
+
+.transition-base {
+    transition: all 0.2s ease;
+}
