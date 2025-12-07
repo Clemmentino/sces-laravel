@@ -182,8 +182,8 @@
                                                 <div class="dropdown">
                                                     <button class="btn btn-sm btn-light rounded-circle p-0" type="button"
                                                         style="width:32px;height:32px;"
-                                                        id="reportOptions{{ $report->reportID }}" data-bs-toggle="dropdown"
-                                                        aria-expanded="false">
+                                                        id="reportOptions{{ $report->reportID }}"
+                                                        data-bs-toggle="dropdown" aria-expanded="false">
                                                         <i class="bi bi-three-dots-vertical"></i>
                                                     </button>
                                                     <ul class="dropdown-menu dropdown-menu-end"
@@ -341,13 +341,25 @@
 
                                         <div class="d-flex gap-2 mt-3">
                                             <button type="button" class="btn btn-sm btn-outline-success flex-fill"
-                                                data-bs-toggle="modal" data-bs-target="#viewReport"
-                                                data-id="{{ $report->id }}">
+                                                data-bs-toggle="modal" data-bs-target="#viewReportModal"
+                                                data-id="{{ $report->reportID }}"
+                                                data-reportTitle="{{ $report->issue_Title }}"
+                                                data-building="{{ $report->building_Name }}"
+                                                data-roomfloor="{{ $report->floor }}"
+                                                data-room="{{ $report->room_Name }}"
+                                                data-reportedBy="{{ $report->user_Name }}"
+                                                data-model="{{ $report->appliance_Model }}"
+                                                data-category="{{ $report->appliance_Category }}"
+                                                data-description="{{ $report->issue_Description }}"
+                                                data-image="{{ $report->image_path }}"
+                                                data-status="{{ $report->status }}"
+                                                data-reportCreated="{{ $report->created_at }}">
                                                 <i class="bi bi-eye me-1"></i>View
                                             </button>
                                             <button type="button" class="btn btn-sm btn-outline-danger flex-fill"
                                                 data-bs-toggle="modal" data-bs-target="#reportDeleteModal"
-                                                data-id="{{ $report->id }}">
+                                                data-id="{{ $report->reportID }}"
+                                                data-title="{{ $report->issue_Title }}">
                                                 <i class="bi bi-trash me-1"></i>Delete
                                             </button>
                                         </div>
