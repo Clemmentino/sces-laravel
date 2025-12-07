@@ -9,7 +9,7 @@ class Report extends Model
 {
     use HasFactory;
     protected $table = 'reports';
-    protected $primaryKey = 'report_ID';
+    protected $primaryKey = 'reportID';
 
     protected $fillable = [
         'issue_Title',

@@ -40,23 +40,23 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // --- Delete Appliance Modal Logic ---
-    var deleteModal = document.getElementById('deleteApplianceModal');
+    var deleteModal = document.getElementById('reportDeleteModal');
     if (deleteModal) {
         deleteModal.addEventListener('show.bs.modal', function (event) {
             var button = event.relatedTarget;
 
             // Extract data from the button
-            var applianceId = button.getAttribute('data-id');
-            var applianceName = button.getAttribute('data-name');
+            var reportID = button.getAttribute('data-id');
+            var reportTitle = button.getAttribute('data-title');
 
             // Get modal elements
             var modal = this;
-            var form = modal.querySelector('#deleteApplianceForm');
-            var nameSpan = modal.querySelector('#deleteApplianceName');
-
+            var nameSpan = modal.querySelector('#deleteReportTitle');
+            nameSpan.textContent = reportTitle;
+            
             // Populate the modal
-            form.action = `/control/${applianceId}`; // Set form action URL
-            nameSpan.textContent = applianceName;
+            var form = modal.querySelector('#deleteReportForm');
+            form.action = `/report/destroy/${reportID}`; // Set form action URL
         });
     }
 

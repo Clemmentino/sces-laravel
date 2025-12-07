@@ -78,6 +78,7 @@ Route::middleware('auth')->group(function () {
             Route::get('/reports', 'index')->name('reports.index');
             Route::post('/reports/store', 'store')->name('reports.store');
             Route::patch('/report/{report}', 'update')->name('reports.update');
+            Route::delete('/report/destroy/{report}', 'destroy')->name('reports.destroy');
         });
 
 

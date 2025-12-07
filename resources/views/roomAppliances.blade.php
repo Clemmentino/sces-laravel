@@ -23,7 +23,11 @@
                 <h4 class="page-title mb-0">Appliances: {{ $buildingName }}</h4>
                 <p class="page-subtitle mb-0">Manage appliances within this building's rooms</p>
             </div>
-            
+            @if (auth()->user()->hasRole(['Admin']))
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addAppliance">
+                    <i class="bi bi-plus-circle me-2"></i>Add Appliance
+                </button>
+            @endif
         </div>
     </div>
 
@@ -45,7 +49,7 @@
                     <input type="text" name="search" class="form-control ps-5" placeholder="Search room name..."
                         value="{{ $search ?? '' }}">
                 </div>
-                <button type="submit" class="btn btn-outline-success">Search</button>
+                <button type="submit" class="btn btn-outline-success"><i class="bi bi-search me-1"></i>Search</button>
             </form>
         </div>
     </div>

@@ -15,21 +15,39 @@ class ReportController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $query = Report::query();
+
+        if ($request->has('search') && $request->input('search') != '') {
+            $search = $request->input('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('reportID', 'like', "%{$search}%")
+                    ->orWhere('issue_Title', 'like', "%{$search}%")
+                    ->orWhere('user_Name', 'like', "%{$search}%")
+                    ->orWhere('appliance_Model', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->has('status') && $request->input('status') !== 'all') {
+            $query->where('status', $request->input('status'));
+        }
+
+        $reports = $query->paginate(10);
         $buildings = Building::all();
-        $reports = Report::with(['user', 'building', 'room'])->get();
         $count = Report::count();
         $resolve = Report::query()->where('status', 'Resolved')->get();
         $resolveCount = $resolve->count();
         $unresolve = Report::query()->where('status', 'Unresolved')->get();
         $unresolveCount = $unresolve->count();
+
         return view('reports', [
             'buildings' => $buildings,
             'reports' => $reports,
             'reportCount' => $count,
             'resolveCount' => $resolveCount,
             'unresolveCount' => $unresolveCount,
+            'search' => $request->input('search'),
         ]);
     }
 
@@ -109,7 +127,6 @@ class ReportController extends Controller
     public function update(Request $request, Report $report)
     {
         $request->validate([
-            
             'status' => 'required|string'
         ]);
         
@@ -123,8 +140,15 @@ class ReportController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Report $report)
+    public function destroy($report)
     {
-        
+         // 0. Authorize the action
+        if (Auth::user()->roleRelation->role !== 'Admin') {
+            return redirect()->back()->with('error', 'You are not authorized to delete reports.');
+        }
+        Report::destroy($report);
+
+        // 3. Redirect back with success
+        return redirect()->back()->with('success', 'Report deleted successfully!');
     }
 }

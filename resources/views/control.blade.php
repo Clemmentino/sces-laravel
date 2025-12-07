@@ -16,11 +16,7 @@
                     <h4 class="page-title mb-1">Control Panel</h4>
                     <p class="page-subtitle mb-0">Monitor and manage appliances across campus</p>
                 </div>
-                @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addAppliance">
-                    <i class="bi bi-plus-circle me-2"></i>Add Appliance
-                </button>
-            @endif
+                
             </div>
         </div>
 
@@ -42,14 +38,14 @@
                         <input type="text" name="search" class="form-control ps-5"
                             placeholder="Search appliance, room, or status..." value="{{ $search ?? '' }}">
                     </div>
-                    <div class="d-flex align-items-center gap-2" style="min-width: 160px;">
+                    {{-- <div class="d-flex align-items-center gap-2" style="min-width: 160px;">
                         <select name="status" class="form-select form-select-custom">
                             <option value="all">All Status</option>
                             <option value="active">Active</option>
                             <option value="inactive">Inactive</option>
                         </select>
-                    </div>
-                    <button type="submit" class="btn btn-outline-success">Filter</button>
+                    </div> --}}
+                    <button type="submit" class="btn btn-outline-success">Search</button>
                 </form>
             </div>
         </div>
