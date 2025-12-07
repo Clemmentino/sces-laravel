@@ -16,7 +16,6 @@
                     <h4 class="page-title mb-1">Control Panel</h4>
                     <p class="page-subtitle mb-0">Monitor and manage appliances across campus</p>
                 </div>
-                
             </div>
         </div>
 
@@ -31,8 +30,7 @@
         <!-- Search & Filter Bar -->
         <div class="card border-0 shadow-sm modern-card mb-4">
             <div class="card-body p-3">
-                <form action="{{ route('control.index') }}" method="GET"
-                    class="d-flex flex-wrap gap-3 align-items-center">
+                <form action="{{ route('control.index') }}" method="GET" class="d-flex flex-wrap gap-2 align-items-center">
                     <div class="position-relative flex-grow-1" style="min-width: 200px;">
                         <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
                         <input type="text" name="search" class="form-control ps-5"
@@ -50,8 +48,8 @@
             </div>
         </div>
 
-        <!-- Compact Grid Layout -->
-        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        <!-- Building Cards Grid - Stacked on iPad/Tablet, Columns on Desktop -->
+        <div class="row row-cols-1 row-cols-xl-2 row-cols-xxl-3 g-3">
             @forelse ($buildings as $building)
                 <div class="col">
                     <!-- Compact Building Card -->
@@ -71,10 +69,11 @@
                                     <span
                                         class="badge bg-light text-secondary border fw-normal font-monospace">#{{ $building->building_ID }}</span>
                                 </div>
-                                    <a href="{{ route('control.show',[$building->building_ID, $building->building_Name]) }}" class="btn btn-sm btn-outline-success  p-1" type="button">
-                                        <i class="bi bi-lightning-charge-fill"></i>
-                                        <span>Rooms</span>
-                                    </a>
+                                <a href="{{ route('control.show', [$building->building_ID, $building->building_Name]) }}"
+                                    class="btn btn-sm btn-outline-success  p-1" type="button">
+                                    <i class="bi bi-lightning-charge-fill"></i>
+                                    <span>Rooms</span>
+                                </a>
                             </div>
 
                             <!-- Stats Row (Compact) -->

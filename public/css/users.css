@@ -181,3 +181,19 @@
         position: relative;
     }
 }
+
+/* Table Grid Layout for Desktop */
+.users-table-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 150px 120px 50px;
+    gap: 1rem;
+    align-items: center;
+}
+
+.hover-bg-light:hover {
+    background-color: #f8f9fa;
+}
+
+.transition-base {
+    transition: all 0.2s ease;
+}

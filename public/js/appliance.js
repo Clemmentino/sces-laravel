@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-        
+
     // --- Edit Appliance Modal Logic ---
     var editModal = document.getElementById('editApplianceModal');
     if (editModal) {
@@ -50,15 +50,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // --- (Optional) Toggle Appliance Status Logic ---
-    // You can add the function to handle the toggle switch here if it's not handled elsewhere
-    // window.toggleAppliance = function(applianceId, isChecked) {
-    //     console.log(`Toggling appliance ${applianceId} to ${isChecked ? 'ON' : 'OFF'}`);
-    //     // Here you would typically send a request to your server to update the status
-    //     // fetch(`/api/appliances/${applianceId}/toggle`, { ... });
-    // }
-
-    //Toggle Appliance
+    // --- Toggle Appliance Status Logic ---
     const toggleSwitches = document.querySelectorAll('.appliance-toggle-switch');
     toggleSwitches.forEach(function (switchElement) {
         switchElement.addEventListener('change', function (event) {
@@ -85,15 +77,22 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(data => {
                     if (data.success) {
                         console.log('Appliance status updated successfully.');
+
+                        // Update status badge styling
                         const badge = document.getElementById(`status-badge-${applianceId}`);
                         if (badge) {
                             badge.textContent = data.new_status;
+
                             if (data.new_status === 'ON') {
-                                badge.classList.remove('bg-danger');
-                                badge.classList.add('bg-success');
+                                // Remove OFF classes
+                                badge.classList.remove('status-off', 'bg-danger');
+                                // Add ON classes
+                                badge.classList.add('status-on');
                             } else {
-                                badge.classList.remove('bg-success');
-                                badge.classList.add('bg-danger');
+                                // Remove ON classes
+                                badge.classList.remove('status-on', 'bg-success');
+                                // Add OFF classes
+                                badge.classList.add('status-off');
                             }
                         }
                     } else {
@@ -108,6 +107,3 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
-
-
-

@@ -36,18 +36,18 @@
         <div class="card border-0 shadow-sm modern-card mb-4">
             <div class="card-body p-3">
                 <form action="{{ route('buildings.index') }}" method="GET" class="d-flex gap-2">
-                    <div class="position-relative flex-grow-1">
+                    <div class="position-relative flex-grow-1" style="min-width: 200px;">
                         <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
-                        <input type="text" name="search" class="form-control ps-5" placeholder="Search..."
-                            value="{{ $search ?? '' }}">
+                        <input type="text" name="search" class="form-control ps-5"
+                            placeholder="Search Buildings, ID, or name..." value="{{ $search ?? '' }}">
                     </div>
                     <button type="submit" class="btn btn-outline-success">Search</button>
                 </form>
             </div>
         </div>
 
-        <!-- Compact Grid Layout -->
-        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        <!-- Building Cards Grid - Stacked on iPad/Tablet, Columns on Desktop -->
+        <div class="row row-cols-1 row-cols-xl-2 row-cols-xxl-3 g-3">
             @forelse ($buildings as $building)
                 <div class="col">
                     <!-- Compact Building Card -->
@@ -75,7 +75,7 @@
                                         <i class="bi bi-three-dots-vertical"></i>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
-                                        @if (auth()->user()->hasRole(['Admin','Staff']))
+                                        @if (auth()->user()->hasRole(['Admin', 'Staff']))
                                             <li>
                                                 <a class="dropdown-item"
                                                     href="{{ route('rooms.show', [$building->building_ID, $building->building_Name]) }}">
@@ -92,7 +92,7 @@
                                                 </button>
                                             </li>
                                         @endif
-                                        @if (auth()->user()->hasRole([ 'Admin']))
+                                        @if (auth()->user()->hasRole(['Admin']))
                                             <li>
                                                 <hr class="dropdown-divider">
                                             </li>
