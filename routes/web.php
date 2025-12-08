@@ -86,7 +86,8 @@ Route::middleware('auth')->group(function () {
         Route::controller(ScheduleController::class)->group(function () {
             Route::get('/schedule', 'index')->name('schedule');
             Route::post('/schedule/store', 'store')->name('schedule.store');
-            // Route::get('/schedule/list', 'list')->name('schedule.list');
+            Route::patch('/schedule/{schedule}', 'update')->name('schedule.update');
+            Route::delete('/schedule/{schedule}', 'destroy')->name('schedule.destroy');
         });
     });
 });

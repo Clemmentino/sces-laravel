@@ -79,6 +79,14 @@
                             <label for="endTime" class="form-label">End Time</label>
                             <input type="time" class="form-control" name="end_time" id="endTime" required>
                         </div>
+                        <div class="col-md-6">
+                            <label for="semester_start" class="form-label">Semester Start</label>
+                            <input type="date" class="form-control" name="semester_start" id="startSemester" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="semester_end" class="form-label">Semester End</label>
+                            <input type="date" class="form-control" name="semester_end" id="endSemester" required>
+                        </div>
                     </div>
 
                     <!-- Hidden Footer Actions (Inside Form) -->
