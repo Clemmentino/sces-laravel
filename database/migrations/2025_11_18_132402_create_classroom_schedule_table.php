@@ -19,6 +19,8 @@ return new class extends Migration
             $table->json('days_of_week');
             $table->time('start_time');
             $table->time('end_time');
+            $table->date('semester_start')->nullable(); // e.g., 2025-08-01
+            $table->date('semester_end')->nullable();   // e.g., 2025-12-21
             $table->timestamps();
         });
     }

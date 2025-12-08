@@ -18,6 +18,8 @@ class Appliance extends Model
         'rated_watt',
         'status',
         'controlled_by',
+        'automation_enabled',
+        
     ];
 
     protected $casts = [

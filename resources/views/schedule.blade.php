@@ -27,7 +27,10 @@
         </div>
 
         <div id="calendar-app" class="">
-            <calendar-component :events-url="'{{ route('schedule.events') }}'"></calendar-component>
+            <calendar-component 
+                :events-url="'{{ route('schedule.events') }}'"
+                :buildings='@json($buildings)'
+            ></calendar-component>
         </div>
 
         {{-- <!-- Tablet/iPad Card View (< 1200px) -->

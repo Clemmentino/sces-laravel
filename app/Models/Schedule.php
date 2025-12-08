@@ -17,7 +17,9 @@ class Schedule extends Model
         'instructor_Name',
         'days_of_week',
         'start_time',
-        'end_time'
+        'end_time',
+        'semester_start',
+        'semester_end',
     ];
 
     
@@ -28,4 +30,6 @@ class Schedule extends Model
     {
         return $this->belongsTo(Rooms::class, 'room_ID', 'room_ID');
     }
+
+    
 }

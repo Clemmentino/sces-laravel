@@ -203,9 +203,8 @@ body {
     line-height: 1.5;
     display: flex;
     align-items: center;
-    height: auto;
     min-height: 36px;
-    height: 36px;
+    height:40px;
 }
 
 /* Responsive adjustments for form-select */
