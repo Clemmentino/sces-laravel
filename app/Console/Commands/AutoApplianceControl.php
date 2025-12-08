@@ -1,7 +1,4 @@
 <?php
-
-namespace App\Console\Commands;
-
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
@@ -12,46 +9,50 @@ use App\Models\Appliance;
 
 class AutoApplianceControl extends Command
 {
-    // The name you will call in the terminal
     protected $signature = 'appliance:automate';
-    protected $description = 'Checks schedules and toggles appliances automatically';
+    protected $description = 'Enforce appliance state based on schedule';
 
     public function handle()
     {
+        // 1. Get "Now"
         $now = Carbon::now();
-        $currentDay = $now->dayOfWeekIso; 
+        $currentDayName = $now->format('D'); // 'Mon', 'Tue', etc.
         $currentTime = $now->format('H:i:s');
 
-        // Get all Rooms
+        $this->info("Running Automation for Day: $currentDayName at $currentTime");
+
+        // 2. Loop through every Room to check its status
         $rooms = Rooms::all();
 
         foreach ($rooms as $room) {
-            // Check if there is a class inside this room RIGHT NOW
-            $hasActiveClassName = Schedule::where('room_id', $room->id)
-                ->where('days_of_week', $currentDay)
+            // QUERY: Is there a schedule for this room RIGHT NOW?
+            $isScheduled = Schedule::where('room_ID', $room->room_ID)
+                ->whereJsonContains('days_of_week', $currentDayName)
                 ->where('start_time', '<=', $currentTime)
                 ->where('end_time', '>=', $currentTime)
                 ->exists();
 
-            if ($hasActiveClassName) {
-                // SCENARIO: CLASS IS ONGOING -> TURN ON
-                // optimization: Only run query if currently OFF to save DB resources
-                Appliance::where('room_id', $room->id)
-                         ->where('automation_enabled', true) // Respect manual overrides
-                         ->where('status', 'OFF')
+            // 3. Enforce the State
+            if ($isScheduled) {
+                // SCHEDULE FOUND -> TURN ON
+                // Only update if it's currently OFF (to save database queries)
+                Appliance::where('room_ID', $room->room_ID)
+                         ->where('status', 'OFF') 
                          ->update(['status' => 'ON']);
-                         
-                $this->info("Room {$room->name}: Powered ON (Class in session)");
+                
+                // Optional: Log it for your simulation
+                // $this->info("Room {$room->name} -> Switched ON");
 
             } else {
-                // SCENARIO: ROOM IS EMPTY -> TURN OFF
-                Appliance::where('room_id', $room->id)
-                         ->where('automation_enabled', true)
+                // NO SCHEDULE -> TURN OFF
+                Appliance::where('room_ID', $room->room_ID)
                          ->where('status', 'ON')
                          ->update(['status' => 'OFF']);
                          
-                $this->info("Room {$room->name}: Powered OFF (No class)");
+                // $this->info("Room {$room->name} -> Switched OFF");
             }
         }
+        
+        $this->info("Automation Check Complete.");
     }
 }
