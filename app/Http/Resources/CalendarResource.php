@@ -34,6 +34,8 @@ class CalendarResource extends JsonResource
             $colorCode= '#248a38ff';
         }elseif($this->room->building->building_Name === 'NTED Building'){
             $colorCode= '#007dcbff';
+        }elseif($this->room->building->building_Name === 'ILLEG Building'){
+            $colorCode= '#550000';
         }
 
         return [
