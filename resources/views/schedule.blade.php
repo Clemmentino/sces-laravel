@@ -19,12 +19,15 @@
                 </div>
 
                 @if (auth()->user()->hasRole(['Super Admin', 'Admin']))
-                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addScheduleModal">
-                        <i class="bi bi-plus-circle me-2"></i>Add Schedule
-                    </button>
+                    <div>
+                        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addScheduleModal">
+                            <i class="bi bi-plus-circle me-2"></i>Add Schedule
+                        </button>
+                    </div>
                 @endif
             </div>
         </div>
+
 
         <div id="calendar-app" class="">
             <calendar-component 
@@ -105,6 +108,6 @@
 @section('scripts')
     @include('partials.modals.scheduleModals.addSchedule')
     <script>
-        
+
     </script>
 @endsection
