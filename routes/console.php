@@ -8,6 +8,6 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('appliance:automate')->everyMinute();
+Schedule::command('appliance:automate')->everySecond();
 
 

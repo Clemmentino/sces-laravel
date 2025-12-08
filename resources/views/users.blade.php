@@ -65,12 +65,11 @@
                         class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
                         <div class="rounded p-1 p-lg-2 bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center mb-1 mb-lg-0"
                             style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
-                            <i class="bi bi-person-check-fill fs-6 fs-lg-4"></i>
+                            <i class="bi bi-person-fill-gear fs-6 fs-lg-4"></i>
                         </div>
                         <div>
-                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">2</h5>
-                            <small class="text-muted d-block text-nowrap" style="font-size: 0.6rem; font-size: 0.8rem;">Active
-                                Users</small>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">{{ \App\Models\User::whereHas('roleRelation', fn($query) => $query->where('role', 'Admin'))->count() }}</h5>
+                            <small class="text-muted d-block text-nowrap" style="font-size: 0.6rem; font-size: 0.8rem;">Admins</small>
                         </div>
                     </div>
                 </div>
@@ -81,14 +80,14 @@
                 <div class="card border-0 shadow-sm modern-card h-70">
                     <div
                         class="card-body p-2 p-lg-3 d-flex flex-column flex-lg-row align-items-center gap-1 gap-lg-3 text-center text-lg-start">
-                        <div class="rounded p-1 p-lg-2 bg-danger bg-opacity-10 text-danger d-flex align-items-center justify-content-center mb-1 mb-lg-0"
+                        <div class="rounded p-1 p-lg-2 bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center mb-1 mb-lg-0"
                             style="width: 28px; height: 28px; min-width: 28px; width: 48px; height: 48px;">
-                            <i class="bi bi-person-x-fill fs-6 fs-lg-4"></i>
+                            <i class="bi bi-person-fill fs-6 fs-lg-4"></i>
                         </div>
                         <div>
-                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">1</h5>
+                            <h5 class="fw-bold mb-0 fs-6 fs-lg-4">{{ \App\Models\User::whereHas('roleRelation', fn($query) => $query->where('role', 'Staff'))->count() }}</h5>
                             <small class="text-muted d-block text-nowrap"
-                                style="font-size: 0.6rem; font-size: 0.8rem;">Inactive</small>
+                                style="font-size: 0.6rem; font-size: 0.8rem;">Staffs</small>
                         </div>
                     </div>
                 </div>
@@ -117,7 +116,7 @@
                     <div class="text-center">ID</div>
                     <div class="px-2">User Profile</div>
                     <div class="ps-2">Role</div>
-                    <div class="ps-2">Status</div>
+                    {{-- <div class="ps-2">Status</div> --}}
                     <div></div> <!-- Empty for actions -->
                 </div>
 
@@ -152,13 +151,13 @@
                             </div>
 
                             <!-- Status -->
-                            <div class="ps-2">
+                            {{-- <div class="ps-2">
                                 @if($user->status === 'Active')
                                     <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-3">Active</span>
                                 @else
                                     <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary rounded-pill px-3">Inactive</span>
                                 @endif
-                            </div>
+                            </div> --}}
 
                             <!-- Actions -->
                             <div class="text-end">
@@ -265,11 +264,11 @@
                                         <span class="badge bg-light text-dark border fw-normal d-inline-flex align-items-center gap-1">
                                             <i class="bi bi-shield-fill text-success"></i> {{ $user->roleRelation->role }}
                                         </span>
-                                        @if($user->status === 'Active')
+                                        {{-- @if($user->status === 'Active')
                                             <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill">Active</span>
                                         @else
                                             <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary rounded-pill">Inactive</span>
-                                        @endif
+                                        @endif --}}
                                     </div>
                                 </div>
                             </div>
