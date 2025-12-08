@@ -14,12 +14,8 @@ Consumption Analysis: Provides hourly energy consumption data for any selected d
 #Key Features
 Real-time monitoring of energy consumption by appliance category. Historical data tracking with hourly granularity. Automatic identification of peak and low usage periods. Statistical analysis including variance calculations and efficiency metrics. RESTful JSON API for easy frontend integration. Support for multiple appliance types and categories.
 
-#Campus Configuration
-The system currently monitors 28 rooms across 4 floors with 58 air conditioning units, 112 wall fans, 336 fluorescent lights, 70 desktop computers, and 30 televisions. Total campus capacity is 80.66 kilowatt-hours.
-
 Technology Stack
 Built with Laravel framework using MySQL database for data storage. The backend provides RESTful JSON API endpoints consumed by a Vue.js frontend for data visualization through interactive charts and graphs. Authentication handled through Laravel's built-in security features.
-
 
 Use Cases
 Educational institutions looking to reduce energy costs. Campus facilities management departments. Building energy audits and compliance reporting. Research projects on energy consumption patterns. Sustainability initiatives tracking carbon footprint reduction.
