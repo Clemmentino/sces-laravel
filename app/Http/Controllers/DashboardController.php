@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Appliance;
-use App\Models\EnergyConsumption;
+use App\Models\ApplianceUsageLog;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -15,66 +17,79 @@ class DashboardController extends Controller
 
     public function getEnergyData()
     {
-        // Group by appliance name (not category since it doesn't exist)
-        $appliances = Appliance::where('category', '' )
-            ->get()
-            ->groupBy('category')  // Changed from 'category' to 'appliance'
-            ->map(function ($items) {
-                return $items->sum(function ($item) {
-                    return $item->rated_watt ;
-                });
-            });
+        $today = Carbon::today();
 
-        // Get top 3 appliances for device status
-        $deviceStatus = Appliance::where('is_active', true)
+        $energyByCategory = ApplianceUsageLog::join('appliances', 'appliance_usage_logs.appliance_ID', '=', 'appliances.appliance_ID')
+            ->whereDate('appliance_usage_logs.start_time', $today)
+            ->select(
+                'appliances.category',
+                DB::raw('SUM(appliance_usage_logs.energy_consumed_wh) / 1000 as total_kwh')
+            )
+            ->groupBy('appliances.category')
+            ->get();
+
+        $chartData = [];
+        foreach ($energyByCategory as $item) {
+            $chartData[$item->category] = round($item->total_kwh, 2);
+        }
+
+        $deviceStatus = ApplianceUsageLog::join('appliances', 'appliance_usage_logs.appliance_ID', '=', 'appliances.appliance_ID')
+            ->whereDate('appliance_usage_logs.start_time', $today)
+            ->select(
+                'appliances.category',
+                'appliances.model',
+                DB::raw('SUM(appliance_usage_logs.energy_consumed_wh) / 1000 as total_kwh'),
+                DB::raw('MAX(appliances.status) as status')
+            )
+            ->groupBy('appliances.category', 'appliances.model')
+            ->orderByDesc('total_kwh')
+            ->limit(3)
             ->get()
             ->map(function ($item) {
                 return [
-                    'name' => $item->appliance,  // Changed from 'category'
-                    'kwh' => round($item->kwh_per_unit * $item->quantity, 2),
-                    'is_online' => true,
-                    'total_kwh' => $item->kwh_per_unit * $item->quantity
+                    'name' => $item->category . ' (' . $item->model . ')',
+                    'kwh' => round($item->total_kwh, 2),
+                    'is_online' => $item->status === 'ON'
                 ];
-            })
-            ->sortByDesc('total_kwh')
-            ->take(3)
-            ->values()  // Reset array keys
-            ->map(function ($item) {
-                unset($item['total_kwh']); // Remove sorting field
-                return $item;
             });
 
+        $total = array_sum($chartData);
+
         return response()->json([
-            'chartData' => $appliances->toArray(),  // Convert to array for Chart.js
+            'chartData' => $chartData,
             'deviceStatus' => $deviceStatus->values()->toArray(),
-            'total' => round($appliances->sum(), 2)
+            'total' => round($total, 2)
         ]);
     }
 
-
-
     public function getConsumptionData(Request $request)
     {
-        $date = $request->input('date', now()->format('Y-m-d'));
+        $today = Carbon::today();
 
-        $consumption = EnergyConsumption::where('date', $date)
-            ->whereBetween('hour', [6, 22])
+        $hourlyConsumption = ApplianceUsageLog::whereDate('start_time', $today)
+            ->select(
+                DB::raw('HOUR(start_time) as hour'),
+                DB::raw('SUM(energy_consumed_wh) / 1000 as total_kwh')
+            )
+            ->groupBy(DB::raw('HOUR(start_time)'))
             ->orderBy('hour')
             ->get();
 
-        $chartData = $consumption->map(function ($item) {
+        $chartData = $hourlyConsumption->map(function ($item) {
             $hour = $item->hour;
-            $label = $hour < 12
-                ? "{$hour} AM"
-                : ($hour === 12 ? "12 PM" : ($hour - 12) . " PM");
+            $label = $hour == 0
+                ? "12 AM"
+                : ($hour < 12
+                    ? "{$hour} AM"
+                    : ($hour == 12 ? "12 PM" : ($hour - 12) . " PM"));
 
             return [
                 'hour' => $label,
-                'kwh' => (float) $item->kwh
+                'kwh' => round($item->total_kwh, 2)
             ];
         });
 
-        $values = $consumption->pluck('kwh')->toArray();
+        $values = $chartData->pluck('kwh')->toArray();
 
         if (empty($values)) {
             return response()->json([
@@ -99,13 +114,13 @@ class DashboardController extends Controller
         $lowIndex = array_search($minVal, $values);
 
         return response()->json([
-            'chartData' => $chartData,
+            'chartData' => $chartData->values()->toArray(),
             'analysis' => [
                 'peakTime' => $chartData[$peakIndex]['hour'],
                 'peakKwh' => $maxVal,
                 'lowTime' => $chartData[$lowIndex]['hour'],
                 'lowKwh' => $minVal,
-                'variance' => $variance,
+                'variance' => round($variance, 2),
                 'variancePercent' => $variancePercent
             ]
         ]);

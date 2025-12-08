@@ -17,7 +17,11 @@ class ApplianceUsageLog extends Model
         'duration',
         'energy_consumed_wh',
         'snapshot_appliance_Model'
-        
+    ];
+
+    protected $casts = [
+        'start_time' => 'datetime',
+        'end_time' => 'datetime',
     ];
 
     public function appliance()
