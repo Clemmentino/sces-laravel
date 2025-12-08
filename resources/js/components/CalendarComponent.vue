@@ -136,6 +136,7 @@ const calendarOptions = {
   plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
   initialView: 'timeGridWeek',
   selectable: true,
+
   height: 720,
   headerToolbar: {
     left: 'prev,next today',
