@@ -80,7 +80,6 @@ C. Functional Libraries (Charts, Calendars, HTTP):
    - @fullcalendar/daygrid (^6.1.19): Month view for the calendar.
    - @fullcalendar/timegrid (^6.1.19): Week and Day view.
    - @fullcalendar/list (^6.1.19): List view.
-   - @fullcalendar/interaction (^6.1.19): Drag-and-drop & resizing.
    - @fullcalendar/vue3 (^6.1.19): Vue component wrapper for FullCalendar.
 
 BACKEND DEPENDENCIES (composer.json)
