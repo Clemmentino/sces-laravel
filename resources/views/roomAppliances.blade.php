@@ -129,6 +129,7 @@
                                                         </div>
                                                     </td>
                                                     <td class="text-end">
+                                                        @if(Auth::user()->hasRole(['Admin']))
                                                         <div class="btn-group btn-group-sm">
                                                             <button class="btn btn-outline-success edit-appliance-btn"
                                                                 data-bs-toggle="modal" data-bs-target="#editApplianceModal"
@@ -145,6 +146,7 @@
                                                                 <i class="bi bi-trash"></i> Delete
                                                             </button>
                                                         </div>
+                                                        @endif
                                                     </td>
                                                 </tr>
                                             @empty
@@ -197,6 +199,7 @@
                                                         {{ $appliance->status == 'ON' ? 'checked' : '' }}>
                                                 </div>
                                             </div>
+                                            @if(Auth::user()->hasRole(['Admin']))
                                             <div class="btn-group btn-group-sm">
                                                 <button class="btn btn-outline-success edit-appliance-btn" data-bs-toggle="modal"
                                                     data-bs-target="#editApplianceModal" data-id="{{ $appliance->appliance_ID }}"
@@ -210,6 +213,7 @@
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             </div>
+                                            @endif
                                         </div>
                                     </div>
                                 @empty
