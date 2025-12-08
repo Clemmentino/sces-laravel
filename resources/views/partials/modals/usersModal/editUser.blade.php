@@ -25,12 +25,12 @@
                                 <label class="form-label">Username</label>
                                 <input type="text" class="form-control" id="editUsername" disabled>
                             </div>
-                            <div class="col-md-6">
+                            {{-- <div class="col-md-6">
                                 <label class="form-label">Access Level</label>
                                 <div class="info-display d-flex align-items-center gap-2">
                                     <i class="bi bi-shield-check text-success"></i>Full Access
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
 
@@ -68,7 +68,7 @@
                         </div>
                     </div>
 
-                    <div class="info-section">
+                    {{-- <div class="info-section">
                         <h6 class="info-section-title">Status & Permissions</h6>
                         <div class="row g-3">
                             <div class="col-md-6">
@@ -93,7 +93,7 @@
                                 <textarea class="form-control" id="editNotes" rows="3" placeholder="Add recent changes, escalation notes, or reminders..."></textarea>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                 </form>
             </div>
             <div class="modal-footer">
