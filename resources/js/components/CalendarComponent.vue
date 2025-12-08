@@ -227,7 +227,7 @@ const calendarOptions = {
   },
   eventClick: handleEventClick,
   slotMinTime: '07:00:00',
-  slotMaxTime: '24:00:00',
+  slotMaxTime: '20:00:00',
   allDaySlot: false,
   nowIndicator: true,
   weekends: true,
