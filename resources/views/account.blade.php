@@ -27,7 +27,7 @@
                     <!-- Profile Image -->
                     <div class="col-auto">
                         <div class="position-relative">
-                            <img src="{{ asset('images/f1.png') }}" alt="Profile" class="rounded-circle profile-image"
+                            <img src="{{ asset('images/1077114.png') }}" alt="Profile" class="rounded-circle profile-image"
                                 id="profileImage">
                         </div>
                     </div>
@@ -53,23 +53,23 @@
                             </div>
 
                             <!-- Contact Information Grid -->
-                            <div class="col-md-8">
+                            <div class="col-md-8 ">
                                 <div class="row g-3">
                                     <div class="col-6 col-xl-3">
                                         <div class="info-item">
-                                            <span class="info-label">Staff ID</span>
+                                            <span class="info-label">User ID</span>
                                             <span class="info-value">{{ Auth::user()->id }}</span>
                                         </div>
                                     </div>
-                                    <div class="col-6 col-xl-3">
+                                    {{-- <div class="col-6 col-xl-3">
                                         <div class="info-item">
                                             <span class="info-label">Phone number</span>
                                             <span class="info-value">0912 345 3254</span>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                     <div class="col-6 col-xl-3">
                                         <div class="info-item">
-                                            <span class="info-label">Staff Account</span>
+                                            <span class="info-label">Username</span>
                                             <span class="info-value">{{ Auth::user()->username }}</span>
                                         </div>
                                     </div>
@@ -90,7 +90,7 @@
         <!-- Personal Information Card -->
         <div class="card border-0 shadow-sm mb-3">
             <div class="card-body px-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
+                {{-- <div class="d-flex justify-content-between align-items-center mb-3">
                     <h6 class="section-title mb-0">Personal Information</h6>
                     <button class="btn btn-sm btn-light rounded-circle p-1 edit-btn" data-bs-toggle="modal"
                         data-bs-target="#editPersonalModal">
@@ -146,7 +146,7 @@
                             <span class="info-value">Block 3, Purok 6, San Vicente Village, Panabo City</span>
                         </div>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </div>
     </div> <!-- End of Card Section -->
