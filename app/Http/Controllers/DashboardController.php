@@ -17,10 +17,11 @@ class DashboardController extends Controller
 
     public function getEnergyData()
     {
-        $today = Carbon::today();
+        $todayStart = Carbon::today()->startOfDay();
+        $todayEnd = Carbon::today()->endOfDay();
 
         $energyByCategory = ApplianceUsageLog::join('appliances', 'appliance_usage_logs.appliance_ID', '=', 'appliances.appliance_ID')
-            ->whereDate('appliance_usage_logs.start_time', $today)
+            ->whereBetween('appliance_usage_logs.start_time', [$todayStart, $todayEnd])
             ->select(
                 'appliances.category',
                 DB::raw('SUM(appliance_usage_logs.energy_consumed_wh) / 1000 as total_kwh')
@@ -30,11 +31,11 @@ class DashboardController extends Controller
 
         $chartData = [];
         foreach ($energyByCategory as $item) {
-            $chartData[$item->category] = round($item->total_kwh, 2);
+            $chartData[$item->category] = round($item->total_kwh, 3);
         }
 
         $deviceStatus = ApplianceUsageLog::join('appliances', 'appliance_usage_logs.appliance_ID', '=', 'appliances.appliance_ID')
-            ->whereDate('appliance_usage_logs.start_time', $today)
+            ->whereBetween('appliance_usage_logs.start_time', [$todayStart, $todayEnd])
             ->select(
                 'appliances.category',
                 'appliances.model',
@@ -46,9 +47,16 @@ class DashboardController extends Controller
             ->limit(3)
             ->get()
             ->map(function ($item) {
+                $kwh = $item->total_kwh;
+                if ($kwh < 0.01) {
+                    $formatted = number_format($kwh, 3);
+                } else {
+                    $formatted = round($kwh, 2);
+                }
+
                 return [
                     'name' => $item->category . ' (' . $item->model . ')',
-                    'kwh' => round($item->total_kwh, 2),
+                    'kwh' => $formatted,
                     'is_online' => $item->status === 'ON'
                 ];
             });
@@ -58,15 +66,16 @@ class DashboardController extends Controller
         return response()->json([
             'chartData' => $chartData,
             'deviceStatus' => $deviceStatus->values()->toArray(),
-            'total' => round($total, 2)
+            'total' => round($total, 3)
         ]);
     }
 
     public function getConsumptionData(Request $request)
     {
-        $today = Carbon::today();
+        $todayStart = Carbon::today()->startOfDay();
+        $todayEnd = Carbon::today()->endOfDay();
 
-        $hourlyConsumption = ApplianceUsageLog::whereDate('start_time', $today)
+        $hourlyConsumption = ApplianceUsageLog::whereBetween('start_time', [$todayStart, $todayEnd])
             ->select(
                 DB::raw('HOUR(start_time) as hour'),
                 DB::raw('SUM(energy_consumed_wh) / 1000 as total_kwh')
@@ -126,3 +135,6 @@ class DashboardController extends Controller
         ]);
     }
 }
+
+
+
