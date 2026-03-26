@@ -1,101 +1,100 @@
+<div align="center">
+  <img src="public/images/SCES-solo.png" alt="SCES Logo" width="120">
+  <h1>Smart Campus Energy System (SCES)</h1>
+  <p><strong>Optimize. Monitor. Conserve.</strong></p>
 
-SMART CAMPUS ENERGY SYSTEM (SCES) - PROJECT DOCUMENTATION
-=========================================================
+  <p>
+    <img src="https://img.shields.io/badge/Laravel-12.0-red?style=for-the-badge&logo=laravel" alt="Laravel">
+    <img src="https://img.shields.io/badge/Vue.js-3.5-4FC08D?style=for-the-badge&logo=vue.js" alt="Vue.js">
+    <img src="https://img.shields.io/badge/PHP-8.2-777BB4?style=for-the-badge&logo=php" alt="PHP">
+    <img src="https://img.shields.io/badge/Vite-7.0-646CFF?style=for-the-badge&logo=vite" alt="Vite">
+  </p>
+</div>
 
-1. TERMINAL INSTALLATION INSTRUCTIONS
-=========================================================
-Follow these steps in your terminal (Command Prompt, PowerShell, or Bash) to 
-set up the project.
+---
 
-STEP 1: CLONE & NAVIGATE
-------------------------
-   git clone <repository_url>
-   cd sces-laravel
+## ⚡ About SCES
+The **Smart Campus Energy System** is an advanced energy management and monitoring platform designed for modern educational institutions. It provides real-time insights into energy consumption, appliance management, and schedule-based automation to reduce the carbon footprint of the campus.
 
-STEP 2: INSTALL BACKEND DEPENDENCIES (COMPOSER)
------------------------------------------------
-This installs all PHP libraries listed in composer.json.
-   
-   composer install
+### 🛠️ Core Capabilities
+* **Energy Analytics**: Dynamic visualization of consumption patterns using Chart.js.
+* **Campus Scheduling**: Full integration with FullCalendar for room and resource management.
+* **Appliance Control**: Centralized tracking and logging of campus appliances.
+* **Automated Workflow**: Utilizes Laravel's queue worker for background energy monitoring tasks.
 
-STEP 3: SETUP ENVIRONMENT
--------------------------
-   cp .env.example .env
-   php artisan key:generate
-   php artisan migrate
+---
 
-STEP 4: INSTALL FRONTEND DEPENDENCIES (NPM)
--------------------------------------------
-This installs all JavaScript libraries listed in package.json, including 
-Bootstrap, Vue, Popper.js, etc.
+## 🖥️ Technology Stack
 
-   npm install
+<table align="center">
+  <tr>
+    <td align="center" width="120"><strong>Backend</strong></td>
+    <td align="center" width="120"><strong>Frontend</strong></td>
+    <td align="center" width="120"><strong>Tooling</strong></td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="https://skillicons.dev/icons?i=php,laravel" /><br>
+      Laravel 12 & Tinker
+    </td>
+    <td align="center">
+      <img src="https://skillicons.dev/icons?i=vue,bootstrap,tailwind" /><br>
+      Vue 3, Bootstrap 5 & Tailwind
+    </td>
+    <td align="center">
+      <img src="https://skillicons.dev/icons?i=vite,postman,docker" /><br>
+      Vite & Laravel Sail
+    </td>
+  </tr>
+</table>
 
-STEP 5: COMPILE ASSETS
-----------------------
-   npm run build
+---
 
-STEP 6: RUN THE SERVER
-----------------------
-You need to run these commands in separate terminal windows:
+## 🚀 Installation & Setup
 
-   # Terminal 1: Start Laravel Server
-   php artisan serve
+### 1. The "Pro" Automated Way (Recommended)
+This project includes a custom automation script that handles dependency installation, environment setup, and migrations in one go.
 
-   # Terminal 2: Start Vite Server (for assets)
-   npm run dev
+bash
+git clone <repository_url>
+cd sces-laravel
+composer run setup
+2. Manual Installation
+If you prefer to run steps individually:
 
-   # Terminal 3: Start Queue Worker (Optional)
-   php artisan queue:listen
+Backend: composer install
 
+Environment: cp .env.example .env && php artisan key:generate
 
-2. PROJECT DEPENDENCIES
-=========================================================
-Below is the complete list of libraries and frameworks used in this project, 
-as defined in your configuration files.
+Database: php artisan migrate
 
-FRONTEND DEPENDENCIES (package.json)
-------------------------------------
-These are installed via 'npm install'.
+Frontend: npm install && npm run build
 
-A. UI Frameworks & Styling:
-   - bootstrap (^5.3.8): Core CSS framework for layout and components.
-   - tailwindcss (^4.1.17): Utility-first CSS framework.
-   - @popperjs/core (^2.11.8): Positioning engine used for tooltips/popovers.
-   - autoprefixer (^10.4.22): Parses CSS and adds vendor prefixes.
-   - postcss (^8.5.6): Tool for transforming CSS with JavaScript.
+🏃 Running the Application
+The system is configured with concurrently to run the entire stack (Server, Vite, Queues, and Logs) in a single terminal window.
 
-B. JavaScript Framework & Build Tools:
-   - vue (^3.5.24): The progressive JavaScript framework.
-   - vite (^7.0.7): Next-generation frontend tooling.
-   - @vitejs/plugin-vue (^6.0.1): Vue 3 support for Vite.
-   - laravel-vite-plugin (^2.0.0): Vite plugin for Laravel integration.
-   - concurrently (^9.0.1): Run multiple commands (like serve & dev) concurrently.
+Bash
+composer run dev
+This command automatically starts the Laravel server, Vite development server, and the Queue listener simultaneously.
 
-C. Functional Libraries (Charts, Calendars, HTTP):
-   - chart.js (^4.5.1): JavaScript charting library.
-   - axios (^1.13.2): Promise-based HTTP client for API requests.
-   - fullcalendar (^6.1.19): Main calendar library.
-   - @fullcalendar/core (^6.1.19): Core functionalities for the calendar.
-   - @fullcalendar/daygrid (^6.1.19): Month view for the calendar.
-   - @fullcalendar/timegrid (^6.1.19): Week and Day view.
-   - @fullcalendar/list (^6.1.19): List view.
-   - @fullcalendar/vue3 (^6.1.19): Vue component wrapper for FullCalendar.
+📊 Dependency Overview
+Frontend
+Visualization: chart.js (^4.5.1)
 
-BACKEND DEPENDENCIES (composer.json)
-------------------------------------
-These are installed via 'composer install'.
+Calendar: fullcalendar (^6.1.19) suite
 
-A. Core Framework:
-   - php (^8.2): Server-side scripting language.
-   - laravel/framework (^12.0): The web application framework.
-   - laravel/tinker (^2.10.1): Interactive REPL for the Laravel framework.
+HTTP Client: axios (^1.13.2)
 
-B. Development & Testing Tools:
-   - fakerphp/faker (^1.23): Generates fake data for testing.
-   - mockery/mockery (^1.6): Mock object framework for testing.
-   - phpunit/phpunit (^11.5.3): The PHP testing framework.
-   - laravel/pint (^1.24): PHP code style fixer.
-   - laravel/sail (^1.41): Docker environment for Laravel.
-   - laravel/pail (^1.2.2): Tail application logs.
-   - nunomaduro/collision (^8.6): Error handling framework.
+Backend
+Testing: phpunit (^11.5.3) and mockery (^1.6)
+
+Dev Tools: laravel/pail for log tailing and laravel/pint for code styling
+
+Data Generation: fakerphp/faker for testing environments
+
+🛡️ License
+Distributed under the MIT License.
+
+<div align="center">
+<p><i>Building a smarter, greener campus for the future.</i></p>
+</div>
