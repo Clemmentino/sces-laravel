@@ -86,6 +86,18 @@
                 @endif
             </ul>
         </div>
+        {{-- Section: Preferences --}}
+        <div class="nav-section">
+            <span class="nav-header">Preferences</span>
+            <ul class="nav-list">
+                <li>
+                    <button type="button" id="themeToggle" class="nav-link w-100 border-0 bg-transparent text-start">
+                        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                        <span class="link-text" id="themeText">Dark Mode</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
     </div>
 
     {{-- Footer: User Profile --}}

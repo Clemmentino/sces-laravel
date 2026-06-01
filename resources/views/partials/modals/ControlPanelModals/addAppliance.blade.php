@@ -27,6 +27,7 @@
                                 @endforeach
                             </select>
                         </div>
+                        {{-- <input type="text" value="" name="room"> --}}
 
                         <!-- Room -->
                         <div class="col-md-6">
@@ -49,6 +50,7 @@
                             <input type="text" class="form-control" id="applianceModel" name="model"
                                 placeholder="e.g., Samsung AC‑2000" required>
                         </div>
+
 
                         <!-- Power Rating -->
                         <div class="col-md-6">

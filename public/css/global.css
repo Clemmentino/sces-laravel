@@ -2,11 +2,29 @@
     --bs-primary: #176627 !important;
     --bs-primary-rgb: 23, 102, 39 !important;
     --body-bg: #f5f7fb;
+    --card-bg: #ffffff;
     --panel-bg: #f7f7f7;
     --panel-hover: #f2f2f2;
-    --text: #000000;
+    --text-main: #1a1a1a;
+    --text-muted: #6c757d;
+    --border-color: #e9ecef;
     --white: #ffffff;
     --danger: #dc3545;
+    --input-bg: #ffffff;
+    --input-border: #e0e0e0;
+}
+
+[data-theme="dark"] {
+    --body-bg: #0f172a;
+    --card-bg: #1e293b;
+    --panel-bg: #334155;
+    --panel-hover: #475569;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --white: #1e293b;
+    --input-bg: #1e293b;
+    --input-border: #475569;
 }
 
 * {
@@ -19,7 +37,9 @@ body {
     margin: 0;
     overflow-x: hidden;
     background-color: var(--body-bg);
+    color: var(--text-main);
     font-family: 'Poppins', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ========================================
@@ -49,11 +69,13 @@ body {
 }
 
 .card {
-    background: var(--white);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 20px;
     transition: all 0.3s ease;
+    color: var(--text-main);
 }
 
 @media (max-width: 458px) {
@@ -69,7 +91,7 @@ body {
 .btn-success {
     background-color: var(--bs-primary) !important;
     border-color: var(--bs-primary) !important;
-    color: var(--white);
+    color: #ffffff !important;
     padding: 11px 20px;
     border-radius: 10px;
     border: none;
@@ -86,6 +108,8 @@ body {
     box-shadow: 0 4px 10px rgba(23, 102, 39, 0.3);
     transform: translateY(-1px);
 }
+
+/* ... (rest of CSS with var replacements) ... */
 
 .btn-success:active {
     transform: translateY(0);

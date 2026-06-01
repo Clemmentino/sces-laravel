@@ -13,6 +13,15 @@
     --z-overlay: 1040;
 }
 
+[data-theme="dark"] {
+    --sb-bg: #1e293b;
+    --sb-text: #94a3b8;
+    --sb-text-hover: #ffffff;
+    --sb-active-bg: rgba(23, 102, 39, 0.2);
+    --sb-active-text: #68c770;
+    --sb-border: #334155;
+}
+
 body {
     padding-left: 0;
     transition: padding-left 0.3s ease;
@@ -39,7 +48,7 @@ body {
     display: flex;
     flex-direction: column;
     z-index: var(--z-sidebar);
-    transition: var(--sb-transition);
+    transition: var(--sb-transition), background 0.3s ease, border 0.3s ease;
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.02);
 }
 
@@ -87,7 +96,7 @@ html.sidebar-collapsed .brand-logo {
     align-items: center;
     gap: 12px;
     text-decoration: none;
-    color: #1a1a1a;
+    color: var(--text-main);
     overflow: hidden;
     transition: var(--sb-transition);
 }
@@ -110,12 +119,12 @@ html.sidebar-collapsed .brand-logo {
     font-size: 18px;
     line-height: 1;
     letter-spacing: -0.5px;
-    color: #1a1a1a;
+    color: var(--text-main);
 }
 
 .brand-desc {
     font-size: 11px;
-    color: #8898aa;
+    color: var(--text-muted);
     margin-top: 2px;
 }
 
@@ -171,7 +180,7 @@ html.sidebar-collapsed .brand-logo {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #a0aec0;
+    color: var(--text-muted);
     font-weight: 600;
     margin-bottom: 12px;
     display: block;
@@ -221,7 +230,7 @@ html.sidebar-collapsed .brand-logo {
 
 .nav-link:hover {
     color: var(--sb-text-hover);
-    background: #f6f9fc;
+    background: var(--panel-hover);
 }
 
 .nav-link.active {
@@ -245,7 +254,7 @@ html.sidebar-collapsed .brand-logo {
     align-items: center;
     justify-content: space-between;
     padding: 8px;
-    background: #f8f9fa;
+    background: var(--panel-bg);
     border-radius: 12px;
     gap: 8px;
 }
@@ -263,7 +272,7 @@ html.sidebar-collapsed .brand-logo {
 .avatar {
     width: 36px;
     height: 36px;
-    background: var(--sb-active-text);
+    background: var(--bs-primary);
     color: white;
     border-radius: 8px;
     display: flex;
@@ -285,7 +294,7 @@ html.sidebar-collapsed .brand-logo {
 .user-name {
     font-size: 13px;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--text-main);
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
@@ -293,15 +302,13 @@ html.sidebar-collapsed .brand-logo {
 
 .user-role {
     font-size: 10px;
-    color: #8898aa;
+    color: var(--text-muted);
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
 }
 
-.logout-form {
-    flex-shrink: 0;
-}
+/* ... (rest of sidebar CSS) ... */
 
 .logout-btn {
     background: none;
@@ -398,9 +405,9 @@ html.sidebar-collapsed .brand-logo {
         width: 32px;
         height: 32px;
         border-radius: 8px;
-        background: #f8f9fa;
-        color: #64748b;
-        border: 1px solid #e2e8f0;
+        background: var(--panel-bg);
+        color: var(--text-muted);
+        border: 1px solid var(--sb-border);
         position: absolute;
         top: 20px;
         right: 20px;

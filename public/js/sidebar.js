@@ -5,6 +5,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const mobileClose = document.getElementById('mobileClose');
     const mobileTrigger = document.getElementById('mobileSidebarTrigger');
 
+    // Theme Elements
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
     // --- 1. Desktop Toggle ---
     if (sidebarToggle) {
         sidebarToggle.addEventListener('click', function () {
@@ -19,7 +24,36 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // --- 2. Mobile Logic ---
+    // --- 2. Theme Toggle ---
+    function updateThemeUI(theme) {
+        if (theme === 'dark') {
+            themeIcon.className = 'bi bi-sun-fill';
+            themeText.innerText = 'Light Mode';
+        } else {
+            themeIcon.className = 'bi bi-moon-stars-fill';
+            themeText.innerText = 'Dark Mode';
+        }
+    }
+
+    if (themeToggle) {
+        // Initial UI state
+        const currentTheme = html.getAttribute('data-theme') || 'light';
+        updateThemeUI(currentTheme);
+
+        themeToggle.addEventListener('click', function () {
+            const currentTheme = html.getAttribute('data-theme') || 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeUI(newTheme);
+
+            // Dispatch custom event so Vue charts can respond
+            window.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme: newTheme } }));
+        });
+    }
+
+    // --- 3. Mobile Logic ---
     function openMobileSidebar() {
         html.classList.add('mobile-sidebar-open');
         document.body.style.overflow = 'hidden';
@@ -52,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // --- 3. Responsive Reset ---
+    // --- 4. Responsive Reset ---
     window.addEventListener('resize', () => {
         if (window.innerWidth >= 768) {
             closeMobileSidebar();

@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             UserSeeder::class,
             // RandomUser::class,
-            // ApplianceSeeder::class,
+            ApplianceSeeder::class,
             EnergyConsumptionSeeder::class,
         ]);
     }

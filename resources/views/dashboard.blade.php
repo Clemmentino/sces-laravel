@@ -2,11 +2,6 @@
 
 @section('title', 'Dashboard - Smart Campus Energy System')
 
-@section('styles')
-    <link rel="stylesheet" href="{{ asset('css/piechart.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/linegraph.css') }}">
-@endsection
-
 @section('content')
     <div class="card-section active" id="dashboard-app">
         <!-- Greeting Section -->
@@ -29,10 +24,7 @@
             </div>
         </div>
         <!-- End of Row -->
-        <!--
-        <div class="card-body">
-            <calendar-widget></calendar-widget>
-        </div>  End of Dashboard App -->
+    </div>
 @endsection
 
 @section('scripts')

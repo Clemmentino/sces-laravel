@@ -8,13 +8,18 @@
     <meta name="user-name" content="{{ Auth::user()->firstname ?? 'User' }}">
     <title>@yield('title', 'Smart Campus Energy System')</title>
 
-    {{-- CRITICAL: Apply sidebar state BEFORE page renders (prevents flash) --}}
+    {{-- CRITICAL: Apply sidebar and theme state BEFORE page renders (prevents flash) --}}
     <script>
         (function () {
+            // Sidebar state
             const savedState = localStorage.getItem('sidebarState');
             if (savedState === 'collapsed' && window.innerWidth >= 768) {
                 document.documentElement.classList.add('sidebar-collapsed');
             }
+
+            // Theme state
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
 
